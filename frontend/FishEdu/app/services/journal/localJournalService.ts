@@ -3,10 +3,9 @@ import * as SQLite from 'expo-sqlite';
 
 import { getJournalDatabase } from './journalDatabase';
 
-// Tryby wyszukiwania wpisów
+
 export type JournalSearchMode = 'all' | 'fish' | 'spot';
 
-// Typ pojedynczego złowionego gatunku
 export type JournalCatch = {
   id: number;
   fish_id?: number | null;
@@ -16,7 +15,6 @@ export type JournalCatch = {
   weight?: number | null;
 };
 
-// Typ całego wpisu Dziennika
 export type FishingJournal = {
   id: number;
   fished_on: string;
@@ -31,7 +29,6 @@ export type FishingJournal = {
   created_at: string;
 };
 
-// Dane ryby przekazywane podczas dodawania lub edycji wpisu
 export type JournalCatchInput = {
   fish_id?: number;
   fish_name: string;
@@ -40,7 +37,7 @@ export type JournalCatchInput = {
   weight?: number;
 };
 
-// Dane przekazywane podczas dodawania lub edycji wpisu
+
 export type FishingJournalInput = {
   fished_on: string;
   fishing_spot: string;
@@ -52,7 +49,7 @@ export type FishingJournalInput = {
   catches: JournalCatchInput[];
 };
 
-// Typ rekordu pobieranego bezpośrednio z SQLite
+
 type JournalEntryRow = {
   id: number;
   fished_on: string;
@@ -65,7 +62,7 @@ type JournalEntryRow = {
   created_at: string;
 };
 
-// Typ rekordu złowionej ryby z SQLite
+
 type JournalCatchRow = {
   id: number;
   fish_id: number | null;
@@ -76,7 +73,7 @@ type JournalCatchRow = {
   position: number;
 };
 
-// Pobieranie ryb przypisanych do wpisu
+
 async function getJournalCatches(
   db: SQLite.SQLiteDatabase,
   journalId: number
@@ -101,7 +98,6 @@ async function getJournalCatches(
   }));
 }
 
-// Pobieranie pojedynczego wpisu po ID
 export async function getLocalJournalById(
   id: number
 ): Promise<FishingJournal | null> {
@@ -140,7 +136,6 @@ export async function getLocalJournalById(
   };
 }
 
-// Pobieranie wpisów z możliwością wyszukiwania
 export async function getLocalJournals(
   query = '',
   mode: JournalSearchMode = 'all'
@@ -155,7 +150,6 @@ export async function getLocalJournals(
     const search = `%${normalizedQuery}%`;
 
     if (mode === 'spot') {
-      // Wyszukiwanie wyłącznie po łowisku
       entries = await db.getAllAsync<JournalEntryRow>(
         `
           SELECT *
@@ -166,7 +160,6 @@ export async function getLocalJournals(
         search
       );
     } else if (mode === 'fish') {
-      // Wyszukiwanie wyłącznie po nazwach złowionych ryb
       entries = await db.getAllAsync<JournalEntryRow>(
         `
           SELECT *
@@ -182,7 +175,6 @@ export async function getLocalJournals(
         search
       );
     } else {
-      // Wyszukiwanie po wszystkich dostępnych polach
       entries = await db.getAllAsync<JournalEntryRow>(
         `
           SELECT *
@@ -203,7 +195,6 @@ export async function getLocalJournals(
       );
     }
   } else {
-    // Brak wyszukiwanej frazy – pobieramy wszystkie wpisy
     entries = await db.getAllAsync<JournalEntryRow>(
       `
         SELECT *
@@ -237,7 +228,6 @@ export async function getLocalJournals(
   );
 }
 
-// Dodawanie ryb do wpisu
 async function insertJournalCatches(
   db: SQLite.SQLiteDatabase,
   journalId: number,
@@ -268,7 +258,6 @@ async function insertJournalCatches(
   }
 }
 
-// Tworzenie nowego wpisu
 export async function createLocalJournal(
   input: FishingJournalInput
 ): Promise<FishingJournal> {
@@ -323,7 +312,6 @@ export async function createLocalJournal(
   return createdJournal;
 }
 
-// Aktualizacja istniejącego wpisu
 export async function updateLocalJournal(
   id: number,
   input: FishingJournalInput
@@ -383,7 +371,6 @@ export async function updateLocalJournal(
   return updatedJournal;
 }
 
-// Usuwanie wpisu
 export async function deleteLocalJournal(
   id: number
 ): Promise<boolean> {
@@ -397,7 +384,6 @@ export async function deleteLocalJournal(
   return result.changes > 0;
 }
 
-// Pobieranie unikalnych łowisk zapisanych w lokalnym Dzienniku
 export async function getLocalJournalSpots(
   query = ''
 ): Promise<string[]> {
