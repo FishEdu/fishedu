@@ -19,7 +19,23 @@ export default function EducationMediaHeader({ title, onBack }: Props) {
 }
 
 const createStyles = (colors: AppColors) => StyleSheet.create({
-  header: { alignItems: "center", backgroundColor: colors.background.card, borderBottomColor: colors.border.card, borderBottomWidth: 1, flexDirection: "row", gap: 8, minHeight: 58, paddingHorizontal: 12 },
-  backButton: { alignItems: "center", height: 40, justifyContent: "center", width: 40 },
-  title: { color: colors.text.main, flex: 1, fontSize: 17, fontWeight: "600" },
+  header: { 
+    alignItems: "center",
+    backgroundColor: colors.background.card, 
+    borderBottomColor: colors.border.card, 
+    borderBottomWidth: 1, 
+    flexDirection: "row", 
+    gap: 8, 
+    minHeight: 58, 
+    paddingHorizontal: 12 },
+  backButton: { 
+    alignItems: "center", 
+    height: 40, 
+    justifyContent: "center", 
+    width: 40 },
+  title: { 
+    color: colors.text.main, 
+    flex: 1, 
+    fontSize: 17, 
+    fontWeight: "600" },
 });

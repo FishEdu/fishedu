@@ -18,12 +18,23 @@ export default function EducationPdfViewer() {
 
   return (
     <View style={styles.screen}>
-      <EducationMediaHeader title={title || getTranslation("education.pdf.defaultTitle", language)} onBack={goBackToEducationMaterial} />
+      <EducationMediaHeader 
+        title={
+            title || 
+            getTranslation("education.pdf.defaultTitle", language)
+        } 
+        onBack={goBackToEducationMaterial} 
+      />
+
       <EducationPdfDocument url={url} />
     </View>
   );
 }
 
 const createStyles = (colors: AppColors) => StyleSheet.create({
-  screen: { backgroundColor: colors.background.app, flex: 1 },
+  screen: { 
+    backgroundColor: colors.background.app, 
+    flex: 1,
+    paddingTop: 50,
+  },
 });
