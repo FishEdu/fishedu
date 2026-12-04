@@ -7,6 +7,7 @@ import { router, useLocalSearchParams } from "expo-router";
 import { ScrollView, StyleSheet } from "react-native";
 import { AppColors } from "@/app/constants/theme";
 import { useTheme } from "@/app/hooks/useTheme/useTheme";
+import { id } from "zod/v4/locales";
 
 type LocalSearchParams = { id: string; name: string; content: string };
 
@@ -14,13 +15,21 @@ export default function RecipeScreen() {
   const { language } = useLanguage();
   const { colors } = useTheme()
   const styles = createStyles(colors)
-  const { name, content } = useLocalSearchParams<LocalSearchParams>();
+  const {id, name, content } = useLocalSearchParams<LocalSearchParams>();
   return (
     <ScrollView style={styles.screen}>
       <Container>
         <>
-          <BackButton variant="text" label={getTranslation("common.back", language)} onPress={() => router.back()} />
-          <RecipeContent name={name} content={content} />
+          <BackButton 
+            variant="text" 
+            label={getTranslation("common.back", language)} 
+            onPress={() => router.back()} 
+          />
+          <RecipeContent 
+            id={id}
+            name={name} 
+            content={content} 
+          />
         </>
       </Container>
     </ScrollView>

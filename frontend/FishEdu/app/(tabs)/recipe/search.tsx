@@ -27,7 +27,7 @@ export default function RecipesSearch() {
           <BackButton
             variant="text"
             label="Cofnij"
-            onPress={() => router.back()}
+            onPress={() => router.replace("/")}
           />
         </View>
 

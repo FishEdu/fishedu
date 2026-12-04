@@ -20,9 +20,7 @@ export default function HomeActions() {
       <HomeActionCard
         icon="leaf"
         label={getTranslation("home.button.ecoTips", language)}
-        onPress={() => {
-          Alert.alert("Test", "Kliknięcie kafelka działa!");
-        }}
+        onPress={() => router.push("/ecoTips")}
       />
 
       <HomeActionCard
@@ -33,7 +31,7 @@ export default function HomeActions() {
       <HomeActionCard
         icon="receipt"
         label={getTranslation("home.button.recipes", language)}
-        onPress={() => navigation.navigate("/(screens)/recipes/search" as never)}
+        onPress={() => router.push("/recipe/search")}
       />
 
       <HomeActionCard
