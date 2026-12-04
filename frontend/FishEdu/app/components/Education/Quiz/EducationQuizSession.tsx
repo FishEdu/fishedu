@@ -31,7 +31,13 @@ export default function EducationQuizSession({ id, language }: Props) {
     <View style={styles.screen}>
       <Container>
         <View style={styles.page}>
-          <BackButton label={backLabel} onPress={() => router.back()} />
+          <BackButton
+            label={backLabel}
+            onPress={() => router.replace({
+              pathname: "/(tabs)/material/[id]",
+              params: { id },
+            } as unknown as Parameters<typeof router.replace>[0])}
+          />
           {session.result ? (
             <QuizResult result={session.result} onRetry={session.restartQuiz} />
           ) : (

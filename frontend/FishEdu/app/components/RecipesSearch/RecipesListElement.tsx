@@ -33,7 +33,7 @@ export default function RecipesListElement({
 
   const handlePress = () => {
     const recipeDetailsHref = {
-      pathname: "/(screens)/recipes/[id]",
+      pathname: "/recipe/[id]",
       params: {
         id: String(id),
         name,

@@ -16,10 +16,7 @@ import { ScrollView, StyleSheet, Text, View } from "react-native";
 export default function EducationMaterialDetails() {
   const { colors } = useTheme();
   const { language } = useLanguage();
-  const { id, from } = useLocalSearchParams<{
-  id: string;
-  from?: string;
-}>();
+  const { id } = useLocalSearchParams<{ id: string }>();
   const { material, loading } = useFetchEducationMaterial(id, language);
   const styles = createStyles(colors);
 
@@ -36,7 +33,7 @@ export default function EducationMaterialDetails() {
           <View style={styles.page}>
             <BackButton
               label={getTranslation("education.detail.back", language)}
-              onPress={() => router.back()}
+              onPress={() => router.replace("/(tabs)/education" as Parameters<typeof router.replace>[0])}
             />
 
             <EducationMaterialImage uri={material.image_url} />

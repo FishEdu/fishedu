@@ -12,7 +12,7 @@ import { StyleSheet, View } from "react-native";
 export default function EducationPdfViewer() {
   const { colors } = useTheme();
   const { language } = useLanguage();
-  const { title } = useLocalSearchParams<{ title: string }>();
+  const { id, title } = useLocalSearchParams<{ id: string; title: string }>();
   const url = useEducationMaterialURL();
   const styles = createStyles(colors);
 
@@ -23,7 +23,7 @@ export default function EducationPdfViewer() {
             title || 
             getTranslation("education.pdf.defaultTitle", language)
         } 
-        onBack={goBackToEducationMaterial} 
+        onBack={() => goBackToEducationMaterial(id)} 
       />
 
       <EducationPdfDocument url={url} />

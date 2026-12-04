@@ -15,10 +15,9 @@ export default function AddJournal() {
   const { languageCode } = useLanguage()
   const styles = createStyles(colors)
 
-  // Klucz pozwalający utworzyć formularz od nowa
   const [formKey, setFormKey] = useState(0)
 
-  // Przy każdym wejściu na ekran formularz jest resetowany
+
   useFocusEffect(
     useCallback(() => {
       setFormKey(current => current + 1)
@@ -57,7 +56,6 @@ const createStyles = (colors: AppColors) => StyleSheet.create({
   page: {
     flex: 1,
     gap: 14,
-    paddingBottom: 64
   },
   back: {
     alignItems: "center",
