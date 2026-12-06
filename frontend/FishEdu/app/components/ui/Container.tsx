@@ -1,32 +1,33 @@
 import { ReactNode } from "react";
+import { StyleSheet, View } from "react-native";
+
 import { AppColors } from "@/app/constants/theme";
 import { useTheme } from "@/app/hooks/useTheme/useTheme";
-import { View, StyleSheet } from "react-native";
 
-type localProps = {
-  children: ReactNode
-}
+type LocalProps = {
+  children: ReactNode;
+  topPadding?: number;
+};
 
-function Container({ children }: localProps) {
+function Container({ children, topPadding = 64 }: LocalProps) {
   const { colors } = useTheme();
   const styles = createStyles(colors);
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, { paddingTop: topPadding }]}>
       {children}
     </View>
   );
 }
 
-const createStyles = (colors: AppColors) => StyleSheet.create({
-  container: {
-    paddingInline: 16,
-    paddingTop: 64,
-    backgroundColor: colors.background.app,
-    display: "flex",
-    flex: 1,
-    position: 'relative',
-  }
-})
+const createStyles = (colors: AppColors) =>
+  StyleSheet.create({
+    container: {
+      backgroundColor: colors.background.app,
+      flex: 1,
+      paddingHorizontal: 16,
+      position: "relative",
+    },
+  });
 
-export default Container
+export default Container;

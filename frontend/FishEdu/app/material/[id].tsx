@@ -32,7 +32,7 @@ export default function EducationMaterialDetails() {
         style={styles.screen}
         contentContainerStyle={styles.content}
       >
-        <Container>
+        <Container topPadding={20}>
           <View style={styles.page}>
             <BackButton
               label={getTranslation("education.detail.back", language)}
@@ -58,8 +58,21 @@ export default function EducationMaterialDetails() {
   }
 
 const createStyles = (colors: AppColors) => StyleSheet.create({
-  screen: { backgroundColor: colors.background.app, flex: 1 },
-  content: { flexGrow: 1 },
-  page: { gap: 20, paddingBlock: 24, paddingBottom: 28 },
-  contentText: { color: colors.text.main, fontSize: 16, lineHeight: 25 },
+  screen: { 
+    backgroundColor: colors.background.app, 
+    flex: 1 
+  },
+  content: { 
+    flexGrow: 1 
+  },
+  page: { 
+    gap: 20, 
+    paddingBlock: 24, 
+    paddingBottom: 28,
+  },
+  contentText: { 
+    color: colors.text.main, 
+    fontSize: 16, 
+    lineHeight: 25 
+  },
 });
