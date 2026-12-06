@@ -290,14 +290,14 @@ function isPickerCancelled(error: unknown): boolean {
   );
 }
 
-// =====================================================
+
 // EKSPORT DZIENNIKA
-// =====================================================
+
 
 export async function exportJournalBackup() {
   const fileName = `fishedu-dziennik-${createFileStamp()}.zip`;
 
-  // ANDROID – wybór folderu i zapis na urządzeniu.
+
   if (Platform.OS === "android") {
     let selectedDirectory: Directory;
 
@@ -330,7 +330,7 @@ export async function exportJournalBackup() {
     };
   }
 
-  // IOS – systemowe okno udostępniania.
+
   const archive = await buildJournalArchive();
 
   const file = await saveArchive(
@@ -363,9 +363,9 @@ export async function exportJournalBackup() {
   };
 }
 
-// =====================================================
+
 // WALIDACJA KOPII ZAPASOWEJ
-// =====================================================
+
 
 function requiredString(value: unknown, field: string): string {
   if (typeof value !== "string") {
@@ -571,9 +571,9 @@ function parseBackupManifest(value: unknown): BackupManifest {
   };
 }
 
-// =====================================================
+
 // KOPIA BEZPIECZEŃSTWA PRZED IMPORTEM
-// =====================================================
+
 
 async function createSafetyBackup(): Promise<string | null> {
   const db = await getJournalDatabase();
@@ -586,7 +586,6 @@ async function createSafetyBackup(): Promise<string | null> {
     return null;
   }
 
-  // Brakujące stare zdjęcia nie blokują utworzenia kopii.
   const archive = await buildJournalArchive(true);
 
   const fileName =
@@ -606,14 +605,14 @@ async function createSafetyBackup(): Promise<string | null> {
   return fileName;
 }
 
-// =====================================================
+
 // IMPORT DZIENNIKA
-// =====================================================
+
 
 export async function importJournalBackup():
   Promise<JournalBackupImportResult | null> {
 
-  // Systemowy wybór pliku.
+
   const selection = await File.pickFileAsync({
     mimeTypes: ["*/*"],
   });
@@ -638,14 +637,13 @@ export async function importJournalBackup():
   let zipBase64: string;
 
   try {
-    // Kopiujemy plik z systemowego wyboru do pamięci aplikacji.
-    // Obsługuje również źródła content:// na Androidzie.
+
     await FileSystemLegacy.copyAsync({
       from: selectedFile.uri,
       to: temporaryZipUri,
     });
 
-    // Odczytujemy lokalną kopię jako Base64.
+
     zipBase64 = await FileSystemLegacy.readAsStringAsync(
       temporaryZipUri,
       {
@@ -658,7 +656,7 @@ export async function importJournalBackup():
       (error instanceof Error ? error.message : "")
     );
   } finally {
-    // Usuwamy tymczasowy plik.
+
     await FileSystemLegacy.deleteAsync(
       temporaryZipUri,
       {
@@ -701,7 +699,6 @@ export async function importJournalBackup():
 
   const manifest = parseBackupManifest(rawManifest);
 
-  // Sprawdzamy wszystkie zdjęcia przed zmianą bazy danych.
   for (const entry of manifest.entries) {
     if (
       entry.image_file &&
@@ -713,7 +710,7 @@ export async function importJournalBackup():
     }
   }
 
-  // Zachowujemy obecną zawartość Dziennika przed importem.
+
   const safetyBackupFileName = await createSafetyBackup();
 
   const photoDirectory = new Directory(
@@ -732,7 +729,7 @@ export async function importJournalBackup():
 
   let photosCount = 0;
 
-  // Najpierw zapisujemy zdjęcia w trwałym katalogu aplikacji.
+ 
   for (const [index, entry] of manifest.entries.entries()) {
     if (!entry.image_file) {
       continue;
@@ -765,7 +762,7 @@ export async function importJournalBackup():
 
   const db = await getJournalDatabase();
 
-  // Dopiero teraz zastępujemy dane w SQLite.
+  
   await db.withTransactionAsync(async () => {
     await db.runAsync("DELETE FROM journal_catches");
     await db.runAsync("DELETE FROM journal_entries");
