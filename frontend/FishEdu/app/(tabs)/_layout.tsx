@@ -28,7 +28,6 @@ export default function TabsLayout() {
         tabBarInactiveTintColor: colors.text.muted,
       }}
     >
-      {/* WYSZUKIWANIE RYB */}
       <Tabs.Screen
         name="fish/search"
         options={{
@@ -47,7 +46,6 @@ export default function TabsLayout() {
         }}
       />
 
-      {/* REKORDY */}
       <Tabs.Screen
         name="journal"
         options={{
@@ -66,7 +64,6 @@ export default function TabsLayout() {
         }}
       />
 
-      {/* STRONA GŁÓWNA */}
       <Tabs.Screen
         name="index"
         options={{
@@ -85,7 +82,7 @@ export default function TabsLayout() {
         }}
       />
 
-      {/* EDUKACJA */}
+
       <Tabs.Screen
         name="education"
         options={{
@@ -104,7 +101,7 @@ export default function TabsLayout() {
         }}
       />
 
-      {/* USTAWIENIA */}
+
       <Tabs.Screen
         name="settings"
         options={{
@@ -123,9 +120,8 @@ export default function TabsLayout() {
         }}
       />
 
-      {/* UKRYTE EKRANY */}
 
-      {/* ULUBIONE - TYLKO PRZEZ KAFELEK */}
+
       <Tabs.Screen
         name="favorite/favorites"
         options={{
@@ -133,6 +129,55 @@ export default function TabsLayout() {
           headerShown: false,
         }}
       />
+
+      <Tabs.Screen
+        name="ecoTips"
+        options={{
+          href: null,
+          headerShown: false,
+        }}
+      />
+
+      <Tabs.Screen
+        name="recipe"
+        options={{
+          href: null,
+          headerShown: false,
+        }}
+      />
+
+      <Tabs.Screen
+        name="material/pdf"
+        options={{
+          href: null,
+          headerShown: false,
+        }}
+      />
+
+      <Tabs.Screen
+        name="material/video"
+        options={{
+          href: null,
+          headerShown: false,
+        }}
+      />
+
+      <Tabs.Screen
+        name="material/quiz"
+        options={{
+          href: null,
+          headerShown: false,
+        }}
+      />
+
+       <Tabs.Screen
+        name="material/[id]"
+        options={{
+          href: null,
+          headerShown: false,
+        }}
+      />
     </Tabs>
+
   );
 }

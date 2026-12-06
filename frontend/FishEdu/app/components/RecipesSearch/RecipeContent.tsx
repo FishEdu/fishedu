@@ -1,11 +1,12 @@
-
 import { useEffect, useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
 import { AppColors } from "@/app/constants/theme";
 import { useTheme } from "@/app/hooks/useTheme/useTheme";
 
 type Props = {
+  id: string;
   name: string;
   content: string;
 };
@@ -13,6 +14,12 @@ type Props = {
 type Section = {
   title: string;
   lines: string[];
+};
+
+type ChecklistState = {
+  recipeId: string;
+  values: Record<string, boolean>;
+  loaded: boolean;
 };
 
 const HEADINGS = [
@@ -33,9 +40,7 @@ function parseSections(content: string): Section[] {
   content.split(/\r?\n/).forEach((rawLine) => {
     const line = rawLine.trim();
 
-    if (!line) {
-      return;
-    }
+    if (!line) return;
 
     const heading = HEADINGS.find(
       (item) => item === line.toLocaleLowerCase()
@@ -66,20 +71,102 @@ function parseSections(content: string): Section[] {
   return sections;
 }
 
-export default function RecipeContent({ name, content }: Props) {
+export default function RecipeContent({ id, name, content }: Props) {
   const { colors } = useTheme();
   const styles = createStyles(colors);
 
   const sections = parseSections(content ?? "");
+  const storageKey = `recipeIngredients:${id}`;
 
-  const [checkedIngredients, setCheckedIngredients] = useState<
-    Record<string, boolean>
-  >({});
+  const [checklist, setChecklist] = useState<ChecklistState | null>(null);
 
-  // Reset checkboxów po otwarciu innego przepisu.
   useEffect(() => {
-    setCheckedIngredients({});
-  }, [name, content]);
+    let isActive = true;
+
+    setChecklist({
+      recipeId: id,
+      values: {},
+      loaded: false,
+    });
+
+    const loadChecklist = async () => {
+      try {
+        const saved = await AsyncStorage.getItem(storageKey);
+
+        const values: Record<string, boolean> = saved
+          ? JSON.parse(saved)
+          : {};
+
+        if (isActive) {
+          setChecklist({
+            recipeId: id,
+            values,
+            loaded: true,
+          });
+        }
+      } catch (error) {
+        console.error("Nie udało się wczytać składników:", error);
+
+        if (isActive) {
+          setChecklist({
+            recipeId: id,
+            values: {},
+            loaded: true,
+          });
+        }
+      }
+    };
+
+    loadChecklist();
+
+    return () => {
+      isActive = false;
+    };
+  }, [id, storageKey]);
+
+
+  useEffect(() => {
+    if (
+      !checklist ||
+      checklist.recipeId !== id ||
+      !checklist.loaded
+    ) {
+      return;
+    }
+
+    AsyncStorage.setItem(
+      storageKey,
+      JSON.stringify(checklist.values)
+    ).catch((error) => {
+      console.error("Nie udało się zapisać składników:", error);
+    });
+  }, [checklist, id, storageKey]);
+
+  const isChecklistLoaded =
+    checklist?.recipeId === id && checklist.loaded;
+
+  const checkedIngredients =
+    checklist?.recipeId === id ? checklist.values : {};
+
+  const toggleIngredient = (itemKey: string) => {
+    setChecklist((previous) => {
+      if (
+        !previous ||
+        previous.recipeId !== id ||
+        !previous.loaded
+      ) {
+        return previous;
+      }
+
+      return {
+        ...previous,
+        values: {
+          ...previous.values,
+          [itemKey]: !previous.values[itemKey],
+        },
+      };
+    });
+  };
 
   return (
     <View style={styles.container}>
@@ -108,7 +195,7 @@ export default function RecipeContent({ name, content }: Props) {
             {section.lines.map((line, lineIndex) => {
               const itemKey = `${sectionIndex}-${lineIndex}`;
 
-              // SKŁADNIKI — checkboxy
+
               if (isIngredients) {
                 const isChecked = !!checkedIngredients[itemKey];
 
@@ -116,15 +203,14 @@ export default function RecipeContent({ name, content }: Props) {
                   <Pressable
                     key={itemKey}
                     style={styles.lineRow}
-                    onPress={() => {
-                      setCheckedIngredients((previous) => ({
-                        ...previous,
-                        [itemKey]: !previous[itemKey],
-                      }));
-                    }}
+                    disabled={!isChecklistLoaded}
+                    onPress={() => toggleIngredient(itemKey)}
                     accessibilityRole="checkbox"
                     accessibilityLabel={line}
-                    accessibilityState={{ checked: isChecked }}
+                    accessibilityState={{
+                      checked: isChecked,
+                      disabled: !isChecklistLoaded,
+                    }}
                   >
                     <View
                       style={[
@@ -149,7 +235,6 @@ export default function RecipeContent({ name, content }: Props) {
                 );
               }
 
-              // PRZYGOTOWANIE — numerowane kroki
               if (isPreparation) {
                 return (
                   <View key={itemKey} style={styles.lineRow}>
@@ -164,7 +249,6 @@ export default function RecipeContent({ name, content }: Props) {
                 );
               }
 
-              // POZOSTAŁE SEKCJE — punkty
               return (
                 <View key={itemKey} style={styles.lineRow}>
                   <View style={styles.bullet} />
@@ -216,7 +300,6 @@ const createStyles = (colors: AppColors) =>
       marginBottom: 12,
     },
 
-    // Checkbox składnika
     checkbox: {
       width: 22,
       height: 22,
@@ -245,7 +328,6 @@ const createStyles = (colors: AppColors) =>
       textDecorationLine: "line-through",
     },
 
-    // Numer kroku przygotowania
     numberBadge: {
       width: 27,
       height: 27,
@@ -262,7 +344,6 @@ const createStyles = (colors: AppColors) =>
       fontWeight: "700",
     },
 
-    // Punkt w pozostałych sekcjach
     bullet: {
       width: 7,
       height: 7,

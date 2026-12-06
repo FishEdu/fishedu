@@ -55,10 +55,6 @@ function Navigation() {
 
         <Stack.Screen name="fish/[id]" />
         
-        <Stack.Screen name="material/[id]" />
-        <Stack.Screen name="material/pdf" />
-        <Stack.Screen name="material/video" />
-        <Stack.Screen name="material/quiz" />
       </Stack>
     </NavigationThemeProvider>
   );

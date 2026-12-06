@@ -1,11 +1,11 @@
 import { AppColors } from "@/app/constants/theme";
+import EducationFeedback from "@/app/components/Education/EducationFeedback";
 import { useTheme } from "@/app/hooks/useTheme/useTheme";
 import { useLanguage } from "@/app/hooks/useLanguage/useLanguage";
+import { useEducationPdf } from "@/app/hooks/useEducationPdf/useEducationPdf";
 import { getTranslation } from "@/app/utils/translation/getTranslation";
 import { PdfView } from "@kishannareshpal/expo-pdf";
-import { useEducationPdf } from "@/app/hooks/useEducationPdf/useEducationPdf";
-import EducationFeedback from "./EducationFeedback";
-import { StyleSheet } from "react-native";
+import { StyleSheet, View } from "react-native";
 
 export default function EducationPdfDocument({ url }: { url: string }) {
   const { colors } = useTheme();
@@ -13,11 +13,50 @@ export default function EducationPdfDocument({ url }: { url: string }) {
   const styles = createStyles(colors);
   const { loading, localUri, hasError, onError } = useEducationPdf(url);
 
-  if (hasError) return <EducationFeedback fullScreen={false} icon="document-text-outline" message={getTranslation("education.pdf.error", language)} />;
-  if (loading) return <EducationFeedback fullScreen={false} loading message={getTranslation("education.pdf.downloading", language)} />;
-  return localUri ? <PdfView uri={localUri} style={styles.pdf} onError={onError} /> : null;
+  if (hasError) {
+    return (
+      <EducationFeedback
+        fullScreen={false}
+        icon="document-text-outline"
+        message={getTranslation("education.pdf.error", language)}
+      />
+    );
+  }
+
+  if (loading) {
+    return (
+      <EducationFeedback
+        fullScreen={false}
+        loading
+        message={getTranslation("education.pdf.downloading", language)}
+      />
+    );
+  }
+
+  if (!localUri) {
+    return null;
+  }
+
+  return (
+    <View style={styles.viewport}>
+      <PdfView uri={localUri} style={styles.pdf} onError={onError} />
+    </View>
+  );
 }
 
-const createStyles = (colors: AppColors) => StyleSheet.create({
-  pdf: { backgroundColor: colors.background.app, flex: 1 },
-});
+const createStyles = (colors: AppColors) =>
+  StyleSheet.create({
+    viewport: {
+      flex: 1,
+      overflow: "hidden",
+    },
+
+    pdf: {
+      backgroundColor: colors.background.app,
+      bottom: -8,
+      left: 0,
+      position: "absolute",
+      right: 0,
+      top: -40,
+    },
+  });

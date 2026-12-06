@@ -249,6 +249,7 @@ export default function JournalForm({ journal }: Props) {
   return (
     <>
       <ScrollView
+        style={styles.scrollView}
         contentContainerStyle={styles.content}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
@@ -590,6 +591,10 @@ export default function JournalForm({ journal }: Props) {
 
 const createStyles = (colors: AppColors) =>
   StyleSheet.create({
+    scrollView: {
+      flex: 1,
+    },
+
     content: {
       gap: 15,
       paddingBottom: 34,

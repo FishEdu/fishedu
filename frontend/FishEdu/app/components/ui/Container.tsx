@@ -1,44 +1,33 @@
 import { ReactNode } from "react";
-import { ScrollView, StyleSheet, View } from "react-native";
+import { StyleSheet, View } from "react-native";
+
 import { AppColors } from "@/app/constants/theme";
 import { useTheme } from "@/app/hooks/useTheme/useTheme";
 
-type localProps = {
-  children: ReactNode
-  useScrollView?: boolean
-}
+type LocalProps = {
+  children: ReactNode;
+  topPadding?: number;
+};
 
-function Container(
-  { 
-    children,
-    useScrollView = true 
-  }: localProps) {
+function Container({ children, topPadding = 64 }: LocalProps) {
   const { colors } = useTheme();
   const styles = createStyles(colors);
+
   return (
-    useScrollView ?
-      <ScrollView 
-        style={styles.container}
-      >
-        { children }
-      </ScrollView>
-    : <View 
-        style={styles.container}
-      > 
-      { children } 
+    <View style={[styles.container, { paddingTop: topPadding }]}>
+      {children}
     </View>
-  )
+  );
 }
 
-const createStyles = (colors: AppColors) => StyleSheet.create({
-  container: {
-    paddingInline: 16,
-    paddingTop: 64,
-    backgroundColor: colors.background.app,
-    display: "flex",
-    marginTop: 16,
-    flex: 1
-  }
-})
+const createStyles = (colors: AppColors) =>
+  StyleSheet.create({
+    container: {
+      backgroundColor: colors.background.app,
+      flex: 1,
+      paddingHorizontal: 16,
+      position: "relative",
+    },
+  });
 
-export default Container
+export default Container;

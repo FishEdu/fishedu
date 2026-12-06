@@ -38,7 +38,7 @@ export default function Index() {
             <Pressable 
               style={styles.button}
               onPress={() => {
-                router.push('../(screens)/ecoTips')
+                router.push('/ecoTips')
               }}
             >
               <Ionicons
@@ -67,7 +67,7 @@ export default function Index() {
             <Pressable
               style={styles.button}
               onPress={() => {
-                router.push('/(screens)/recipes/search')
+                router.push('/recipe/search')
               }}
             >
               <Ionicons

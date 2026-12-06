@@ -21,15 +21,13 @@ export default function RecipesSearch() {
   }, [recipes]);
 
   return (
-    <Container
-      useScrollView={false}
-    >
+    <Container>
       <View style={styles.content}>
         <View style={styles.backButtonContainer}>
           <BackButton
             variant="text"
             label="Cofnij"
-            onPress={() => router.back()}
+            onPress={() => router.replace("/")}
           />
         </View>
 

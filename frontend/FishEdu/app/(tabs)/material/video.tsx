@@ -14,7 +14,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 export default function EducationVideoPlayer() {
   const { colors } = useTheme();
   const { language } = useLanguage();
-  const { title } = useLocalSearchParams<{ title: string }>();
+  const { id, title } = useLocalSearchParams<{ id: string; title: string }>();
   const url = useVideoURL();
   const styles = createStyles(colors);
 
@@ -28,7 +28,7 @@ export default function EducationVideoPlayer() {
           title ||
           getTranslation("education.video.defaultTitle", language)
         }
-        onBack={goBackToEducationMaterial}
+        onBack={() => goBackToEducationMaterial(id)}
       />
 
       <EducationVideoView url={url} />
