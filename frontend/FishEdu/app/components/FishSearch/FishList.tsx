@@ -12,12 +12,11 @@ export default function FishList({ fish }: fishListProps) {
       style={styles.listView}
       contentContainerStyle={styles.list}
       data={fish}
-      renderItem={({item}) => 
+      renderItem={({ item }) =>
         <FishListElement
           fish={item}
-          name={item.name} 
-          isEndangered={item.isEndangered}
-          imageUrl={''}
+          name={item.name}
+          imageUrl={item.image}
         />
       }
       keyExtractor={item => String(item.id)}

@@ -4,7 +4,7 @@ export const fetchApi = async (endpoint: string) => {
   // TODO: Add fetch for GET/POST/PUT/PATCH
   const apiBaseUrl = getBaseApiUrl();
   const url = `${apiBaseUrl}/${endpoint}`;
-
+  console.log(`FETCHING: ${url}`)
   
   const response = await fetch(url)
 
