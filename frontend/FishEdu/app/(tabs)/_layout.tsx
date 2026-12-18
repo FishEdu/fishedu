@@ -170,8 +170,16 @@ export default function TabsLayout() {
         }}
       />
 
-       <Tabs.Screen
+      <Tabs.Screen
         name="material/[id]"
+        options={{
+          href: null,
+          headerShown: false,
+        }}
+      />
+
+       <Tabs.Screen
+        name="fish/[id]"
         options={{
           href: null,
           headerShown: false,

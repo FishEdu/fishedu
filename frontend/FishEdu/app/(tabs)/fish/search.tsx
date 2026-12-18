@@ -1,22 +1,22 @@
 import { FishGetResponse } from "@/app/api/fish"
+import FishEmpty from "@/app/components/FishSearch/FishEmpty"
+import FishList from "@/app/components/FishSearch/FishList"
+import FishLoading from "@/app/components/FishSearch/FishLoading"
 import Container from "@/app/components/ui/Container"
 import { AppColors } from "@/app/constants/theme"
 import { useLanguage } from "@/app/hooks/useLanguage/useLanguage"
 import { useTheme } from "@/app/hooks/useTheme/useTheme"
-import FishList from "@components/FishSearch/FishList"
+import { getTranslation } from "@/app/utils/translation/getTranslation"
 import FishSearchInput from "@components/FishSearch/FishSearchInput"
 import { fetchFish } from "@utils/fetch/fish/fetchFish"
-import { getTranslation } from "@utils/translation/getTranslation"
+import { useNetworkState } from "expo-network"
 import { useFocusEffect } from "expo-router"
-import Ionicons from "@expo/vector-icons/Ionicons"
 import { useCallback, useRef, useState } from "react"
 import {
-  ActivityIndicator,
   StyleSheet,
   Text,
-  View,
+  View
 } from "react-native"
-import { useNetworkState } from "expo-network"
 
 export default function FishSearch() {
   const { language } = useLanguage()
@@ -67,49 +67,27 @@ export default function FishSearch() {
           setFish={setFish}
         />
 
-        {loading ? (
-          <View style={styles.loadingState}>
-            <ActivityIndicator color={colors.primary} />
-            <Text style={styles.feedback}>
-              {getTranslation("common.loading", language)}
-            </Text>
-          </View>
-        ) : safeFish.length === 0 ? (
-          <View style={styles.emptyState}>
-            <Ionicons
-              name="fish-outline"
-              size={40}
-              color={colors.text.muted}
-            />
-            <Text style={styles.feedback}>
-              {getTranslation("fishSearch.fishNotFound", language)}
-            </Text>
-          </View>
+        {
+          loading ? (
+            <FishLoading
+                language={language}
+              />
+            ) : null
+        }
+        
+        {
+          fish.length === 0 ? (
+          <FishEmpty></FishEmpty>
         ) : (
           <>
-            <View style={styles.resultsHeader}>
-              <Text style={styles.resultsTitle}>
-                {getTranslation("fishSearch.results", language)}
-              </Text>
-            </View>
-
-            {filteredFish.length > 0 ? (
-              <FishList fish={filteredFish} />
-            ) : (
-              <View style={styles.emptyState}>
-                <Ionicons
-                  name="fish-outline"
-                  size={40}
-                  color={colors.text.muted}
-                />
-                <Text style={styles.feedback}>
-                  {getTranslation(
-                    "fishSearch.fishNotFound",
-                    language
-                  )}
+             <View style={styles.resultsHeader}>
+                <Text style={styles.resultsTitle}>
+                  {getTranslation("fishSearch.results", language)}
                 </Text>
               </View>
-            )}
+              <FishList
+                fish={fish}
+              />
           </>
         )}
       </View>
@@ -189,4 +167,4 @@ const createStyles = (colors: AppColors) =>
       fontSize: 16,
       textAlign: "center",
     },
-  });
+});

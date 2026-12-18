@@ -1,5 +1,5 @@
-import { LanguageCode } from "@/app/constants/language";
 import { FishGetResponse } from "@/app/api/fish";
+import { LanguageCode } from "@/app/constants/language";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { fetchApi } from "../fetchApi";
 
@@ -68,8 +68,6 @@ export const fetchFish = async (
   };
 
   if (localDataExists && !isDataStale) {
-    console.log("[Fish] Hit from fresh cache");
-
     return {
       fish: filterFish(localFish),
       isDataStale,
@@ -77,8 +75,6 @@ export const fetchFish = async (
   }
 
   if (isConnected === false) {
-    console.log("[Fish] Hit from offline cache");
-
     return {
       fish: filterFish(localFish),
       isDataStale,
@@ -91,8 +87,6 @@ export const fetchFish = async (
   const endpoint = nameIncluded
     ? `fish/search/${encodeURIComponent(normalizedName)}?${queryParams}`
     : `fish?${queryParams}`;
-
-  console.log("[Fish] Hit from API:", endpoint);
 
   try {
     const response: unknown = await fetchApi(endpoint);

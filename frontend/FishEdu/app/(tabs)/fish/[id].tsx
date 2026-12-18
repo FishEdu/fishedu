@@ -1,9 +1,9 @@
 
 import { FishGetResponse } from "@/app/api/fish";
 import { AppColors } from "@/app/constants/theme";
+import { useFavorites } from "@/app/hooks/useFavorites/useFavorites";
 import { useLanguage } from "@/app/hooks/useLanguage/useLanguage";
 import { useTheme } from "@/app/hooks/useTheme/useTheme";
-import { useFavorites } from "@/app/hooks/useFavorites/useFavorites";
 import { getTranslation } from "@/app/utils/translation/getTranslation";
 
 import Ionicons from "@expo/vector-icons/Ionicons";
@@ -11,6 +11,8 @@ import { router, Stack, useLocalSearchParams } from "expo-router";
 import { useMemo, useState } from "react";
 
 
+import Container from "@/app/components/ui/Container";
+import { getBaseURL } from "@/app/utils/getBaseURL";
 import {
   Image,
   Pressable,
@@ -19,8 +21,6 @@ import {
   Text,
   View,
 } from "react-native";
-import Container from "../components/ui/Container";
-import { getBaseURL } from "../utils/getBaseURL";
 
 type FishParams = {
   id: string;
