@@ -36,17 +36,26 @@ export default function FishSearchInput ({ lastFishQuery, setFish, setLastFishQu
       inputProps={{
         placeholder: getTranslation('fishSearch.searchFish', languageCode),
         placeholderTextColor: colors.text.muted,
-        onChangeText: debounce((fishQuery: string) => {
-          fishQuery = fishQuery.trim().toLowerCase()
+        onChangeText: debounce((rawQuery: string) => {
+          const fishQuery = rawQuery.trim().toLowerCase();
 
-          if(fishQuery === lastFishQuery)
-            return
+          if (fishQuery === lastFishQuery) {
+            return;
+          }
 
           fetchFish(networkState.isConnected, fishQuery)
-            .then(({ fish }) => { 
-              setFish(fish)
-              setLastFishQuery(fishQuery)
+            .then(({ fish }) => {
+              setFish(Array.isArray(fish) ? fish : []);
+              setLastFishQuery(fishQuery);
             })
+            .catch(error => {
+              console.error(
+                "[FishSearchInput] Błąd wyszukiwania:",
+                error
+              );
+
+              setFish([]);
+            });
         }, 500)
       }}
       icon={<Ionicons name='search' size={21} color={colors.text.main} />}

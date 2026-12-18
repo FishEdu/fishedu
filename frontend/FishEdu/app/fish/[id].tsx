@@ -47,7 +47,6 @@ const parseFishParam = (param?: string | string[]) => {
   }
 };
 
-// SEKCJA ROZWIJANA
 function DetailSection({
   title,
   children,
@@ -102,7 +101,6 @@ function DetailSection({
   );
 }
 
-// SZCZEGÓŁY RYBY
 export default function FishDetails() {
   const params = useLocalSearchParams<FishParams>();
 
@@ -119,8 +117,6 @@ export default function FishDetails() {
     normalizeParam(params.id) ?? fish?.id
   );
 
-  // NOWY SYSTEM ULUBIONYCH
-  // Zapis lokalny + synchronizacja z backendem
   const {
     favorites,
     ready,
@@ -135,9 +131,9 @@ export default function FishDetails() {
     fishId > 0;
 
   const handleToggleFavorite = async () => {
-    if (!canToggleFavorite) return;
+    if (!canToggleFavorite || !fish) return;
 
-    await toggleFavorite("fish", fishId);
+    await toggleFavorite("fish", fishId, fish);
   };
 
   // WYMIARY OCHRONNE
@@ -175,7 +171,7 @@ export default function FishDetails() {
       >
         <Stack.Screen options={{ headerShown: false }} />
 
-        {/* POWRÓT */}
+
         <Pressable
           onPress={() => router.back()}
           style={styles.backButton}
@@ -212,7 +208,6 @@ export default function FishDetails() {
           </>
         ) : (
           <>
-            {/* ZDJĘCIE + NAZWA + ULUBIONE */}
             <View style={styles.heroImageContainer}>
               <Image
                 source={require("../../assets/images/fish.jpg")}
@@ -220,15 +215,12 @@ export default function FishDetails() {
                 style={styles.heroImage}
               />
 
-              {/* PRZYCIEMNIENIE ZDJĘCIA */}
               <View style={styles.imageOverlay} />
 
-              {/* NAZWA RYBY */}
               <Text style={styles.fishName}>
                 {fish.name}
               </Text>
 
-              {/* GWIAZDKA - NOWY SYSTEM */}
               <Pressable
                 onPress={() => {
                   void handleToggleFavorite();
@@ -260,10 +252,8 @@ export default function FishDetails() {
               </Pressable>
             </View>
 
-            {/* GŁÓWNA KARTA Z INFORMACJAMI */}
             <View style={styles.mainCard}>
 
-              {/* OPIS */}
               <View style={styles.infoBlock}>
                 <Text style={styles.infoTitle}>
                   {getTranslation(
@@ -277,7 +267,6 @@ export default function FishDetails() {
                 </Text>
               </View>
 
-              {/* WYSTĘPOWANIE */}
               <View style={styles.infoBlock}>
                 <Text style={styles.infoTitle}>
                   {getTranslation(
@@ -291,7 +280,6 @@ export default function FishDetails() {
                 </Text>
               </View>
 
-              {/* WYGLĄD */}
               <View style={styles.infoBlock}>
                 <Text style={styles.infoTitle}>
                   {getTranslation(
@@ -306,7 +294,6 @@ export default function FishDetails() {
               </View>
             </View>
 
-            {/* PREFERENCJE */}
             <DetailSection
               title={getTranslation(
                 "fishDetails.preferences",
@@ -317,7 +304,6 @@ export default function FishDetails() {
               {fish.preferences}
             </DetailSection>
 
-            {/* SPOSÓB OBCHODZENIA SIĘ */}
             <DetailSection
               title={getTranslation(
                 "fishDetails.handling",
@@ -328,7 +314,6 @@ export default function FishDetails() {
               {fish.handling}
             </DetailSection>
 
-            {/* OCHRONA W POLSCE */}
             <DetailSection
               title={getTranslation(
                 "fishDetails.protectionInPoland",
@@ -362,7 +347,6 @@ export default function FishDetails() {
   );
 }
 
-// STYLE - JASNY I CIEMNY MOTYW
 const createStyles = (colors: AppColors) =>
   StyleSheet.create({
     screen: {
@@ -377,7 +361,6 @@ const createStyles = (colors: AppColors) =>
       paddingBottom: 32,
     },
 
-    // POWRÓT
     backButton: {
       alignItems: "center",
       alignSelf: "flex-start",
@@ -394,7 +377,6 @@ const createStyles = (colors: AppColors) =>
       fontWeight: "600",
     },
 
-    // ZDJĘCIE
     heroImageContainer: {
       borderRadius: 16,
       height: 280,
@@ -418,7 +400,6 @@ const createStyles = (colors: AppColors) =>
       right: 0,
     },
 
-    // NAZWA RYBY
     fishName: {
       bottom: 10,
       color: colors.text.onPrimary,
@@ -434,7 +415,6 @@ const createStyles = (colors: AppColors) =>
       textShadowRadius: 4,
     },
 
-    // ULUBIONE
     favoriteButton: {
       alignItems: "center",
       backgroundColor: colors.background.overlay,
@@ -447,7 +427,6 @@ const createStyles = (colors: AppColors) =>
       width: 48,
     },
 
-    // GŁÓWNA KARTA
     mainCard: {
       backgroundColor: colors.background.card,
       borderRadius: 16,
@@ -472,7 +451,6 @@ const createStyles = (colors: AppColors) =>
       lineHeight: 21,
     },
 
-    // SEKCJE ROZWIJANE
     sectionCard: {
       backgroundColor: colors.background.card,
       borderRadius: 16,
