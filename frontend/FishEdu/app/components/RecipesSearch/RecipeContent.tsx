@@ -9,11 +9,11 @@ type Props = {
   id: string;
   name: string;
   content: string;
-};
-
-type Section = {
-  title: string;
-  lines: string[];
+  fish: string;
+  ingredients: string;
+  preparation: string;
+  how_to_use: string;
+  language: string;
 };
 
 type ChecklistState = {
@@ -22,60 +22,60 @@ type ChecklistState = {
   loaded: boolean;
 };
 
-const HEADINGS = [
-  "polecana na:",
-  "składniki:",
-  "przygotowanie:",
-  "sposób użycia:",
-  "recommended for:",
-  "ingredients:",
-  "preparation:",
-  "how to use:",
-];
-
-function parseSections(content: string): Section[] {
-  const sections: Section[] = [];
-  let current: Section | null = null;
-
-  content.split(/\r?\n/).forEach((rawLine) => {
-    const line = rawLine.trim();
-
-    if (!line) return;
-
-    const heading = HEADINGS.find(
-      (item) => item === line.toLocaleLowerCase()
-    );
-
-    if (heading) {
-      current = {
-        title: line.replace(/:$/, ""),
-        lines: [],
-      };
-
-      sections.push(current);
-      return;
-    }
-
-    if (!current) {
-      current = {
-        title: "Opis",
-        lines: [],
-      };
-
-      sections.push(current);
-    }
-
-    current.lines.push(line.replace(/^-+\s*/, ""));
-  });
-
-  return sections;
+function normalizeLineBreaks(value: string): string {
+  return (value ?? "")
+  
+    .replace(/\\r\\n/g, "\n")
+    
+    .replace(/\\n/g, "\n")
+  
+    .replace(/\r\n/g, "\n")
+    .replace(/\r/g, "\n");
 }
 
-export default function RecipeContent({ id, name, content }: Props) {
+function splitLines(value: string): string[] {
+  return normalizeLineBreaks(value)
+    .split("\n")
+    .map(line => line.trim().replace(/^[-•*]\s*/, ""))
+    .filter(Boolean);
+}
+
+export default function RecipeContent({
+  id,
+  name,
+  content,
+  fish,
+  ingredients,
+  preparation,
+  how_to_use,
+  language,
+}: Props) {
   const { colors } = useTheme();
   const styles = createStyles(colors);
 
-  const sections = parseSections(content ?? "");
+  const isEnglish = (language ?? "pl").toLowerCase().startsWith("en");
+
+  const labels = isEnglish
+    ? {
+        description: "Description",
+        recommendedFor: "Recommended for",
+        ingredients: "Ingredients",
+        preparation: "Preparation",
+        howToUse: "How to use",
+      }
+    : {
+        description: "Opis",
+        recommendedFor: "Polecana na",
+        ingredients: "Składniki",
+        preparation: "Przygotowanie",
+        howToUse: "Sposób użycia",
+      };
+
+  const fishLines = splitLines(fish);
+  const ingredientLines = splitLines(ingredients);
+  const preparationLines = splitLines(preparation);
+  const howToUseLines = splitLines(how_to_use);
+
   const storageKey = `recipeIngredients:${id}`;
 
   const [checklist, setChecklist] = useState<ChecklistState | null>(null);
@@ -124,7 +124,6 @@ export default function RecipeContent({ id, name, content }: Props) {
     };
   }, [id, storageKey]);
 
-
   useEffect(() => {
     if (
       !checklist ||
@@ -137,7 +136,7 @@ export default function RecipeContent({ id, name, content }: Props) {
     AsyncStorage.setItem(
       storageKey,
       JSON.stringify(checklist.values)
-    ).catch((error) => {
+    ).catch(error => {
       console.error("Nie udało się zapisać składników:", error);
     });
   }, [checklist, id, storageKey]);
@@ -149,7 +148,7 @@ export default function RecipeContent({ id, name, content }: Props) {
     checklist?.recipeId === id ? checklist.values : {};
 
   const toggleIngredient = (itemKey: string) => {
-    setChecklist((previous) => {
+    setChecklist(previous => {
       if (
         !previous ||
         previous.recipeId !== id ||
@@ -172,94 +171,106 @@ export default function RecipeContent({ id, name, content }: Props) {
     <View style={styles.container}>
       <Text style={styles.name}>{name}</Text>
 
-      {sections.map((section, sectionIndex) => {
-        const normalizedTitle = section.title.toLocaleLowerCase();
+      {!!content?.trim() && (
+        <View style={styles.card}>
+          <Text style={styles.heading}>{labels.description}</Text>
+          <Text style={styles.content}>
+            {normalizeLineBreaks(content).trim()}
+          </Text>
+        </View>
+      )}
 
-        const isIngredients = [
-          "składniki",
-          "ingredients",
-        ].includes(normalizedTitle);
+      {fishLines.length > 0 && (
+        <View style={styles.card}>
+          <Text style={styles.heading}>{labels.recommendedFor}</Text>
 
-        const isPreparation = [
-          "przygotowanie",
-          "preparation",
-        ].includes(normalizedTitle);
+          {fishLines.map((line, index) => (
+            <View key={index} style={styles.lineRow}>
+              <View style={styles.bullet} />
+              <Text style={styles.content}>{line}</Text>
+            </View>
+          ))}
+        </View>
+      )}
 
-        return (
-          <View
-            key={`${section.title}-${sectionIndex}`}
-            style={styles.card}
-          >
-            <Text style={styles.heading}>{section.title}</Text>
+      {ingredientLines.length > 0 && (
+        <View style={styles.card}>
+          <Text style={styles.heading}>{labels.ingredients}</Text>
 
-            {section.lines.map((line, lineIndex) => {
-              const itemKey = `${sectionIndex}-${lineIndex}`;
+          {ingredientLines.map((line, index) => {
+            const itemKey = String(index);
+            const isChecked = !!checkedIngredients[itemKey];
 
-
-              if (isIngredients) {
-                const isChecked = !!checkedIngredients[itemKey];
-
-                return (
-                  <Pressable
-                    key={itemKey}
-                    style={styles.lineRow}
-                    disabled={!isChecklistLoaded}
-                    onPress={() => toggleIngredient(itemKey)}
-                    accessibilityRole="checkbox"
-                    accessibilityLabel={line}
-                    accessibilityState={{
-                      checked: isChecked,
-                      disabled: !isChecklistLoaded,
-                    }}
-                  >
-                    <View
-                      style={[
-                        styles.checkbox,
-                        isChecked && styles.checkboxChecked,
-                      ]}
-                    >
-                      {isChecked && (
-                        <Text style={styles.checkmark}>✓</Text>
-                      )}
-                    </View>
-
-                    <Text
-                      style={[
-                        styles.content,
-                        isChecked && styles.checkedContent,
-                      ]}
-                    >
-                      {line}
-                    </Text>
-                  </Pressable>
-                );
-              }
-
-              if (isPreparation) {
-                return (
-                  <View key={itemKey} style={styles.lineRow}>
-                    <View style={styles.numberBadge}>
-                      <Text style={styles.numberText}>
-                        {lineIndex + 1}
-                      </Text>
-                    </View>
-
-                    <Text style={styles.content}>{line}</Text>
-                  </View>
-                );
-              }
-
-              return (
-                <View key={itemKey} style={styles.lineRow}>
-                  <View style={styles.bullet} />
-
-                  <Text style={styles.content}>{line}</Text>
+            return (
+              <Pressable
+                key={itemKey}
+                style={styles.lineRow}
+                disabled={!isChecklistLoaded}
+                onPress={() => toggleIngredient(itemKey)}
+                accessibilityRole="checkbox"
+                accessibilityLabel={line}
+                accessibilityState={{
+                  checked: isChecked,
+                  disabled: !isChecklistLoaded,
+                }}
+              >
+                <View
+                  style={[
+                    styles.checkbox,
+                    isChecked && styles.checkboxChecked,
+                  ]}
+                >
+                  {isChecked && (
+                    <Text style={styles.checkmark}>✓</Text>
+                  )}
                 </View>
-              );
-            })}
-          </View>
-        );
-      })}
+
+                <Text
+                  style={[
+                    styles.content,
+                    isChecked && styles.checkedContent,
+                  ]}
+                >
+                  {line}
+                </Text>
+              </Pressable>
+            );
+          })}
+        </View>
+      )}
+
+      {preparationLines.length > 0 && (
+        <View style={styles.card}>
+          <Text style={styles.heading}>{labels.preparation}</Text>
+
+          {preparationLines.map((line, index) => (
+            <View key={index} style={styles.lineRow}>
+              <View style={styles.numberBadge}>
+                <Text style={styles.numberText}>
+                  {index + 1}
+                </Text>
+              </View>
+
+              <Text style={styles.content}>
+                {line.replace(/^\d+[.)]\s*/, "")}
+              </Text>
+            </View>
+          ))}
+        </View>
+      )}
+
+      {howToUseLines.length > 0 && (
+        <View style={styles.card}>
+          <Text style={styles.heading}>{labels.howToUse}</Text>
+
+          {howToUseLines.map((line, index) => (
+            <View key={index} style={styles.lineRow}>
+              <View style={styles.bullet} />
+              <Text style={styles.content}>{line}</Text>
+            </View>
+          ))}
+        </View>
+      )}
     </View>
   );
 }

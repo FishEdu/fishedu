@@ -4,10 +4,15 @@ import { useLanguage } from "../useLanguage/useLanguage"
 
 export const useFetchRecipes = () => {
   const { language } = useLanguage()
-  const endpoint = 'recipes'
-  const localStorageId = 'recipes'
 
-  const { data: recipes } = useFetchQuery<RecipesGetResponse>({ endpoint, localStorageId, language })
+  const endpoint = "recipes?publication_status=published"
+  const localStorageId = "recipes_published"
+
+  const { data: recipes } = useFetchQuery<RecipesGetResponse>({
+    endpoint,
+    localStorageId,
+    language,
+  })
 
   return recipes
 }

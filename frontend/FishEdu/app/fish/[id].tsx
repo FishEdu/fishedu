@@ -10,14 +10,17 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import { useMemo, useState } from "react";
 
+
 import {
   Image,
   Pressable,
+  ScrollView,
   StyleSheet,
   Text,
   View,
 } from "react-native";
 import Container from "../components/ui/Container";
+import { getBaseURL } from "../utils/getBaseURL";
 
 type FishParams = {
   id: string;
@@ -136,7 +139,7 @@ export default function FishDetails() {
     await toggleFavorite("fish", fishId, fish);
   };
 
-  // WYMIARY OCHRONNE
+
   const minProtectionLength =
     `${getTranslation(
       "fishDetails.minProtectionLength",
@@ -165,9 +168,9 @@ export default function FishDetails() {
 
   return (
     <Container>
-      <View
+      <ScrollView
         style={styles.screen}
-        // contentContainerStyle={styles.content}
+   
       >
         <Stack.Screen options={{ headerShown: false }} />
 
@@ -189,13 +192,6 @@ export default function FishDetails() {
 
         {!fish ? (
           <>
-            <View style={styles.heroImageContainer}>
-              <Image
-                source={require("../../assets/images/fish.jpg")}
-                alt="Fish image"
-                style={styles.heroImage}
-              />
-            </View>
 
             <View style={styles.mainCard}>
               <Text style={styles.emptyText}>
@@ -207,19 +203,23 @@ export default function FishDetails() {
             </View>
           </>
         ) : (
-          <>
+          <View style={[styles.spacing]}>
+     
             <View style={styles.heroImageContainer}>
               <Image
-                source={require("../../assets/images/fish.jpg")}
+                source={{ uri: getBaseURL() + fish.image }}
                 alt="Fish image"
                 style={styles.heroImage}
               />
 
+        
               <View style={styles.imageOverlay} />
 
+       
               <Text style={styles.fishName}>
                 {fish.name}
               </Text>
+
 
               <Pressable
                 onPress={() => {
@@ -252,8 +252,10 @@ export default function FishDetails() {
               </Pressable>
             </View>
 
+  
             <View style={styles.mainCard}>
 
+  
               <View style={styles.infoBlock}>
                 <Text style={styles.infoTitle}>
                   {getTranslation(
@@ -267,6 +269,7 @@ export default function FishDetails() {
                 </Text>
               </View>
 
+
               <View style={styles.infoBlock}>
                 <Text style={styles.infoTitle}>
                   {getTranslation(
@@ -279,6 +282,7 @@ export default function FishDetails() {
                   {fish.feedingPlaces}
                 </Text>
               </View>
+
 
               <View style={styles.infoBlock}>
                 <Text style={styles.infoTitle}>
@@ -294,6 +298,7 @@ export default function FishDetails() {
               </View>
             </View>
 
+
             <DetailSection
               title={getTranslation(
                 "fishDetails.preferences",
@@ -304,6 +309,7 @@ export default function FishDetails() {
               {fish.preferences}
             </DetailSection>
 
+    
             <DetailSection
               title={getTranslation(
                 "fishDetails.handling",
@@ -313,6 +319,7 @@ export default function FishDetails() {
             >
               {fish.handling}
             </DetailSection>
+
 
             <DetailSection
               title={getTranslation(
@@ -324,25 +331,11 @@ export default function FishDetails() {
               {[
                 minProtectionLength,
                 maxProtectionLength,
-                `${getTranslation(
-                  "fishSearch.endangered",
-                  languageCode
-                )}: ${
-                  fish.isEndangered
-                    ? getTranslation(
-                        "common.yes",
-                        languageCode
-                      )
-                    : getTranslation(
-                        "common.no",
-                        languageCode
-                      )
-                }`,
               ]}
             </DetailSection>
-          </>
-        )}
       </View>
+        )}
+      </ScrollView>
     </Container>
   );
 }
@@ -360,6 +353,7 @@ const createStyles = (colors: AppColors) =>
       padding: 16,
       paddingBottom: 32,
     },
+
 
     backButton: {
       alignItems: "center",
@@ -400,6 +394,7 @@ const createStyles = (colors: AppColors) =>
       right: 0,
     },
 
+
     fishName: {
       bottom: 10,
       color: colors.text.onPrimary,
@@ -415,6 +410,7 @@ const createStyles = (colors: AppColors) =>
       textShadowRadius: 4,
     },
 
+
     favoriteButton: {
       alignItems: "center",
       backgroundColor: colors.background.overlay,
@@ -426,6 +422,7 @@ const createStyles = (colors: AppColors) =>
       bottom: 12,
       width: 48,
     },
+
 
     mainCard: {
       backgroundColor: colors.background.card,
@@ -450,6 +447,7 @@ const createStyles = (colors: AppColors) =>
       fontSize: 16,
       lineHeight: 21,
     },
+
 
     sectionCard: {
       backgroundColor: colors.background.card,
@@ -494,5 +492,10 @@ const createStyles = (colors: AppColors) =>
     emptyText: {
       color: colors.text.muted,
       fontSize: 16,
+    },
+
+    spacing: {
+      gap: 16,
+      paddingBottom: 32,
     },
   });

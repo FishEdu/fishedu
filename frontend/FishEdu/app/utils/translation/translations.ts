@@ -26,13 +26,10 @@ export const translations = {
     
     'fishSearch.name': 'nazwa',
     'fishSearch.environment': 'środowisko',
-    'fishSearch.endangered': 'zagrożona',
     'fishSearch.searchFish': 'Wyszukaj rybę...',
     'fishSearch.fishNotFound': 'Nie znaleziono ryb',
     'fishSearch.results': 'Ryby',
-    'fishSearch.filter.all': 'Wszystkie',
-    'fishSearch.filter.endangered': 'Zagrożone',
-    'fishSearch.filter.notEndangered': 'Niezagrożone',
+
 
     'fishDetails.back': 'cofnij',
     'fishDetails.favorite': 'ulubiona ryba',
@@ -45,6 +42,7 @@ export const translations = {
     'fishDetails.minProtectionLength': 'Minimalny wymiar ochronny: ',
     'fishDetails.maxProtectionLength': 'Maksymalny wymiar ochronny:   ',
     'fishDetails.protectionLength.none': 'brak',
+    'fishDetails.protectionLength': 'Wymiar ochronny: ',
     
     'ecoTips.heading': 'WĘDKARSKIE PORADY EKOLOGICZNE',
     'recipes.search': 'Wyszukaj zanęty i przynęty...',
@@ -258,13 +256,10 @@ export const translations = {
 
     'fishSearch.name': 'name',
     'fishSearch.environment': 'environment',
-    'fishSearch.endangered': 'endangered',
     'fishSearch.searchFish': 'search fish...',
     'fishSearch.fishNotFound': 'No fish found',
     'fishSearch.results': 'Fish',
     'fishSearch.filter.all': 'All',
-    'fishSearch.filter.endangered': 'Endangered',
-    'fishSearch.filter.notEndangered': 'Not endangered',
 
     'fishDetails.back': 'back',
     'fishDetails.favorite': 'favorite fish',
@@ -275,8 +270,9 @@ export const translations = {
     'fishDetails.handling': 'handling',
     'fishDetails.protectionInPoland': 'protection in Poland',
     'fishDetails.minProtectionLength': 'min protection length: ',
-    'fishDetails.maxProtectionLength': 'min protection length: ',
+    'fishDetails.maxProtectionLength': 'max protection length: ',
     'fishDetails.protectionLength.none': 'none',
+    'fishDetails.protectionLength': 'Protection length: ',
     
     'ecoTips.heading': 'FISHING ECO TIPS',
     

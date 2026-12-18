@@ -1,119 +1,62 @@
-import { FishGetResponse } from "@/app/api/fish";
-import Container from "@/app/components/ui/Container";
-import { AppColors } from "@/app/constants/theme";
-import { useLanguage } from "@/app/hooks/useLanguage/useLanguage";
-import { useTheme } from "@/app/hooks/useTheme/useTheme";
-import FishList from "@components/FishSearch/FishList";
-import FishSearchInput from "@components/FishSearch/FishSearchInput";
-import { fetchFish } from "@utils/fetch/fish/fetchFish";
-import { getTranslation } from "@utils/translation/getTranslation";
-import { useFocusEffect } from "expo-router";
-import Ionicons from "@expo/vector-icons/Ionicons";
-import { useCallback, useMemo, useRef, useState } from "react";
+import { FishGetResponse } from "@/app/api/fish"
+import Container from "@/app/components/ui/Container"
+import { AppColors } from "@/app/constants/theme"
+import { useLanguage } from "@/app/hooks/useLanguage/useLanguage"
+import { useTheme } from "@/app/hooks/useTheme/useTheme"
+import FishList from "@components/FishSearch/FishList"
+import FishSearchInput from "@components/FishSearch/FishSearchInput"
+import { fetchFish } from "@utils/fetch/fish/fetchFish"
+import { getTranslation } from "@utils/translation/getTranslation"
+import { useFocusEffect } from "expo-router"
+import Ionicons from "@expo/vector-icons/Ionicons"
+import { useCallback, useRef, useState } from "react"
 import {
   ActivityIndicator,
-  Pressable,
   StyleSheet,
   Text,
   View,
-} from "react-native";
-import { useNetworkState } from "expo-network";
-
-type EndangeredFilter = "all" | "endangered" | "notEndangered";
-
-const filters: EndangeredFilter[] = [
-  "all",
-  "endangered",
-  "notEndangered",
-];
-
-const filterTranslationKeys = {
-  all: "fishSearch.filter.all",
-  endangered: "fishSearch.filter.endangered",
-  notEndangered: "fishSearch.filter.notEndangered",
-} as const;
+} from "react-native"
+import { useNetworkState } from "expo-network"
 
 export default function FishSearch() {
-  const { language } = useLanguage();
-  const { colors } = useTheme();
-  const styles = createStyles(colors);
+  const { language } = useLanguage()
+  const { colors } = useTheme()
+  const styles = createStyles(colors)
 
-  const [lastFishQuery, setLastFishQuery] = useState("");
-  const [fish, setFish] = useState<FishGetResponse[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [endangeredFilter, setEndangeredFilter] =
-    useState<EndangeredFilter>("all");
+  const [lastFishQuery, setLastFishQuery] = useState<string>("")
+  const [fish, setFish] = useState<FishGetResponse[]>([])
+  const [loading, setLoading] = useState(true)
 
-  const previousLanguage = useRef(language);
-  const hasLoaded = useRef(false);
-
-  const networkState = useNetworkState();
-
-  // Zabezpieczenie przed undefined.
-  const safeFish = Array.isArray(fish) ? fish : [];
-
-  const filteredFish = useMemo(() => {
-    if (endangeredFilter === "all") {
-      return safeFish;
-    }
-
-    return safeFish.filter(item =>
-      endangeredFilter === "endangered"
-        ? item.isEndangered
-        : !item.isEndangered
-    );
-  }, [endangeredFilter, safeFish]);
+  const previousLanguage = useRef(language)
+  const hasLoaded = useRef(false)
+  const networkState = useNetworkState()
 
   useFocusEffect(
     useCallback(() => {
-      let isActive = true;
+      let isActive = true
 
       const load = async () => {
-        setLoading(true);
+        setLoading(true)
 
-        try {
-          const result = await fetchFish(
-            networkState.isConnected
-          );
+        const { fish } = await fetchFish(networkState.isConnected)
 
-          if (!isActive) return;
+        if (!isActive) return
 
-          const fishList = Array.isArray(result?.fish)
-            ? result.fish
-            : [];
+        setFish(fish)
+        previousLanguage.current = language
+        hasLoaded.current = true
+        setLoading(false)
+      }
 
-          setFish(fishList);
-
-          previousLanguage.current = language;
-          hasLoaded.current = true;
-        } catch (error) {
-          console.error(
-            "[FishSearch] Nie udało się pobrać ryb:",
-            error
-          );
-
-          if (isActive) {
-            setFish([]);
-          }
-        } finally {
-          if (isActive) {
-            setLoading(false);
-          }
-        }
-      };
-
-      if (
-        previousLanguage.current !== language ||
-        !hasLoaded.current
-      ) {
-        void load();
+      if (previousLanguage.current !== language || !hasLoaded.current) {
+        void load()
       }
 
       return () => {
-        isActive = false;
-      };
+        isActive = false
+      }
     }, [language, networkState.isConnected])
-  );
+  )
 
   return (
     <Container>
@@ -144,53 +87,6 @@ export default function FishSearch() {
           </View>
         ) : (
           <>
-            <View style={styles.filterList}>
-              {filters.map(filter => {
-                const isActive = endangeredFilter === filter;
-
-                return (
-                  <Pressable
-                    key={filter}
-                    accessibilityRole="button"
-                    accessibilityState={{ selected: isActive }}
-                    onPress={() => setEndangeredFilter(filter)}
-                    style={[
-                      styles.filter,
-                      isActive &&
-                        filter === "all" &&
-                        styles.filterAllActive,
-                      isActive &&
-                        filter === "endangered" &&
-                        styles.filterEndangeredActive,
-                      isActive &&
-                        filter === "notEndangered" &&
-                        styles.filterNotEndangeredActive,
-                    ]}
-                  >
-                    <Text
-                      style={[
-                        styles.filterText,
-                        isActive &&
-                          filter === "all" &&
-                          styles.filterTextAllActive,
-                        isActive &&
-                          filter === "endangered" &&
-                          styles.filterTextEndangeredActive,
-                        isActive &&
-                          filter === "notEndangered" &&
-                          styles.filterTextNotEndangeredActive,
-                      ]}
-                    >
-                      {getTranslation(
-                        filterTranslationKeys[filter],
-                        language
-                      )}
-                    </Text>
-                  </Pressable>
-                );
-              })}
-            </View>
-
             <View style={styles.resultsHeader}>
               <Text style={styles.resultsTitle}>
                 {getTranslation("fishSearch.results", language)}
