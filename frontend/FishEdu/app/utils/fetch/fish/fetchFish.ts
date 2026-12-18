@@ -59,8 +59,8 @@ export const fetchFish: (isConnected: boolean | undefined, name?: string) => Pro
   }
   
   const endpoint = nameIncluded
-    ? `fish/search/${name}?language=${language}` 
-    : `fish?language=${language}`
+    ? `fish/search/${name}?language=${language}&publicationStatus=published` 
+    : `fish?language=${language}&publicationStatus=published`
 
   console.log('Hit from API')
   const fish = await fetchApi(endpoint)

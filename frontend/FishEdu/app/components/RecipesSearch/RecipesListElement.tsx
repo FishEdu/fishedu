@@ -1,35 +1,36 @@
+import { RecipesGetResponse } from "@/app/api/recipes";
+import { AppColors } from "@/app/constants/theme";
+import { useTheme } from "@/app/hooks/useTheme/useTheme";
+import { router } from "expo-router";
+import Ionicons from "@expo/vector-icons/Ionicons";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 
-import { RecipesGetResponse } from "@/app/api/recipes"
-import { AppColors } from "@/app/constants/theme"
-import { useTheme } from "@/app/hooks/useTheme/useTheme"
-import { router } from "expo-router"
-import Ionicons from "@expo/vector-icons/Ionicons"
-import { Pressable, StyleSheet, Text, View } from "react-native"
-
-function getRecommendedFish(content: string) {
-  const match = content.match(
-    /(?:Polecana na|Polecane na|Polecany na|Recommended for)\s*:\s*([\s\S]*?)(?=\n\s*\n|\n\s*(?:Składniki|Przygotowanie|Sposób użycia|Ingredients|Preparation|How to use)\s*:|$)/i
-  )
-
-  if (!match) return ""
-
-  return match[1]
+function getRecommendedFish(fish: string) {
+  return (fish ?? "")
+    .replace(/\\r\\n/g, "\n")
+    .replace(/\\n/g, "\n")
+    .replace(/\r\n/g, "\n")
+    .replace(/\r/g, "\n")
     .split("\n")
     .map(item => item.replace(/^\s*[-•*]\s*/, "").trim())
     .filter(Boolean)
-    .slice(0, 3)
-    .join(" · ")
+    .join(" · ");
 }
 
 export default function RecipesListElement({
   id,
-  content,
   name,
+  content,
+  fish,
+  ingredients,
+  preparation,
+  how_to_use,
+  language,
 }: RecipesGetResponse) {
-  const { colors } = useTheme()
-  const styles = createStyles(colors)
+  const { colors } = useTheme();
+  const styles = createStyles(colors);
 
-  const recommendedFish = getRecommendedFish(content ?? "")
+  const recommendedFish = getRecommendedFish(fish);
 
   const handlePress = () => {
     const recipeDetailsHref = {
@@ -38,11 +39,16 @@ export default function RecipesListElement({
         id: String(id),
         name,
         content,
+        fish,
+        ingredients,
+        preparation,
+        how_to_use,
+        language,
       },
-    } as unknown as Parameters<typeof router.push>[0]
+    } as unknown as Parameters<typeof router.push>[0];
 
-    router.push(recipeDetailsHref)
-  }
+    router.push(recipeDetailsHref);
+  };
 
   return (
     <Pressable
@@ -76,12 +82,10 @@ export default function RecipesListElement({
       <Ionicons
         name="chevron-forward"
         size={20}
-        color={colors.primary
-
-        }
+        color={colors.primary}
       />
     </Pressable>
-  )
+  );
 }
 
 const createStyles = (colors: AppColors) =>
@@ -97,10 +101,12 @@ const createStyles = (colors: AppColors) =>
       borderWidth: 1,
       borderColor: colors.border.subtle,
     },
+
     containerPressed: {
       opacity: 0.75,
       transform: [{ scale: 0.99 }],
     },
+
     iconContainer: {
       width: 48,
       height: 48,
@@ -109,29 +115,23 @@ const createStyles = (colors: AppColors) =>
       alignItems: "center",
       justifyContent: "center",
     },
+
     textContainer: {
       flex: 1,
       minWidth: 0,
       gap: 5,
     },
+
     name: {
       color: colors.text.main,
       fontSize: 16,
       fontWeight: "600",
       lineHeight: 22,
     },
+
     description: {
       color: colors.text.muted,
       fontSize: 13,
       lineHeight: 18,
     },
-
-    chevronContainer: {
-      width: 34,
-      height: 34,
-      borderRadius: 17,
-      backgroundColor: colors.background.primarySoft,
-      alignItems: "center",
-      justifyContent: "center",
-    },
-  })
+  });
