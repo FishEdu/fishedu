@@ -185,6 +185,14 @@ export default function TabsLayout() {
           headerShown: false,
         }}
       />
+      
+      <Tabs.Screen
+        name="protectedCatch"
+        options={{
+          href: null,
+          headerShown: false,
+        }}
+      />
     </Tabs>
 
   );
