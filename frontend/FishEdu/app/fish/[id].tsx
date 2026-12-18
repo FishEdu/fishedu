@@ -50,7 +50,6 @@ const parseFishParam = (param?: string | string[]) => {
   }
 };
 
-
 function DetailSection({
   title,
   children,
@@ -105,7 +104,6 @@ function DetailSection({
   );
 }
 
-
 export default function FishDetails() {
   const params = useLocalSearchParams<FishParams>();
 
@@ -122,7 +120,6 @@ export default function FishDetails() {
     normalizeParam(params.id) ?? fish?.id
   );
 
-
   const {
     favorites,
     ready,
@@ -137,9 +134,9 @@ export default function FishDetails() {
     fishId > 0;
 
   const handleToggleFavorite = async () => {
-    if (!canToggleFavorite) return;
+    if (!canToggleFavorite || !fish) return;
 
-    await toggleFavorite("fish", fishId);
+    await toggleFavorite("fish", fishId, fish);
   };
 
 
@@ -177,7 +174,7 @@ export default function FishDetails() {
       >
         <Stack.Screen options={{ headerShown: false }} />
 
-  
+
         <Pressable
           onPress={() => router.back()}
           style={styles.backButton}

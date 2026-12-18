@@ -1,4 +1,3 @@
-
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
 export type OfflineFavoriteKind = "fish" | "material";
@@ -8,157 +7,109 @@ export type OfflineFavorites = {
   material_ids: number[];
 };
 
-export type PendingFavoriteChange = {
-  changeId: string;
-  kind: OfflineFavoriteKind;
-  id: number;
-  saved: boolean;
-};
-
-type OfflineState = {
-  favorites: OfflineFavorites;
-  pending: PendingFavoriteChange[];
-};
-
 const STORAGE_KEY = "@fishedu/favorites/offline-v1";
 
-const emptyState = (): OfflineState => ({
-  favorites: {
-    fish_ids: [],
-    material_ids: [],
-  },
-  pending: [],
+const emptyFavorites = (): OfflineFavorites => ({
+  fish_ids: [],
+  material_ids: [],
 });
 
 let writeQueue: Promise<unknown> = Promise.resolve();
 
-function serialize<T>(operation: () => Promise<T>): Promise<T> {
+function serialize<T>(
+  operation: () => Promise<T>
+): Promise<T> {
   const result = writeQueue.then(operation);
+
   writeQueue = result.then(
     () => undefined,
     () => undefined
   );
+
   return result;
 }
 
-async function readState(): Promise<OfflineState> {
-  const raw = await AsyncStorage.getItem(STORAGE_KEY);
+function normalizeIds(value: unknown): number[] {
+  if (!Array.isArray(value)) return [];
 
-  if (!raw) return emptyState();
-
-  const parsed = JSON.parse(raw) as OfflineState;
-
-  return {
-    favorites: {
-      fish_ids: parsed.favorites?.fish_ids ?? [],
-      material_ids: parsed.favorites?.material_ids ?? [],
-    },
-    pending: parsed.pending ?? [],
-  };
+  return [
+    ...new Set(
+      value.filter(
+        (id): id is number =>
+          typeof id === "number" &&
+          Number.isSafeInteger(id) &&
+          id > 0
+      )
+    ),
+  ];
 }
 
-async function writeState(state: OfflineState) {
+async function readState(): Promise<OfflineFavorites> {
+  const raw = await AsyncStorage.getItem(STORAGE_KEY);
+
+  if (!raw) {
+    return emptyFavorites();
+  }
+
+  try {
+    const parsed = JSON.parse(raw);
+
+    const favorites = parsed.favorites ?? parsed;
+
+    return {
+      fish_ids: normalizeIds(favorites.fish_ids),
+      material_ids: normalizeIds(favorites.material_ids),
+    };
+  } catch {
+    return emptyFavorites();
+  }
+}
+
+async function writeState(
+  favorites: OfflineFavorites
+) {
   await AsyncStorage.setItem(
     STORAGE_KEY,
-    JSON.stringify(state)
+    JSON.stringify({
+      favorites,
+    })
   );
 }
 
-export async function getOfflineFavorites() {
-  const state = await readState();
-  return state.favorites;
-}
+export async function getOfflineFavorites(): Promise<OfflineFavorites> {
+  await writeQueue;
 
-export async function getPendingFavoriteChanges() {
-  const state = await readState();
-  return state.pending;
+  return readState();
 }
 
 export async function saveFavoriteOffline(
   kind: OfflineFavoriteKind,
   id: number,
   saved: boolean
-) {
+): Promise<OfflineFavorites> {
   return serialize(async () => {
-    if (!Number.isInteger(id) || id <= 0) {
+    if (!Number.isSafeInteger(id) || id <= 0) {
       throw new Error("Invalid favorite ID");
     }
 
-    const state = await readState();
+    const favorites = await readState();
 
     const field =
-      kind === "fish" ? "fish_ids" : "material_ids";
+      kind === "fish"
+        ? "fish_ids"
+        : "material_ids";
 
-    const ids = state.favorites[field];
+    const ids = favorites[field];
 
-    state.favorites[field] = saved
-      ? [...new Set([...ids, id])]
-      : ids.filter(value => value !== id);
-
-    // Zachowujemy tylko ostatnią zmianę dla tego elementu.
-    state.pending = state.pending.filter(
-      change => !(change.kind === kind && change.id === id)
-    );
-
-    state.pending.push({
-      changeId: `${Date.now()}-${Math.random()}`,
-      kind,
-      id,
-      saved,
-    });
-
-    await writeState(state);
-
-    return state.favorites;
-  });
-}
-
-export async function mergeServerFavorites(
-  serverFavorites: OfflineFavorites
-) {
-  return serialize(async () => {
-    const state = await readState();
-
-    const result: OfflineFavorites = {
-      fish_ids: [...serverFavorites.fish_ids],
-      material_ids: [...serverFavorites.material_ids],
+    const updated: OfflineFavorites = {
+      ...favorites,
+      [field]: saved
+        ? [...new Set([...ids, id])]
+        : ids.filter(value => value !== id),
     };
 
-    // Lokalne, niewysłane zmiany mają pierwszeństwo.
-    for (const change of state.pending) {
-      const field =
-        change.kind === "fish"
-          ? "fish_ids"
-          : "material_ids";
+    await writeState(updated);
 
-      if (change.saved) {
-        result[field] = [
-          ...new Set([...result[field], change.id]),
-        ];
-      } else {
-        result[field] = result[field].filter(
-          id => id !== change.id
-        );
-      }
-    }
-
-    state.favorites = result;
-    await writeState(state);
-
-    return result;
-  });
-}
-
-export async function confirmFavoriteSynced(
-  changeId: string
-) {
-  return serialize(async () => {
-    const state = await readState();
-
-    state.pending = state.pending.filter(
-      change => change.changeId !== changeId
-    );
-
-    await writeState(state);
+    return updated;
   });
 }

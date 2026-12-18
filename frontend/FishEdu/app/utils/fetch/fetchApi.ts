@@ -9,10 +9,19 @@ export const fetchApi = async (endpoint: string) => {
   const response = await fetch(url)
 
   console.log(`FETCHING: ${url}`)
-  if(!response.ok) {
-    console.error(`FETCH FAILED. Status: ${response.status}.`)
-    return
-  }
+    if (!response.ok) {
+      const errorBody = await response.text();
+
+      console.error(
+        `FETCH FAILED. Status: ${response.status}.`,
+        `URL: ${url}`,
+        `Response: ${errorBody}`
+      );
+
+      throw new Error(
+        `Request failed with status ${response.status}: ${errorBody}`
+      );
+    }
 
   const json = await response.json()
 

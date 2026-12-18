@@ -1,26 +1,18 @@
-
 import {
   useCallback,
-  useEffect,
   useRef,
   useState,
 } from "react";
 
-import {
-  useFocusEffect,
-} from "expo-router";
-
+import { useFocusEffect } from "expo-router";
 import { Alert } from "react-native";
-import NetInfo from "@react-native-community/netinfo";
 
-import {
-  useLanguage,
-} from "@/app/hooks/useLanguage/useLanguage";
+import { useLanguage } from "@/app/hooks/useLanguage/useLanguage";
 
 import {
   emptyFavorites,
   FavoriteKind,
-  fetchFavorites,
+  FavoriteItem,
   getCachedFavorites,
   setFavorite,
   subscribeFavorites,
@@ -29,9 +21,7 @@ import {
 export function useFavorites() {
   const { languageCode } = useLanguage();
 
-  const [favorites, setFavorites] =
-    useState(emptyFavorites);
-
+  const [favorites, setFavorites] = useState(emptyFavorites);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [ready, setReady] = useState(false);
@@ -42,24 +32,17 @@ export function useFavorites() {
   useFocusEffect(
     useCallback(() => {
       let active = true;
-      let generation = 0;
 
       const load = async () => {
-        const current = ++generation;
-
         setLoading(true);
 
-        // 1. Najpierw dane lokalne.
         try {
-          const cached = await getCachedFavorites(
-            languageCode
-          );
+          const local = await getCachedFavorites(languageCode);
 
-          if (active && current === generation) {
-            setFavorites(cached);
+          if (active) {
+            setFavorites(local);
             setReady(true);
             setError(false);
-            setLoading(false);
           }
         } catch (error) {
           console.error(
@@ -67,34 +50,12 @@ export function useFavorites() {
             error
           );
 
-          if (active && current === generation) {
+          if (active) {
             setReady(false);
             setError(true);
           }
-        }
-
-        // 2. Potem synchronizacja z serwerem.
-        try {
-          const remote = await fetchFavorites(
-            languageCode
-          );
-
-          if (active && current === generation) {
-            setFavorites(remote);
-            setReady(true);
-            setError(false);
-          }
-          } catch (error) {
-            console.error(
-              "[Favorites] Błąd synchronizacji z serwerem:",
-              error
-            );
-
-            if (active && current === generation) {
-              setError(true);
-            }
-          } finally {
-          if (active && current === generation) {
+        } finally {
+          if (active) {
             setLoading(false);
           }
         }
@@ -104,8 +65,9 @@ export function useFavorites() {
         void load();
       };
 
-      const unsubscribe =
-        subscribeFavorites(reload.current);
+      const unsubscribe = subscribeFavorites(() => {
+        reload.current();
+      });
 
       void load();
 
@@ -117,30 +79,10 @@ export function useFavorites() {
     }, [languageCode])
   );
 
-  // Ponów synchronizację po odzyskaniu internetu.
-  useEffect(() => {
-    let wasOnline: boolean | null = null;
-
-    const unsubscribe = NetInfo.addEventListener(
-      state => {
-        const online =
-          state.isConnected === true &&
-          state.isInternetReachable !== false;
-
-        if (wasOnline === false && online) {
-          reload.current();
-        }
-
-        wasOnline = online;
-      }
-    );
-
-    return unsubscribe;
-  }, []);
-
   const toggleFavorite = async (
     kind: FavoriteKind,
-    id: number
+    id: number,
+    item?: FavoriteItem
   ) => {
     const key = `${kind}:${id}`;
 
@@ -148,13 +90,12 @@ export function useFavorites() {
 
     if (!ready) {
       Alert.alert(
-        languageCode === "pl"
-          ? "Ulubione"
-          : "Favorites",
+        languageCode === "pl" ? "Ulubione" : "Favorites",
         languageCode === "pl"
           ? "Nie udało się odczytać lokalnych danych."
           : "Could not read local favorites."
       );
+
       return;
     }
 
@@ -168,33 +109,22 @@ export function useFavorites() {
     const saved = !ids.includes(id);
 
     try {
-      await setFavorite(kind, id, saved);
+      await setFavorite(
+        kind,
+        id,
+        saved,
+        languageCode,
+        item
+      );
 
-      setFavorites(current => {
-        const field =
-          kind === "fish"
-            ? "fish_ids"
-            : "material_ids";
+      const updated = await getCachedFavorites(languageCode);
 
-        return {
-          ...current,
-          [field]: saved
-            ? [
-                ...new Set([
-                  ...current[field],
-                  id,
-                ]),
-              ]
-            : current[field].filter(
-                value => value !== id
-              ),
-        };
-      });
-    } catch {
+      setFavorites(updated);
+    } catch (error) {
+      console.error("[Favorites] Błąd zapisu:", error);
+
       Alert.alert(
-        languageCode === "pl"
-          ? "Błąd zapisu"
-          : "Save error",
+        languageCode === "pl" ? "Błąd zapisu" : "Save error",
         languageCode === "pl"
           ? "Nie udało się zapisać ulubionych na urządzeniu."
           : "Could not save favorites on this device."

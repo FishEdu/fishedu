@@ -21,7 +21,9 @@ export default function EducationMaterialHeader({ material }: { material: Educat
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={getTranslation(isFavorite ? "education.favorite.remove" : "education.favorite.add", language)}
-          onPress={() => toggleFavorite(material.id)}
+          onPress={() => {
+            void toggleFavorite(material);
+          }}
           style={styles.favoriteButton}
         >
           <Ionicons

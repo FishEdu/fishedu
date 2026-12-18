@@ -1,5 +1,5 @@
+import { EducationMaterial } from "@/app/api/education";
 import { useFavorites } from "@/app/hooks/useFavorites/useFavorites";
-
 
 export const useEducationFavorites = () => {
   const {
@@ -11,7 +11,12 @@ export const useEducationFavorites = () => {
   return {
     favoriteIds: favorites.material_ids,
     isReady: ready,
-    toggleFavorite: (materialId: number) =>
-      toggleFavorite("material", materialId),
+
+    toggleFavorite: (material: EducationMaterial) =>
+      toggleFavorite(
+        "material",
+        material.id,
+        material
+      ),
   };
 };

@@ -6,9 +6,11 @@ import { useLanguage } from "../useLanguage/useLanguage"
 export const useFetchFish = (name: string | undefined) => {
   const { language } = useLanguage()
    
-  const endpoint = name === '' || !name 
-    ? `fish`
-    : `fish/search/${name}`
+  const normalizedName = name?.trim();
+
+  const endpoint = normalizedName
+    ? `fish/search/${encodeURIComponent(normalizedName)}`
+    : "fish";
 
   const {
     data

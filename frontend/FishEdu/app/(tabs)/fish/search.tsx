@@ -74,7 +74,7 @@ export default function FishSearch() {
               {getTranslation("common.loading", language)}
             </Text>
           </View>
-        ) : fish.length === 0 ? (
+        ) : safeFish.length === 0 ? (
           <View style={styles.emptyState}>
             <Ionicons
               name="fish-outline"
@@ -93,12 +93,28 @@ export default function FishSearch() {
               </Text>
             </View>
 
-            <FishList fish={fish} />
+            {filteredFish.length > 0 ? (
+              <FishList fish={filteredFish} />
+            ) : (
+              <View style={styles.emptyState}>
+                <Ionicons
+                  name="fish-outline"
+                  size={40}
+                  color={colors.text.muted}
+                />
+                <Text style={styles.feedback}>
+                  {getTranslation(
+                    "fishSearch.fishNotFound",
+                    language
+                  )}
+                </Text>
+              </View>
+            )}
           </>
         )}
       </View>
     </Container>
-  )
+  );
 }
 
 const createStyles = (colors: AppColors) =>
@@ -108,24 +124,59 @@ const createStyles = (colors: AppColors) =>
       gap: 14,
       paddingBottom: 32,
     },
-
+    filterList: {
+      flexDirection: "row",
+      flexWrap: "wrap",
+      gap: 8,
+    },
+    filter: {
+      backgroundColor: colors.background.card,
+      borderColor: colors.border.subtle,
+      borderRadius: 16,
+      borderWidth: 1,
+      paddingHorizontal: 11,
+      paddingVertical: 7,
+    },
+    filterAllActive: {
+      backgroundColor: colors.background.primarySoft,
+      borderColor: colors.primary,
+    },
+    filterEndangeredActive: {
+      backgroundColor: colors.background.dangerSoft,
+      borderColor: colors.danger,
+    },
+    filterNotEndangeredActive: {
+      backgroundColor: colors.background.secondarySoft,
+      borderColor: colors.secondary,
+    },
+    filterText: {
+      color: colors.text.muted,
+      fontSize: 13,
+      fontWeight: "600",
+    },
+    filterTextAllActive: {
+      color: colors.primary,
+    },
+    filterTextEndangeredActive: {
+      color: colors.danger,
+    },
+    filterTextNotEndangeredActive: {
+      color: colors.secondary,
+    },
     resultsHeader: {
       marginTop: 2,
     },
-
     resultsTitle: {
       color: colors.text.main,
       fontSize: 18,
       fontWeight: "700",
     },
-
     loadingState: {
       alignItems: "center",
       flex: 1,
       gap: 10,
       justifyContent: "center",
     },
-
     emptyState: {
       alignItems: "center",
       flex: 1,
@@ -133,10 +184,9 @@ const createStyles = (colors: AppColors) =>
       justifyContent: "center",
       paddingBottom: 80,
     },
-
     feedback: {
       color: colors.text.muted,
       fontSize: 16,
       textAlign: "center",
     },
-  })
+  });
