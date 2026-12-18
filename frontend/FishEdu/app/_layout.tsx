@@ -1,15 +1,15 @@
 
 import {
-  Stack,
   DefaultTheme,
   ThemeProvider as NavigationThemeProvider,
+  Stack,
 } from "expo-router";
 
+import { StatusBar } from "expo-status-bar";
+import { OfflineBanner } from "./components/ui/OfflineBanner";
+import { LanguageProvider } from "./hooks/useLanguage/LanguageProvider";
 import { ThemeProvider } from "./hooks/useTheme/ThemeProvider";
 import { useTheme } from "./hooks/useTheme/useTheme";
-import { StatusBar } from "expo-status-bar";
-import { LanguageProvider } from "./hooks/useLanguage/LanguageProvider";
-import { OfflineBanner } from "./components/ui/OfflineBanner";
 
 function Navigation() {
   const { colors, mode } = useTheme();
