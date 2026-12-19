@@ -3,10 +3,10 @@ import { AppColors } from "@/app/constants/theme";
 import { useTheme } from "@/app/hooks/useTheme/useTheme";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { router } from "expo-router";
+import { ReactNode } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useLanguage } from "../hooks/useLanguage/useLanguage";
 import { getTranslation } from "../utils/translation/getTranslation";
-import { ReactNode } from "react";
 
 export default function Index() {
   const { language } = useLanguage()
@@ -22,7 +22,10 @@ export default function Index() {
         
         <View style={styles.buttonsContainer}>
           <ButtonRow>
-            <Pressable style={[styles.button]}>
+            <Pressable 
+              style={[styles.button]}
+              onPress={() =>  router.push('/(tabs)/beginnerEssentials')}
+            >
               <Ionicons
                 name='library'
                 size={40}

@@ -185,9 +185,16 @@ export default function TabsLayout() {
           headerShown: false,
         }}
       />
-      
       <Tabs.Screen
-        name="protectedCatch"
+        name="beginnerEssentials/index"
+        options={{
+          href: null,
+          headerShown: false,
+        }}
+      />
+
+      <Tabs.Screen
+        name="beginnerEssentials/protectedCatch"
         options={{
           href: null,
           headerShown: false,

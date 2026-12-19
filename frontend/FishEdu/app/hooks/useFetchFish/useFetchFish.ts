@@ -3,7 +3,7 @@ import { useFetchQuery } from "../useFetchQuery/useFetchQuery"
 import { useLanguage } from "../useLanguage/useLanguage"
 
 
-export const useFetchFish = (name: string | undefined) => {
+export const useFetchFish = (name: string | undefined, isConnected: boolean | undefined) => {
   const { language } = useLanguage()
    
   const normalizedName = name?.trim();
@@ -13,15 +13,20 @@ export const useFetchFish = (name: string | undefined) => {
     : "fish";
 
   const {
-    data
+    data,
+    error,
+    loading
   } = useFetchQuery<FishGetResponse>({
     endpoint: endpoint,
     localStorageId: 'fish',
-    language
+    language,
+    isConnected
   })
 
   return { 
     data,
+    error,
+    loading,
     fetchFish: useFetchFish 
   }
 }

@@ -3,7 +3,6 @@ export async function fetchData<T>(
   language: string | null
 ): Promise<T[]> {
   const separator = endpoint.includes("?") ? "&" : "?"
-  console.warn(separator)
 
   const languageQuery = language
     ? `language=${encodeURIComponent(language)}`
@@ -15,7 +14,9 @@ export async function fetchData<T>(
   
   console.log(url)
 
-  const response = await fetch(url)
+  const response = await fetch(url, {
+    signal: AbortSignal.timeout(2000)
+  })
 
   if (!response.ok) {
     throw new Error("Failed to fetch data")
