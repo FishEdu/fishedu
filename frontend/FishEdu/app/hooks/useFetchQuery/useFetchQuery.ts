@@ -11,6 +11,7 @@ import { CacheEntry } from "@/app/types/cache"
 import { FetchQueryArguments } from "@/app/types/fetch"
 import { UseFetchQueryReturn } from "@/app/types/useFetchQueryReturn"
 import { getBaseApiUrl } from "@/app/utils/getBaseApiUrl"
+import { useNetworkState } from "expo-network"
 import { useFocusEffect } from "expo-router"
 import { useCallback, useState } from "react"
 
@@ -18,11 +19,11 @@ export function useFetchQuery<T>({
   endpoint,
   localStorageId,
   language,
-  isConnected,
 }: FetchQueryArguments): UseFetchQueryReturn<T> {
   const [data, setData] = useState<T[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<Error | null>(null)
+  const {isConnected} = useNetworkState()
 
   useFocusEffect(
     useCallback(() => {

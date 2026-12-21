@@ -9,8 +9,8 @@ export const useFetchFish = (name: string | undefined, isConnected: boolean | un
   const normalizedName = name?.trim();
 
   const endpoint = normalizedName
-    ? `fish/search/${encodeURIComponent(normalizedName)}`
-    : "fish";
+    ? `fish/search/${encodeURIComponent(normalizedName)}?language=${encodeURIComponent(language)}&publicationStatus=published`
+    : `fish?language=${encodeURIComponent(language)}&publicationStatus=published`;
 
   const {
     data,
@@ -20,7 +20,6 @@ export const useFetchFish = (name: string | undefined, isConnected: boolean | un
     endpoint: endpoint,
     localStorageId: 'fish',
     language,
-    isConnected
   })
 
   return { 
