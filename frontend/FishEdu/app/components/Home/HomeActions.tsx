@@ -26,6 +26,7 @@ export default function HomeActions() {
       <HomeActionCard
         icon="book"
         label={getTranslation("home.button.fishingMethods", language)}
+        onPress={() => router.push("/fishingMethods")}
       />
 
       <HomeActionCard
