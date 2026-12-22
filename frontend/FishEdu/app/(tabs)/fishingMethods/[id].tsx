@@ -1,20 +1,33 @@
 import { useEffect, useState } from "react";
-import {ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View,} from "react-native";
+
+import {
+  ActivityIndicator,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from "react-native";
 
 import { router, useLocalSearchParams } from "expo-router";
+import Ionicons from "@expo/vector-icons/Ionicons";
 
 import BackButton from "@/app/components/ui/BackButton";
 
 import { useFetchFishingMethodDetails } from "@/app/hooks/useFetchFishingMethodDetails/useFetchFishingMethodDetails";
 import { useTheme } from "@/app/hooks/useTheme/useTheme";
-import Ionicons from "@expo/vector-icons/Ionicons";
-
-import type {FishingSetup, FishingSetupItem, FishingSubmethod, } from "@/app/types/fishingMethods";
-import { getTranslation } from "@/app/utils/translation/getTranslation";
 import { useLanguage } from "@/app/hooks/useLanguage/useLanguage";
 
+import type {
+  FishingRigApiResponse,
+} from "@/app/types/fishingMethods";
+
+import { getTranslation } from "@/app/utils/translation/getTranslation";
+
 export default function FishingMethodDetailsScreen() {
-  const { id } = useLocalSearchParams<{ id: string | string[] }>();
+  const { id } = useLocalSearchParams<{
+    id: string | string[];
+  }>();
 
   const parsedId = Number(Array.isArray(id) ? id[0] : id);
 
@@ -24,9 +37,8 @@ export default function FishingMethodDetailsScreen() {
       : null;
 
   const { colors } = useTheme();
-
   const { languageCode } = useLanguage();
-  
+
   const {
     data: method,
     loading,
@@ -34,7 +46,7 @@ export default function FishingMethodDetailsScreen() {
     refetch,
   } = useFetchFishingMethodDetails(methodId);
 
-  const [selectedSubmethodId, setSelectedSubmethodId] =
+  const [selectedTechniqueId, setSelectedTechniqueId] =
     useState<number | null>(null);
 
   const [expandedSetupIds, setExpandedSetupIds] =
@@ -43,28 +55,26 @@ export default function FishingMethodDetailsScreen() {
   useEffect(() => {
     if (!method) return;
 
-    setSelectedSubmethodId(method.submethods[0]?.id ?? null);
+    setSelectedTechniqueId(
+      method.techniques[0]?.id ?? null
+    );
+
     setExpandedSetupIds([]);
   }, [method?.id]);
 
-  const submethods = [...(method?.submethods ?? [])].sort(
-    (a, b) => a.sort_order - b.sort_order
-  );
+  const techniques = method?.techniques ?? [];
 
-  const hasSubmethods = submethods.length > 0;
+  const hasTechniques = techniques.length > 0;
 
-  const selectedSubmethod: FishingSubmethod | undefined =
-    hasSubmethods
-      ? submethods.find(
-          (submethod) => submethod.id === selectedSubmethodId
-        ) ?? submethods[0]
-      : undefined;
+  const selectedTechnique = hasTechniques
+    ? techniques.find(
+        (technique) => technique.id === selectedTechniqueId
+      ) ?? techniques[0]
+    : undefined;
 
-  const setups: FishingSetup[] = [
-    ...(hasSubmethods
-      ? selectedSubmethod?.setups ?? []
-      : method?.setups ?? []),
-  ].sort((a, b) => a.sort_order - b.sort_order);
+  const rigs: FishingRigApiResponse[] = hasTechniques
+    ? selectedTechnique?.rigs ?? []
+    : method?.rigs ?? [];
 
   const toggleSetup = (setupId: number) => {
     setExpandedSetupIds((previous) =>
@@ -74,72 +84,12 @@ export default function FishingMethodDetailsScreen() {
     );
   };
 
-  const renderSetupItem = (
-    item: FishingSetupItem,
-    index: number
-  ) => (
-    <View key={item.id} style={styles.itemRow}>
-      <View
-        style={[
-          styles.itemNumber,
-          { backgroundColor: colors.background.primarySoft },
-        ]}
-      >
-        <Text
-          style={[
-            styles.itemNumberText,
-            { color: colors.primary },
-          ]}
-        >
-          {index + 1}
-        </Text>
-      </View>
-
-      <View style={styles.itemContent}>
-        <Text
-          style={[
-            styles.itemName,
-            { color: colors.text.main },
-          ]}
-        >
-          {item.name}
-        </Text>
-
-        {item.quantity ? (
-          <Text
-            style={[
-              styles.itemQuantity,
-              { color: colors.primary },
-            ]}
-          >
-            {item.quantity}
-          </Text>
-        ) : null}
-
-        {item.description ? (
-          <Text
-            style={[
-              styles.itemDescription,
-              { color: colors.text.muted },
-            ]}
-          >
-            {item.description}
-          </Text>
-        ) : null}
-      </View>
-    </View>
-  );
-
-  const renderSetup = (setup: FishingSetup) => {
-    const isExpanded = expandedSetupIds.includes(setup.id);
-
-    const items = [...(setup.items ?? [])].sort(
-      (a, b) => a.sort_order - b.sort_order
-    );
+  const renderSetup = (rig: FishingRigApiResponse) => {
+    const isExpanded = expandedSetupIds.includes(rig.id);
 
     return (
       <View
-        key={setup.id}
+        key={rig.id}
         style={[
           styles.setupCard,
           {
@@ -149,7 +99,7 @@ export default function FishingMethodDetailsScreen() {
         ]}
       >
         <Pressable
-          onPress={() => toggleSetup(setup.id)}
+          onPress={() => toggleSetup(rig.id)}
           style={styles.setupHeader}
         >
           <View style={styles.setupHeaderContent}>
@@ -159,20 +109,8 @@ export default function FishingMethodDetailsScreen() {
                 { color: colors.text.main },
               ]}
             >
-              {setup.name}
+              {rig.title}
             </Text>
-
-            {setup.description ? (
-              <Text
-                style={[
-                  styles.setupDescription,
-                  { color: colors.text.muted },
-                ]}
-                numberOfLines={isExpanded ? undefined : 2}
-              >
-                {setup.description}
-              </Text>
-            ) : null}
           </View>
 
           <View
@@ -182,41 +120,28 @@ export default function FishingMethodDetailsScreen() {
             ]}
           >
             <Ionicons
-                name={isExpanded ? "chevron-up" : "chevron-down"}
-                size={20}
-                color={colors.primary}
-                />
+              name={isExpanded ? "chevron-up" : "chevron-down"}
+              size={20}
+              color={colors.primary}
+            />
           </View>
         </Pressable>
 
         {isExpanded && (
           <View
             style={[
-              styles.setupItems,
+              styles.setupContent,
               { borderTopColor: colors.border.subtle },
             ]}
           >
             <Text
               style={[
-                styles.itemsTitle,
-                { color: colors.text.main },
+                styles.rigContent,
+                { color: colors.text.muted },
               ]}
             >
-              {getTranslation("fishingMethods.setupComponents", languageCode)} ({items.length})
+              {rig.content}
             </Text>
-
-            {items.length > 0 ? (
-              items.map(renderSetupItem)
-            ) : (
-              <Text
-                style={[
-                  styles.emptyText,
-                  { color: colors.text.muted },
-                ]}
-              >
-                {getTranslation("fishingMethods.emptySetupComponents", languageCode)}
-              </Text>
-            )}
           </View>
         )}
       </View>
@@ -251,11 +176,14 @@ export default function FishingMethodDetailsScreen() {
               { color: colors.text.muted },
             ]}
           >
-            {getTranslation("fishingMethods.loadDetailsError", languageCode)}
+            {getTranslation(
+              "fishingMethods.loadDetailsError",
+              languageCode
+            )}
           </Text>
 
           <Pressable
-            onPress={() => refetch()}
+            onPress={refetch}
             style={[
               styles.retryButton,
               { backgroundColor: colors.primary },
@@ -279,7 +207,10 @@ export default function FishingMethodDetailsScreen() {
               { color: colors.text.muted },
             ]}
           >
-            {getTranslation("fishingMethods.methodNotFound", languageCode)}
+            {getTranslation(
+              "fishingMethods.methodNotFound",
+              languageCode
+            )}
           </Text>
         </View>
       ) : (
@@ -294,24 +225,24 @@ export default function FishingMethodDetailsScreen() {
                 { color: colors.text.main },
               ]}
             >
-              {method.name}
+              {method.title}
             </Text>
 
             <Text
               style={[
-                styles.methodDescription,
+                styles.methodContent,
                 { color: colors.text.muted },
               ]}
             >
-              {method.description}
+              {method.content}
             </Text>
           </View>
 
-          {hasSubmethods && (
+          {hasTechniques && (
             <View
               style={[
                 styles.section,
-                styles.submethodsSection,
+                styles.techniquesSection,
                 { borderTopColor: colors.border.subtle },
               ]}
             >
@@ -320,16 +251,17 @@ export default function FishingMethodDetailsScreen() {
                 showsHorizontalScrollIndicator={false}
                 contentContainerStyle={styles.tabsContainer}
               >
-                {submethods.map((submethod) => {
+                {techniques.map((technique) => {
                   const isSelected =
-                    selectedSubmethod?.id === submethod.id;
+                    selectedTechnique?.id === technique.id;
 
                   return (
                     <Pressable
-                      key={submethod.id}
-                      onPress={() =>
-                        setSelectedSubmethodId(submethod.id)
-                      }
+                      key={technique.id}
+                      onPress={() => {
+                        setSelectedTechniqueId(technique.id);
+                        setExpandedSetupIds([]);
+                      }}
                       style={[
                         styles.tab,
                         {
@@ -350,21 +282,21 @@ export default function FishingMethodDetailsScreen() {
                           },
                         ]}
                       >
-                        {submethod.name}
+                        {technique.title}
                       </Text>
                     </Pressable>
                   );
                 })}
               </ScrollView>
 
-              {selectedSubmethod?.description ? (
+              {selectedTechnique?.content ? (
                 <Text
                   style={[
-                    styles.submethodDescription,
+                    styles.techniqueContent,
                     { color: colors.text.muted },
                   ]}
                 >
-                  {selectedSubmethod.description}
+                  {selectedTechnique.content}
                 </Text>
               ) : null}
             </View>
@@ -377,11 +309,14 @@ export default function FishingMethodDetailsScreen() {
                 { color: colors.text.main },
               ]}
             >
-              {getTranslation("fishingMethods.setups", languageCode)}
+              {getTranslation(
+                "fishingMethods.setups",
+                languageCode
+              )}
             </Text>
 
-            {setups.length > 0 ? (
-              setups.map(renderSetup)
+            {rigs.length > 0 ? (
+              rigs.map(renderSetup)
             ) : (
               <Text
                 style={[
@@ -389,7 +324,10 @@ export default function FishingMethodDetailsScreen() {
                   { color: colors.text.muted },
                 ]}
               >
-              {getTranslation("fishingMethods.emptySetups", languageCode)}
+                {getTranslation(
+                  "fishingMethods.emptySetups",
+                  languageCode
+                )}
               </Text>
             )}
           </View>
@@ -437,14 +375,14 @@ const styles = StyleSheet.create({
     fontWeight: "700",
     marginBottom: 12,
   },
-  methodDescription: {
+  methodContent: {
     fontSize: 15,
     lineHeight: 23,
   },
   section: {
     marginBottom: 28,
   },
-  submethodsSection: {
+  techniquesSection: {
     borderTopWidth: 1,
     paddingTop: 14,
   },
@@ -470,7 +408,7 @@ const styles = StyleSheet.create({
   tabText: {
     fontSize: 17,
   },
-  submethodDescription: {
+  techniqueContent: {
     fontSize: 14,
     lineHeight: 21,
     marginTop: 8,
@@ -493,11 +431,6 @@ const styles = StyleSheet.create({
   setupName: {
     fontSize: 16,
     fontWeight: "700",
-    marginBottom: 6,
-  },
-  setupDescription: {
-    fontSize: 13,
-    lineHeight: 19,
   },
   expandButton: {
     width: 32,
@@ -506,52 +439,13 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
   },
-  expandButtonText: {
-    fontSize: 22,
-    fontWeight: "500",
-    lineHeight: 25,
-  },
-  setupItems: {
+  setupContent: {
     borderTopWidth: 1,
     padding: 16,
   },
-  itemsTitle: {
-    fontSize: 15,
-    fontWeight: "700",
-    marginBottom: 16,
-  },
-  itemRow: {
-    flexDirection: "row",
-    marginBottom: 16,
-  },
-  itemNumber: {
-    width: 27,
-    height: 27,
-    borderRadius: 14,
-    justifyContent: "center",
-    alignItems: "center",
-    marginRight: 12,
-  },
-  itemNumberText: {
-    fontSize: 13,
-    fontWeight: "700",
-  },
-  itemContent: {
-    flex: 1,
-  },
-  itemName: {
+  rigContent: {
     fontSize: 14,
-    fontWeight: "600",
-    marginBottom: 4,
-  },
-  itemQuantity: {
-    fontSize: 13,
-    fontWeight: "600",
-    marginBottom: 4,
-  },
-  itemDescription: {
-    fontSize: 13,
-    lineHeight: 19,
+    lineHeight: 22,
   },
   emptyText: {
     fontSize: 14,
