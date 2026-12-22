@@ -1,21 +1,31 @@
-import { StyleSheet, Text, View } from "react-native"
-import Ionicons from "@expo/vector-icons/Ionicons"
-import { router } from "expo-router"
+import { StyleSheet, Text, View } from "react-native";
+import Ionicons from "@expo/vector-icons/Ionicons";
+import { router, useLocalSearchParams } from "expo-router";
 
-import BackButton from "@/app/components/ui/BackButton"
-import Container from "@/app/components/ui/Container"
-import EcoTipsList from "@/app/components/EcoTips/EcoTipsList"
-import { AppColors } from "@/app/constants/theme"
-import { useTheme } from "@/app/hooks/useTheme/useTheme"
-import { useFetchEcoTips } from "@/app/hooks/useFetchEcoTips/useFetchEcoTips"
-import { useLanguage } from "@/app/hooks/useLanguage/useLanguage"
-import { getTranslation } from "@/app/utils/translation/getTranslation"
+import BackButton from "@/app/components/ui/BackButton";
+import Container from "@/app/components/ui/Container";
+import EcoTipsList from "@/app/components/EcoTips/EcoTipsList";
+import { AppColors } from "@/app/constants/theme";
+import { useTheme } from "@/app/hooks/useTheme/useTheme";
+import { useFetchEcoTips } from "@/app/hooks/useFetchEcoTips/useFetchEcoTips";
+import { useLanguage } from "@/app/hooks/useLanguage/useLanguage";
+import { getTranslation } from "@/app/utils/translation/getTranslation";
 
 export default function EcoTips() {
-  const { data: ecoTips } = useFetchEcoTips()
-  const { colors } = useTheme()
-  const { language } = useLanguage()
-  const styles = createStyles(colors)
+  const { data: ecoTips } = useFetchEcoTips();
+  const { colors } = useTheme();
+  const { language } = useLanguage();
+  const styles = createStyles(colors);
+
+  const { from } = useLocalSearchParams<{ from?: string }>();
+
+  const handleBack = () => {
+    if (from === "beginnerEssentials") {
+      router.replace("/(tabs)/beginnerEssentials");
+    } else {
+      router.replace("/(tabs)");
+    }
+  };
 
   return (
     <Container>
@@ -24,11 +34,7 @@ export default function EcoTips() {
           <BackButton
             variant="text"
             label={getTranslation("common.back", language)}
-            onPress={() =>
-              router.replace(
-                "/(tabs)" as Parameters<typeof router.replace>[0]
-              )
-            }
+            onPress={handleBack}
           />
         </View>
 
@@ -49,7 +55,7 @@ export default function EcoTips() {
         <EcoTipsList tips={ecoTips ?? []} />
       </View>
     </Container>
-  )
+  );
 }
 
 const createStyles = (colors: AppColors) =>
@@ -81,4 +87,4 @@ const createStyles = (colors: AppColors) =>
     backButtonContainer: {
       marginBottom: 20,
     },
-  })
+  });

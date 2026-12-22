@@ -46,6 +46,7 @@ export const translations = {
     
     'ecoTips.heading': 'WĘDKARSKIE PORADY EKOLOGICZNE',
     'recipes.search': 'Wyszukaj zanęty i przynęty...',
+    'recipes.backbutton': 'Cofnij',
     
     'education.search': 'Wyszukaj...',
     'education.level.title': 'Poziom zaawansowania',
@@ -224,6 +225,9 @@ export const translations = {
     'settings.backup.restoredPhotos': 'Przywrócone zdjęcia',
     'settings.backup.exportErrorFallback': 'Nie udało się utworzyć kopii zapasowej.',
     'settings.backup.importErrorFallback': 'Nie udało się przywrócić kopii zapasowej.',
+
+    'beginnerEssentials.protectedCatch.errorTitle': 'Nie udało się pobrać danych',
+    'beginnerEssentials.protectedCatch.errorMessage': 'Nie udało się pobrać danych o rybach chronionych. Sprawdź połączenie z internetem i spróbuj ponownie.',
 
     'offlineBanner.noConnection': 'Brak połączenia z siecią',
     'offlineBanner.description': 'Aby w pełni korzystać z aplikacji i mieć najświeższe dane proszę połączyć się z siecią.'
@@ -447,6 +451,9 @@ export const translations = {
     'settings.backup.restoredPhotos': 'Restored photos',
     'settings.backup.exportErrorFallback': 'Could not create the backup.',
     'settings.backup.importErrorFallback': 'Could not restore the backup.',
+
+    'beginnerEssentials.protectedCatch.errorTitle': 'Failed to fetch data',
+    'beginnerEssentials.protectedCatch.errorMessage': 'Failed to fetch protected fish data. Please check your internet connection and try again.',
 
 
     'offlineBanner.noConnection': 'No internet connection',

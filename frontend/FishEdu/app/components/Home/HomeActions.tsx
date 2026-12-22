@@ -15,6 +15,7 @@ export default function HomeActions() {
         prominent
         icon="library"
         label={getTranslation("home.button.begginerGuide", language)}
+        onPress={() => router.push("/beginnerEssentials/index")}
       />
 
       <HomeActionCard

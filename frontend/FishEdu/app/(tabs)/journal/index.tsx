@@ -42,7 +42,6 @@ export default function JournalIndex() {
 
   const locale = languageCode === "en" ? "en-GB" : "pl-PL"
 
-  // Pobieranie wpisów z lokalnej bazy SQLite
   const loadJournals = useCallback(async () => {
     setLoading(true)
 
@@ -63,18 +62,15 @@ export default function JournalIndex() {
     }, [loadJournals])
   )
 
-  // Identyfikator aktualnie wybranego miesiąca
   const monthKey = `${currentMonth.getFullYear()}-${String(
     currentMonth.getMonth() + 1
   ).padStart(2, "0")}`
 
-  // Wpisy tylko z wybranego miesiąca
   const monthJournals = useMemo(
     () => journals.filter(journal => journal.fished_on.slice(0, 7) === monthKey),
     [journals, monthKey]
   )
 
-  // Wpisy z wybranego dnia
   const visibleJournals = useMemo(
     () =>
       selectedDate
@@ -83,7 +79,6 @@ export default function JournalIndex() {
     [monthJournals, selectedDate]
   )
 
-  // Łączna liczba złowionych ryb
   const totalCatches = useMemo(
     () =>
       monthJournals.reduce(
@@ -93,7 +88,6 @@ export default function JournalIndex() {
     [monthJournals]
   )
 
-  // Najczęściej łowiony gatunek
   const mostCaughtFish = useMemo(() => {
     const fishTotals = new Map<string, number>()
 
@@ -112,13 +106,11 @@ export default function JournalIndex() {
     )
   }, [monthJournals])
 
-  // Dni, w których zapisano przynajmniej jeden połów
   const daysWithJournals = useMemo(
     () => new Set(monthJournals.map(journal => journal.fished_on)),
     [monthJournals]
   )
 
-  // Dni kalendarza. Tydzień zaczyna się od poniedziałku.
   const calendarDays = useMemo(() => {
     const year = currentMonth.getFullYear()
     const month = currentMonth.getMonth()
@@ -201,7 +193,6 @@ export default function JournalIndex() {
             </View>
           </View>
 
-          {/* Wyszukiwarka */}
           <JournalSearchBar
             query={query}
             mode={mode}
@@ -209,7 +200,6 @@ export default function JournalIndex() {
             onModeChange={setMode}
           />
 
-          {/* Nawigacja między miesiącami */}
           <View style={styles.monthNavigation}>
             <Pressable
               accessibilityRole="button"
@@ -262,7 +252,6 @@ export default function JournalIndex() {
             </Pressable>
           </View>
 
-          {/* Statystyki miesiąca */}
           <View style={styles.statsRow}>
             <View style={styles.statChip}>
               <Text style={styles.statText}>
@@ -285,7 +274,6 @@ export default function JournalIndex() {
             </View>
           </View>
 
-          {/* Kalendarz miesięczny */}
           {calendarVisible && (
             <View style={styles.calendar}>
               <View style={styles.weekdays}>
@@ -357,7 +345,6 @@ export default function JournalIndex() {
             </View>
           )}
 
-          {/* Lista wypraw */}
           <Text style={styles.sectionTitle}>
             {selectedDate
               ? languageCode === "en"
@@ -398,7 +385,6 @@ export default function JournalIndex() {
           )}
           </View>
         </ScrollView>
-        {/* Dodawanie nowej wyprawy */}
         
         <Pressable
           accessibilityRole="button"
