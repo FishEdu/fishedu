@@ -1,7 +1,10 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
-import { FishGetResponse } from "@/app/api/fish";
-import { EducationMaterial } from "@/app/api/education";
+import type { FishGetResponse } from "@/app/api/fish";
+import type { EducationMaterial } from "@/app/api/education";
+
+import { fetchApi } from "@/app/utils/fetch/fetchApi";
+import { fetchFish } from "@/app/utils/fetch/fish/fetchFish";
 
 import {
   getOfflineFavorites,
@@ -106,9 +109,51 @@ async function saveFavoriteDetails(
       ...details.materials.filter(
         value => value.id !== materialItem.id
       ),
-      materialItem,
+      {
+        ...materialItem,
+        is_favorite: true,
+      },
     ];
   }
+
+  await AsyncStorage.setItem(
+    detailsKey(language),
+    JSON.stringify(details)
+  );
+}
+
+async function saveFavoriteDetailsBatch(
+  language: string,
+  fishItems: FishGetResponse[],
+  materialItems: EducationMaterial[]
+) {
+  const details = await getDetailsCache(language);
+
+  const fishById = new Map<number, FishGetResponse>();
+
+  details.fish.forEach(item => {
+    fishById.set(item.id, item);
+  });
+
+  fishItems.forEach(item => {
+    fishById.set(item.id, item);
+  });
+
+  const materialsById = new Map<number, EducationMaterial>();
+
+  details.materials.forEach(item => {
+    materialsById.set(item.id, item);
+  });
+
+  materialItems.forEach(item => {
+    materialsById.set(item.id, {
+      ...item,
+      is_favorite: true,
+    });
+  });
+
+  details.fish = Array.from(fishById.values());
+  details.materials = Array.from(materialsById.values());
 
   await AsyncStorage.setItem(
     detailsKey(language),
@@ -159,6 +204,113 @@ export async function getCachedFavorites(
       local.material_ids.includes(item.id)
     ),
   };
+}
+
+async function fetchMissingEducationMaterials(
+  ids: number[],
+  language: string
+): Promise<EducationMaterial[]> {
+  const results = await Promise.all(
+    ids.map(async id => {
+      try {
+        const params = new URLSearchParams({
+          language,
+        });
+
+        const response: unknown = await fetchApi(
+          `education-materials/${id}?${params.toString()}`
+        );
+
+        if (
+          !response ||
+          typeof response !== "object" ||
+          !("id" in response) ||
+          typeof response.id !== "number"
+        ) {
+          throw new Error(
+            `Nieprawidłowa odpowiedź API dla materiału ${id}.`
+          );
+        }
+
+        return response as EducationMaterial;
+      } catch (error) {
+        console.warn(
+          `[Favorites] Nie udało się pobrać materiału ${id}:`,
+          error
+        );
+
+        return null;
+      }
+    })
+  );
+
+  return results.filter(
+    (item): item is EducationMaterial => item !== null
+  );
+}
+
+export async function loadFavoritesWithDetails(
+  language: string,
+  isConnected?: boolean
+): Promise<Favorites> {
+  const cached = await getCachedFavorites(language);
+
+  const missingFishIds = cached.fish_ids.filter(
+    id => !cached.fish.some(item => item.id === id)
+  );
+
+  const missingMaterialIds = cached.material_ids.filter(
+    id => !cached.materials.some(item => item.id === id)
+  );
+
+  if (
+    isConnected === false ||
+    (missingFishIds.length === 0 &&
+      missingMaterialIds.length === 0)
+  ) {
+    return cached;
+  }
+
+  const fishPromise: Promise<FishGetResponse[]> =
+    missingFishIds.length > 0
+      ? fetchFish(isConnected)
+          .then(({ fish }) =>
+            fish.filter(item =>
+              missingFishIds.includes(item.id)
+            )
+          )
+          .catch(error => {
+            console.warn(
+              "[Favorites] Nie udało się uzupełnić danych ryb:",
+              error
+            );
+
+            return [];
+          })
+      : Promise.resolve([]);
+
+  const materialsPromise: Promise<EducationMaterial[]> =
+    missingMaterialIds.length > 0
+      ? fetchMissingEducationMaterials(
+          missingMaterialIds,
+          language
+        )
+      : Promise.resolve([]);
+
+  const [fishItems, materialItems] = await Promise.all([
+    fishPromise,
+    materialsPromise,
+  ]);
+
+  if (fishItems.length > 0 || materialItems.length > 0) {
+    await saveFavoriteDetailsBatch(
+      language,
+      fishItems,
+      materialItems
+    );
+  }
+
+  return getCachedFavorites(language);
 }
 
 export async function fetchFavorites(

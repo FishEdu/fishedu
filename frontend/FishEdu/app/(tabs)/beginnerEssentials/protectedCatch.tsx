@@ -63,7 +63,7 @@ export default function ProtectedCatch() {
     <Container>
       <BackButton
         label={getTranslation("common.back", language)}
-        onPress={() => router.replace("/(tabs)/beginnerEssentials")}
+        onPress={() => router.replace("/beginnerEssentials")}
         variant="text"
       />
 

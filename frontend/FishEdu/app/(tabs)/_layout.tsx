@@ -210,6 +210,13 @@ export default function TabsLayout() {
       />
 
 
+      <Tabs.Screen
+        name="fishingMethods"
+        options={{
+          href: null,
+          headerShown: false,
+        }}
+      />
     </Tabs>
 
   );

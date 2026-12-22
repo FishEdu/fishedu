@@ -6,20 +6,26 @@ import {
 
 import { useFocusEffect } from "expo-router";
 import { Alert } from "react-native";
+import { useNetworkState } from "expo-network";
 
 import { useLanguage } from "@/app/hooks/useLanguage/useLanguage";
 
 import {
   emptyFavorites,
-  FavoriteKind,
-  FavoriteItem,
   getCachedFavorites,
+  loadFavoritesWithDetails,
   setFavorite,
   subscribeFavorites,
 } from "@/app/services/favorites";
 
+import type {
+  FavoriteItem,
+  FavoriteKind,
+} from "@/app/services/favorites";
+
 export function useFavorites() {
   const { languageCode } = useLanguage();
+  const networkState = useNetworkState();
 
   const [favorites, setFavorites] = useState(emptyFavorites);
   const [loading, setLoading] = useState(true);
@@ -37,10 +43,13 @@ export function useFavorites() {
         setLoading(true);
 
         try {
-          const local = await getCachedFavorites(languageCode);
+          const loaded = await loadFavoritesWithDetails(
+            languageCode,
+            networkState.isConnected ?? undefined
+          );
 
           if (active) {
-            setFavorites(local);
+            setFavorites(loaded);
             setReady(true);
             setError(false);
           }
@@ -76,7 +85,7 @@ export function useFavorites() {
         unsubscribe();
         reload.current = () => {};
       };
-    }, [languageCode])
+    }, [languageCode, networkState.isConnected])
   );
 
   const toggleFavorite = async (

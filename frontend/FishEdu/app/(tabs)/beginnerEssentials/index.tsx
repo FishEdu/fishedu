@@ -20,6 +20,8 @@ export default function BeginnerEssentialsHome() {
   const { language } = useLanguage();
   const isEnglish = languageCode === "en";
 
+  console.warn("BeginnerEssentialsHome rendered");
+
   const items = [
     {
       id: "ecoTips",

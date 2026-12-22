@@ -19,7 +19,7 @@ export const translations = {
     'home.welcome': 'Witaj, użytkowniku!',
     'home.button.begginerGuide': 'Niezbędnik początkującego',
     'home.button.ecoTips': 'Wędkarskie porady ekologiczne',
-    'home.button.fishingMethods': 'Metody łowienia',
+    'home.button.fishingMethods': 'Metody połowu',
     'home.button.recipes': 'Przepisy na zanęty i przynęty',
     'home.button.fishProtection': 'Okresy i wymary ochronne',
     'home.button.saved': 'Zapisane',
@@ -46,7 +46,7 @@ export const translations = {
     
     'ecoTips.heading': 'WĘDKARSKIE PORADY EKOLOGICZNE',
     'recipes.search': 'Wyszukaj zanęty i przynęty...',
-    'recipes.backbutton': 'Cofnij',
+    'recipes.search.backButton': 'Cofnij',
     
     'education.search': 'Wyszukaj...',
     'education.level.title': 'Poziom zaawansowania',
@@ -89,51 +89,6 @@ export const translations = {
     'education.pdf.error': 'Nie udało się wczytać dokumentu.',
     'education.video.defaultTitle': 'Film',
     'education.video.notFound': 'Nie udało się znaleźć filmu.',
-
-       'records.yourRecords': 'Twoje rekordy',
-    'records.recentlyAdded': 'Ostatnio dodane',
-    'records.searchSpot': 'Wyszukaj łowisko',
-    'records.noRecords': 'Nie masz jeszcze rekordów',
-    'records.searchFishInput': 'Wyszukaj rybę',
-
-    'records.fish': 'Gatunek ryby',
-    'records.fishingSpot': 'Łowisko',
-    'records.dimensions': 'Wymiary',
-    'records.weight': 'Waga',
-    'records.description': 'Opis',
-    'records.showMore': 'Pokaż więcej',
-    'records.showLess': 'Zwiń',
-
-    'records.addPhoto': 'Dodaj zdjęcie',
-    'records.optional': 'Opcjonalnie',
-
-    'records.searchFish': 'Wyszukaj rybę...',
-    'records.searchResults': 'Wyniki wyszukiwania',
-
-    'records.measurementsAndWeight': 'Wymiary i waga',
-    'records.descriptionPlaceholder': 'Dodaj opis połowu...',
-
-    'records.completeFishAndSpot': 'Uzupełnij rybę i łowisko',
-    'records.saveError': 'Nie udało się zapisać rekordu',
-
-    'records.saving': 'Zapisywanie...',
-    'records.saveChanges': 'Zapisz zmiany',
-    'records.addRecord': 'Dodaj rekord',
-
-    'records.fishingSpotPlaceholder': 'Wybierz łowisko',
-    'records.fishingSpot.lake': 'Jezioro',
-    'records.fishingSpot.pond': 'Staw',
-    'records.fishingSpot.river': 'Rzeka',
-    'records.fishingSpot.sea': 'Morze',
-    'records.selectFishingSpot': 'Wybierz łowisko',
-
-    'records.photoTooLarge': 'Zdjęcie jest zbyt duże',
-    'records.photoUnsupported': 'Format zdjęcia nieobsługiwany',
-    'records.photoError': 'Wystąpił błąd ze zdjęciem',
-
-    'records.photoUploadError': 'Wystąpił błąd podczas dodawanie zdjęcia',
-    'records.changePhoto': 'Zmień zdjęcie',
-    'records.removePhoto': 'Usuń zdjęcie',
 
     'journal.title': 'Dziennik połowów',
     'journal.trips': 'wypraw',
@@ -196,6 +151,7 @@ export const translations = {
     'favorites.labels.other': "Inne",
     'favorites.labels.guide': "Poradnik",
 
+
     'settings.title': 'Ustawienia',
     'settings.language': 'Język',
     'settings.chooseLanguage': 'Wybierz język',
@@ -225,6 +181,20 @@ export const translations = {
     'settings.backup.restoredPhotos': 'Przywrócone zdjęcia',
     'settings.backup.exportErrorFallback': 'Nie udało się utworzyć kopii zapasowej.',
     'settings.backup.importErrorFallback': 'Nie udało się przywrócić kopii zapasowej.',
+
+    'fishingMethods.back': 'Cofnij',
+    'fishingMethods.title': 'Metody połowu',
+    'fishingMethods.viewMethod': 'Zobacz metodę',
+    'fishingMethods.setups': 'Zestawy',
+    'fishingMethods.setupComponents': 'Elementy zestawu',
+    'fishingMethods.loading': 'Ładowanie...',
+    'fishingMethods.tryAgain': 'Spróbuj ponownie',
+    'fishingMethods.emptyList': 'Brak dostępnych metod połowu',
+    'fishingMethods.emptySetups': 'Brak dostępnych zestawów dla tej metody połowu',
+    'fishingMethods.emptySetupComponents': 'Brak dostępnych elementów dla tego zestawu',
+    'fishingMethods.loadDetailsError': 'Nie udało się pobrać szczegółów metody połowu',
+    'fishingMethods.methodNotFound': 'Nie znaleziono wybranej metody połowu',
+
 
     'beginnerEssentials.protectedCatch.errorTitle': 'Nie udało się pobrać danych',
     'beginnerEssentials.protectedCatch.errorMessage': 'Nie udało się pobrać danych o rybach chronionych. Sprawdź połączenie z internetem i spróbuj ponownie.',
@@ -281,6 +251,7 @@ export const translations = {
     'ecoTips.heading': 'FISHING ECO TIPS',
     
     'recipes.search': 'Search baits and groundbaits...',
+    'recipes.search.backButton': 'Back',
     
     'education.search': 'Search...',
     'education.level.title': 'Experience level',
@@ -452,6 +423,17 @@ export const translations = {
     'settings.backup.exportErrorFallback': 'Could not create the backup.',
     'settings.backup.importErrorFallback': 'Could not restore the backup.',
 
+    'fishingMethods.back': 'Back',
+    'fishingMethods.viewMethod': 'View method',
+    'fishingMethods.setups': 'Setups',
+    'fishingMethods.setupComponents': 'Setup components',
+    'fishingMethods.loading': 'Loading...',
+    'fishingMethods.tryAgain': 'Try again',
+    'fishingMethods.emptyList': 'No fishing methods available',
+    'fishingMethods.emptySetups': 'No setups available for this fishing method',
+    'fishingMethods.emptySetupComponents': 'No components available for this setup',
+    'fishingMethods.loadDetailsError': 'Failed to load fishing method details',
+    'fishingMethods.methodNotFound': 'Selected fishing method not found',
     'beginnerEssentials.protectedCatch.errorTitle': 'Failed to fetch data',
     'beginnerEssentials.protectedCatch.errorMessage': 'Failed to fetch protected fish data. Please check your internet connection and try again.',
 

@@ -24,7 +24,7 @@ export default function Index() {
           <ButtonRow>
             <Pressable 
               style={[styles.button]}
-              onPress={() =>  router.push('/(tabs)/beginnerEssentials')}
+              onPress={() =>  router.push('/beginnerEssentials')}
             >
               <Ionicons
                 name='library'
@@ -54,7 +54,12 @@ export default function Index() {
               </Text>
             </Pressable>
 
-            <Pressable style={styles.button}>
+            <Pressable style={styles.button}
+              onPress={() => {
+                router.push('/(tabs)/fishingMethods/index')
+              }}
+            >
+              
               <Ionicons
                 name='book'
                 size={24}
@@ -176,7 +181,6 @@ const createStyles = (colors: AppColors) => StyleSheet.create({
     flexShrink: 1,
     flexBasis: 0,
 
-    //We are adding the padding * 2 so the card's height won't remove the padding
     height: 100 + buttonPaddingBlock * 2,
   },
 
