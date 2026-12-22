@@ -24,7 +24,7 @@ export default function Index() {
           <ButtonRow>
             <Pressable 
               style={[styles.button]}
-              onPress={() =>  router.push('/(tabs)/beginnerEssentials/index')}
+              onPress={() =>  router.push('/beginnerEssentials')}
             >
               <Ionicons
                 name='library'

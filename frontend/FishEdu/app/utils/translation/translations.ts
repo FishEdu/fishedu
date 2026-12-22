@@ -196,6 +196,9 @@ export const translations = {
     'fishingMethods.methodNotFound': 'Nie znaleziono wybranej metody połowu',
 
 
+    'beginnerEssentials.protectedCatch.errorTitle': 'Nie udało się pobrać danych',
+    'beginnerEssentials.protectedCatch.errorMessage': 'Nie udało się pobrać danych o rybach chronionych. Sprawdź połączenie z internetem i spróbuj ponownie.',
+
     'offlineBanner.noConnection': 'Brak połączenia z siecią',
     'offlineBanner.description': 'Aby w pełni korzystać z aplikacji i mieć najświeższe dane proszę połączyć się z siecią.'
   },
@@ -431,6 +434,9 @@ export const translations = {
     'fishingMethods.emptySetupComponents': 'No components available for this setup',
     'fishingMethods.loadDetailsError': 'Failed to load fishing method details',
     'fishingMethods.methodNotFound': 'Selected fishing method not found',
+    'beginnerEssentials.protectedCatch.errorTitle': 'Failed to fetch data',
+    'beginnerEssentials.protectedCatch.errorMessage': 'Failed to fetch protected fish data. Please check your internet connection and try again.',
+
 
     'offlineBanner.noConnection': 'No internet connection',
     'offlineBanner.description': 'To use the app to its fullest and get the latest information, please connect to the internet.'

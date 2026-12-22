@@ -1,7 +1,6 @@
-
 import { useEffect, useState } from "react";
 import { StyleSheet, View } from "react-native";
-import { router } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 
 import { RecipesGetResponse } from "@/app/api/recipes";
 import RecipesList from "@/app/components/RecipesSearch/RecipesList";
@@ -11,6 +10,7 @@ import BackButton from "@/app/components/ui/BackButton";
 import { useFetchRecipes } from "@/app/hooks/useFetchRecipes/useFetchRecipes";
 import { getTranslation } from "@/app/utils/translation/getTranslation";
 import { useLanguage } from "@/app/hooks/useLanguage/useLanguage";
+
 
 export default function RecipesSearch() {
   const recipes = useFetchRecipes();
@@ -22,6 +22,16 @@ export default function RecipesSearch() {
   useEffect(() => {
     setFilteredRecipes(recipes ?? []);
   }, [recipes]);
+
+  const { from } = useLocalSearchParams<{ from?: string }>();
+
+  const handleBack = () => {
+    if (from === "beginnerEssentials") {
+      router.replace("/(tabs)/beginnerEssentials");
+    } else {
+      router.replace("/(tabs)");
+    }
+  };
 
   return (
     <Container>

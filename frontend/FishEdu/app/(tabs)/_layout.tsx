@@ -120,7 +120,30 @@ export default function TabsLayout() {
         }}
       />
 
+      <Tabs.Screen
+        name="beginnerEssentials/index"
+        options={{
+          href: null,
+          headerShown: false,
+        }}
+      />
 
+      <Tabs.Screen
+        name="beginnerEssentials/[slug]"
+        options={{
+          href: null,
+          headerShown: false,
+        }}
+      />
+
+      <Tabs.Screen
+        name="beginnerEssentials/protectedCatch"
+        options={{
+          href: null,
+          headerShown: false,
+        }}
+      />
+    
 
       <Tabs.Screen
         name="favorite/favorites"
@@ -185,21 +208,7 @@ export default function TabsLayout() {
           headerShown: false,
         }}
       />
-      <Tabs.Screen
-        name="beginnerEssentials/index"
-        options={{
-          href: null,
-          headerShown: false,
-        }}
-      />
 
-      <Tabs.Screen
-        name="beginnerEssentials/protectedCatch"
-        options={{
-          href: null,
-          headerShown: false,
-        }}
-      />
 
       <Tabs.Screen
         name="fishingMethods"
