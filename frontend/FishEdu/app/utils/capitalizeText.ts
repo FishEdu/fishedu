@@ -1,3 +1,8 @@
-export const capitalizeText = (text: string) => {
-  return `${text[0].toUpperCase()}${text.substring(1)}`
+
+export const capitalizeText = (text?: string | null): string => {
+  if (!text || typeof text !== "string") {
+    return ""
+  }
+
+  return `${text.charAt(0).toUpperCase()}${text.substring(1)}`
 }

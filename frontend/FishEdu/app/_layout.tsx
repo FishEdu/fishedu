@@ -52,9 +52,6 @@ function Navigation() {
         }}
       >
         <Stack.Screen name="(tabs)" />
-
-        <Stack.Screen name="fish/[id]" />
-        
       </Stack>
     </NavigationThemeProvider>
   );

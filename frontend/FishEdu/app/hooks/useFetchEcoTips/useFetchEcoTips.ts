@@ -4,12 +4,11 @@ import { useLanguage } from "../useLanguage/useLanguage"
 
 export const useFetchEcoTips = () => {
   const { language } = useLanguage()
-  const {
-    data
-  } = useFetchQuery<EcoTipsGetResponse>({
-    endpoint: 'ecoTips',
-    localStorageId: 'ecoTips',
-    language: language
+
+  const { data } = useFetchQuery<EcoTipsGetResponse>({
+    endpoint: "ecoTips",
+    localStorageId: "ecoTips",
+    language,
   })
 
   return { data }

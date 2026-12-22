@@ -9,9 +9,12 @@ import RecipesSearchBar from "@/app/components/RecipesSearch/RecipesSearchBar";
 import Container from "@/app/components/ui/Container";
 import BackButton from "@/app/components/ui/BackButton";
 import { useFetchRecipes } from "@/app/hooks/useFetchRecipes/useFetchRecipes";
+import { getTranslation } from "@/app/utils/translation/getTranslation";
+import { useLanguage } from "@/app/hooks/useLanguage/useLanguage";
 
 export default function RecipesSearch() {
   const recipes = useFetchRecipes();
+  const { languageCode } = useLanguage();
 
   const [filteredRecipes, setFilteredRecipes] =
     useState<RecipesGetResponse[]>([]);
@@ -26,7 +29,7 @@ export default function RecipesSearch() {
         <View style={styles.backButtonContainer}>
           <BackButton
             variant="text"
-            label="Cofnij"
+            label={getTranslation("recipes.search.backButton", languageCode)}
             onPress={() => router.replace("/")}
           />
         </View>

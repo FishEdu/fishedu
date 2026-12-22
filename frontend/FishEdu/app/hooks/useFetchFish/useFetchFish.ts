@@ -3,25 +3,29 @@ import { useFetchQuery } from "../useFetchQuery/useFetchQuery"
 import { useLanguage } from "../useLanguage/useLanguage"
 
 
-export const useFetchFish = (name: string | undefined) => {
+export const useFetchFish = (name: string | undefined, isConnected: boolean | undefined) => {
   const { language } = useLanguage()
    
   const normalizedName = name?.trim();
 
   const endpoint = normalizedName
-    ? `fish/search/${encodeURIComponent(normalizedName)}`
-    : "fish";
+    ? `fish/search/${encodeURIComponent(normalizedName)}?language=${encodeURIComponent(language)}&publicationStatus=published`
+    : `fish?language=${encodeURIComponent(language)}&publicationStatus=published`;
 
   const {
-    data
+    data,
+    error,
+    loading
   } = useFetchQuery<FishGetResponse>({
     endpoint: endpoint,
     localStorageId: 'fish',
-    language
+    language,
   })
 
   return { 
     data,
+    error,
+    loading,
     fetchFish: useFetchFish 
   }
 }

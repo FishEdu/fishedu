@@ -1,14 +1,14 @@
 import { EducationLevel } from "@/app/api/education";
-import EducationSearchInput from "@/app/components/Education/EducationSearchInput";
-import EducationTypeTabs, { EducationTab } from "@/app/components/Education/EducationTypeTabs";
 import EducationLevelFilters from "@/app/components/Education/EducationLevelFilters";
 import EducationMaterialList from "@/app/components/Education/EducationMaterialList";
+import EducationSearchInput from "@/app/components/Education/EducationSearchInput";
+import EducationTypeTabs, { EducationTab } from "@/app/components/Education/EducationTypeTabs";
 import Container from "@/app/components/ui/Container";
 import { AppColors } from "@/app/constants/theme";
-import { useTheme } from "@/app/hooks/useTheme/useTheme";
 import { useEducationFavorites } from "@/app/hooks/useEducationFavorites/useEducationFavorites";
 import { useFetchEducationMaterials } from "@/app/hooks/useFetchEducationMaterials/useFetchEducationMaterials";
 import { useLanguage } from "@/app/hooks/useLanguage/useLanguage";
+import { useTheme } from "@/app/hooks/useTheme/useTheme";
 import { useState } from "react";
 import { StyleSheet, View } from "react-native";
 
@@ -24,7 +24,6 @@ export default function Education() {
 
   return (
     <Container
-      useScrollView={false}
     >
       <View style={styles.screen}>
           <View style={styles.page}>

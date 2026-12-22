@@ -76,9 +76,13 @@ export default function FishSearch() {
         }
         
         {
-          fish.length === 0 ? (
+          fish.length === 0 && !loading ? (
           <FishEmpty></FishEmpty>
-        ) : (
+        ) : null 
+      }
+        {
+          fish.length > 0 && !loading ?
+        (
           <>
              <View style={styles.resultsHeader}>
                 <Text style={styles.resultsTitle}>
@@ -89,7 +93,7 @@ export default function FishSearch() {
                 fish={fish}
               />
           </>
-        )}
+        ): null}
       </View>
     </Container>
   );
