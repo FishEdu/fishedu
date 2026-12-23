@@ -3,7 +3,7 @@ import { useTheme } from "@/app/hooks/useTheme/useTheme"
 import {
   getSelectedRecordPhotoUri,
   resolveRecordPhotoUrl,
-} from "@/app/utils/fetch/records/recordPhoto"
+} from "@/app/utils/fetch/journal/journalPhoto"
 import { getTranslation } from "@/app/utils/translation/getTranslation"
 import { useLanguage } from "@/app/hooks/useLanguage/useLanguage"
 
@@ -254,7 +254,6 @@ export default function JournalForm({ journal }: Props) {
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >
-        {/* Zdjęcie wyprawy */}
         <View style={styles.photoSection}>
           <Pressable
             accessibilityRole="button"
@@ -307,13 +306,11 @@ export default function JournalForm({ journal }: Props) {
           ) : null}
         </View>
 
-        {/* Szczegóły wyprawy */}
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>
             {getTranslation("journal.tripDetails", languageCode)}
           </Text>
 
-          {/* Data */}
           <Text style={styles.label}>
             {getTranslation("journal.date", languageCode)}
           </Text>
@@ -344,7 +341,6 @@ export default function JournalForm({ journal }: Props) {
             />
           </Pressable>
 
-          {/* Łowisko */}
           <Text style={styles.label}>
             {getTranslation("journal.fishingSpot", languageCode)}
           </Text>
@@ -353,7 +349,6 @@ export default function JournalForm({ journal }: Props) {
             value={fishingSpot}
             onChange={setFishingSpot}
           />
-          {/* Metoda połowu */}
           <Text style={styles.label}>
             {isEnglish ? "Fishing method" : "Metoda połowu"}
           </Text>
@@ -371,7 +366,6 @@ export default function JournalForm({ journal }: Props) {
             returnKeyType="done"
           />
 
-          {/* Godziny */}
           <View style={styles.smallRow}>
             <View style={styles.smallField}>
               <Text style={styles.label}>
@@ -449,7 +443,6 @@ export default function JournalForm({ journal }: Props) {
           </View>
         </View>
 
-        {/* Złowione ryby */}
         <View style={styles.section}>
           <View style={styles.sectionHeader}>
             <Text style={styles.sectionTitle}>
@@ -506,7 +499,6 @@ export default function JournalForm({ journal }: Props) {
           </Pressable>
         </View>
 
-        {/* Notatka */}
         <View style={styles.section}>
           <Text style={styles.sectionTitle}>
             {getTranslation("journal.note", languageCode)}
@@ -530,7 +522,6 @@ export default function JournalForm({ journal }: Props) {
           <Text style={styles.error}>{error}</Text>
         ) : null}
 
-        {/* Zapis */}
         <Pressable
           accessibilityRole="button"
           disabled={saving || photoLoading}
@@ -557,7 +548,6 @@ export default function JournalForm({ journal }: Props) {
         </Pressable>
       </ScrollView>
 
-      {/* Własny kalendarz */}
       <JournalDatePicker
         visible={datePickerVisible}
         value={fishedOn}
@@ -567,7 +557,6 @@ export default function JournalForm({ journal }: Props) {
         onConfirm={setFishedOn}
       />
 
-      {/* Własny selektor godzin */}
       <JournalTimePicker
         visible={timePickerField !== null}
         initialValue={

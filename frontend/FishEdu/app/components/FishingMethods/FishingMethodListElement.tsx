@@ -2,16 +2,19 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 import Ionicons from "@expo/vector-icons/Ionicons";
 
 import { useTheme } from "@/app/hooks/useTheme/useTheme";
-import type { FishingMethodId, FishingMethodSummary,} from "@/app/types/fishingMethods";
-import { getTranslation } from "@/app/utils/translation/getTranslation";
+import { useLanguage } from "@/app/hooks/useLanguage/useLanguage";
 
-import { useLanguage } from "@/app/hooks/useLanguage/useLanguage"
+import type {
+  FishingMethodId,
+  FishingMethodSummary,
+} from "@/app/types/fishingMethods";
+
+import { getTranslation } from "@/app/utils/translation/getTranslation";
 
 type Props = {
   method: FishingMethodSummary;
   onPress: (id: FishingMethodId) => void;
 };
-
 
 export default function FishingMethodListElement({
   method,
@@ -32,7 +35,7 @@ export default function FishingMethodListElement({
       ]}
     >
       <Text style={[styles.name, { color: colors.text.main }]}>
-        {method.name}
+        {method.title}
       </Text>
 
       <Text
@@ -40,7 +43,7 @@ export default function FishingMethodListElement({
         numberOfLines={2}
         ellipsizeMode="tail"
       >
-        {method.description}
+        {method.content}
       </Text>
 
       <View
@@ -50,7 +53,7 @@ export default function FishingMethodListElement({
         ]}
       >
         <Text style={[styles.actionText, { color: colors.primary }]}>
-          {getTranslation('fishingMethods.viewMethod', languageCode)}
+          {getTranslation("fishingMethods.viewMethod", languageCode)}
         </Text>
 
         <Ionicons

@@ -110,7 +110,6 @@ export default function JournalDatePicker({
             </Pressable>
           </View>
 
-          {/* Nawigacja miesiąca */}
           <View style={styles.monthNavigation}>
             <Pressable
               accessibilityLabel={
@@ -161,7 +160,6 @@ export default function JournalDatePicker({
             </Pressable>
           </View>
 
-          {/* Dni tygodnia */}
           <View style={styles.weekdays}>
             {weekDays.map(day => (
               <Text key={day} style={styles.weekday}>
@@ -170,7 +168,6 @@ export default function JournalDatePicker({
             ))}
           </View>
 
-          {/* Dni miesiąca */}
           <View style={styles.calendarGrid}>
             {calendarDays.map((day, index) => {
               if (!day) {
@@ -228,7 +225,6 @@ export default function JournalDatePicker({
             </Text>
           </View>
 
-          {/* Przyciski */}
           <View style={styles.modalFooter}>
             <Pressable
               onPress={onClose}

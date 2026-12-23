@@ -291,7 +291,6 @@ function isPickerCancelled(error: unknown): boolean {
 }
 
 
-// EKSPORT DZIENNIKA
 
 
 export async function exportJournalBackup() {
@@ -364,7 +363,6 @@ export async function exportJournalBackup() {
 }
 
 
-// WALIDACJA KOPII ZAPASOWEJ
 
 
 function requiredString(value: unknown, field: string): string {
@@ -572,7 +570,6 @@ function parseBackupManifest(value: unknown): BackupManifest {
 }
 
 
-// KOPIA BEZPIECZEŃSTWA PRZED IMPORTEM
 
 
 async function createSafetyBackup(): Promise<string | null> {
@@ -606,7 +603,6 @@ async function createSafetyBackup(): Promise<string | null> {
 }
 
 
-// IMPORT DZIENNIKA
 
 
 export async function importJournalBackup():

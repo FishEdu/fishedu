@@ -118,7 +118,6 @@ export default function JournalTimePicker({
               : "Ustaw godzinę połowu"}
           </Text>
 
-          {/* Wybieranie godzin i minut */}
           <View style={styles.timeWheelRow}>
             <View style={styles.timeWheelColumn}>
               <Pressable
@@ -203,7 +202,6 @@ export default function JournalTimePicker({
             </View>
           </View>
 
-          {/* Szybki wybór minut */}
           <Text style={styles.quickMinuteTitle}>
             {isEnglish ? "Quick minutes" : "Szybki wybór minut"}
           </Text>
@@ -234,7 +232,6 @@ export default function JournalTimePicker({
             })}
           </View>
 
-          {/* Podgląd */}
           <View style={styles.timePreview}>
             <View style={styles.timePreviewLabel}>
               <Ionicons

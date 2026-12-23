@@ -1,13 +1,11 @@
 import { useLanguage } from "@/app/hooks/useLanguage/useLanguage";
 import { getTranslation } from "@/app/utils/translation/getTranslation";
 import HomeActionCard from "./HomeActionCard";
-import { useNavigation, router } from "expo-router";
-import { Alert, StyleSheet, View } from "react-native";
+import { router } from "expo-router";
+import { StyleSheet, View } from "react-native";
 
 export default function HomeActions() {
   const { language } = useLanguage();
-  const navigation = useNavigation();
-  const tabsNavigation = useNavigation("/(tabs)");
 
   return (
     <View style={styles.buttonsContainer}>
@@ -27,7 +25,7 @@ export default function HomeActions() {
       <HomeActionCard
         icon="book"
         label={getTranslation("home.button.fishingMethods", language)}
-        onPress={() => router.push("/(tabs)/fishingMethods/index")}
+        onPress={() => router.push("/(tabs)/fishingMethods")}
       />
 
       <HomeActionCard

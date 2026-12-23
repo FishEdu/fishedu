@@ -5,7 +5,7 @@ import type { AppColors } from "@/app/constants/theme"
 import { useTheme } from "@/app/hooks/useTheme/useTheme"
 import { useLanguage } from "@/app/hooks/useLanguage/useLanguage"
 
-import { resolveRecordPhotoUrl } from "@/app/utils/fetch/records/recordPhoto"
+import { resolveRecordPhotoUrl } from "@/app/utils/fetch/journal/journalPhoto"
 import { getTranslation } from "@/app/utils/translation/getTranslation"
 
 import Ionicons from "@expo/vector-icons/Ionicons"
@@ -47,7 +47,6 @@ export default function JournalDetails({
 
   return (
     <View style={styles.content}>
-      {/* Zdjęcie wyprawy */}
       {journal.image_url ? (
         <Image
           source={{
@@ -65,7 +64,6 @@ export default function JournalDetails({
         </View>
       )}
 
-      {/* Nagłówek */}
       <View style={styles.headerRow}>
         <View style={styles.titleGroup}>
           <Text style={styles.date}>
@@ -94,7 +92,6 @@ export default function JournalDetails({
         </Pressable>
       </View>
 
-      {/* Informacje o wyprawie */}
       <View style={styles.infoGrid}>
         {journal.method ? (
           <View style={styles.infoItem}>
@@ -127,7 +124,6 @@ export default function JournalDetails({
         ) : null}
       </View>
 
-      {/* Notatka */}
       {journal.description ? (
         <View style={styles.note}>
           <Ionicons
@@ -142,7 +138,6 @@ export default function JournalDetails({
         </View>
       ) : null}
 
-      {/* Nagłówek listy złowionych ryb */}
       <View style={styles.sectionHeader}>
         <Text style={styles.sectionTitle}>
           {getTranslation("journal.catches", languageCode)}
@@ -154,7 +149,6 @@ export default function JournalDetails({
         </Text>
       </View>
 
-      {/* Lista złowionych ryb */}
       <View style={styles.catchList}>
         {journal.catches.map((catchItem) => (
           <View
@@ -200,7 +194,6 @@ export default function JournalDetails({
         ))}
       </View>
 
-      {/* Usuwanie wpisu */}
       <Pressable
         accessibilityRole="button"
         onPress={onDelete}
