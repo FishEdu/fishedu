@@ -50,7 +50,6 @@ export async function getJournalDatabase(): Promise<SQLite.SQLiteDatabase> {
           ON journal_catches(journal_id);
       `);
 
-      // Migracja: dodanie metody połowu do starszej bazy
       const columns = await db.getAllAsync<{ name: string }>(
         'PRAGMA table_info(journal_entries)'
       );

@@ -44,7 +44,6 @@ export default function EditJournal() {
 
   const journalId = Number(id)
 
-  // Pobieranie wpisu do edycji z lokalnej bazy SQLite
   useEffect(() => {
     const loadJournal = async () => {
       setLoading(true)
@@ -69,7 +68,6 @@ export default function EditJournal() {
     void loadJournal()
   }, [journalId])
 
-  // Powrót do listy dziennika
   const goToJournalList = () => {
     router.replace(JOURNAL_LIST_ROUTE)
   }
@@ -77,7 +75,6 @@ export default function EditJournal() {
   return (
     <Container>
       <View style={styles.page}>
-        {/* Przycisk powrotu */}
         <Pressable
           accessibilityRole="button"
           onPress={goToJournalList}
@@ -94,12 +91,10 @@ export default function EditJournal() {
           </Text>
         </Pressable>
 
-        {/* Nagłówek */}
         <Text style={styles.title}>
           {getTranslation("journal.edit", languageCode)}
         </Text>
 
-        {/* Zawartość ekranu */}
         {loading ? (
           <ActivityIndicator color={colors.primary} />
         ) : journal ? (

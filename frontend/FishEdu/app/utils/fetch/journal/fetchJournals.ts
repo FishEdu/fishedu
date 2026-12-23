@@ -5,7 +5,7 @@ import {
 } from "@/app/api/journal"
 import { LanguageCode } from "@/app/constants/language"
 import { getBaseApiUrl } from "@/app/utils/getBaseApiUrl"
-import { prepareRecordPhotoForApi } from "@/app/utils/fetch/records/recordPhoto"
+import { prepareRecordPhotoForApi } from "@/app/utils/fetch/journal/journalPhoto"
 import AsyncStorage from "@react-native-async-storage/async-storage"
 
 type FetchJournalsParams = {

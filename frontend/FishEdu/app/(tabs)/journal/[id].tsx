@@ -45,7 +45,6 @@ export default function JournalEntry() {
   const [loading, setLoading] = useState(true)
   const [deleteModalVisible, setDeleteModalVisible] = useState(false)
 
-  // Pobieranie wpisu z lokalnej bazy SQLite
   const loadJournal = useCallback(async () => {
     const journalId = Number(id)
 
@@ -68,24 +67,20 @@ export default function JournalEntry() {
     }
   }, [id])
 
-  // Odświeżenie wpisu po powrocie na ekran
   useFocusEffect(
     useCallback(() => {
       void loadJournal()
     }, [loadJournal])
   )
 
-  // Powrót do listy dziennika
   const goToJournalList = () => {
     router.replace(JOURNAL_LIST_ROUTE)
   }
 
-  // Otwarcie okienka potwierdzenia usunięcia
   const handleDelete = () => {
     setDeleteModalVisible(true)
   }
 
-  // Potwierdzenie usunięcia wpisu z SQLite
   const confirmDelete = async () => {
     try {
       await deleteLocalJournal(Number(id))
@@ -103,7 +98,6 @@ export default function JournalEntry() {
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.content}
       >
-        {/* Przycisk powrotu */}
         <Pressable
           accessibilityRole="button"
           onPress={goToJournalList}
@@ -120,7 +114,6 @@ export default function JournalEntry() {
           </Text>
         </Pressable>
 
-        {/* Zawartość ekranu */}
         {loading ? (
           <ActivityIndicator color={colors.primary} />
         ) : journal ? (
@@ -145,7 +138,6 @@ export default function JournalEntry() {
         )}
       </ScrollView>
 
-      {/* Okienko potwierdzenia usunięcia */}
       <Modal
         visible={deleteModalVisible}
         transparent

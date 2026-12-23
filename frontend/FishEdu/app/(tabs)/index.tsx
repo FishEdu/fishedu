@@ -56,7 +56,7 @@ export default function Index() {
 
             <Pressable style={styles.button}
               onPress={() => {
-                router.push('/(tabs)/fishingMethods/index')
+                router.push('/(tabs)/fishingMethods')
               }}
             >
               

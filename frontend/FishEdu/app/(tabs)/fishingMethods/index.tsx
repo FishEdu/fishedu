@@ -1,3 +1,4 @@
+
 import {
   ActivityIndicator,
   Pressable,
@@ -78,7 +79,7 @@ export default function FishingMethodsScreen() {
               { color: colors.text.muted },
             ]}
           >
-            Nie udało się pobrać metod połowu.
+            {getTranslation("fishingMethods.loadError", languageCode)}
           </Text>
 
           <Pressable
@@ -94,7 +95,7 @@ export default function FishingMethodsScreen() {
                 { color: colors.text.onPrimary },
               ]}
             >
-              Spróbuj ponownie
+              {getTranslation("fishingMethods.retry", languageCode)}
             </Text>
           </Pressable>
         </View>
@@ -106,7 +107,7 @@ export default function FishingMethodsScreen() {
               { color: colors.text.muted },
             ]}
           >
-            Brak dostępnych metod połowu.
+            {getTranslation("fishingMethods.empty", languageCode)}
           </Text>
         </View>
       ) : (
@@ -126,7 +127,7 @@ const styles = StyleSheet.create({
     paddingTop: 60,
   },
   title: {
-    fontSize: 24,
+    fontSize: 28,
     fontWeight: "700",
     marginTop: 12,
     marginBottom: 20,

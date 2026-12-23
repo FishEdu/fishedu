@@ -41,7 +41,6 @@ export const getCalendarDays = (month: Date): (Date | null)[] => {
   const firstDay = new Date(year, monthIndex, 1)
   const daysInMonth = new Date(year, monthIndex + 1, 0).getDate()
 
-  // Poniedziałek jest pierwszym dniem tygodnia.
   const offset = (firstDay.getDay() + 6) % 7
 
   const totalCells = Math.ceil((offset + daysInMonth) / 7) * 7

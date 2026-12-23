@@ -105,15 +105,15 @@ function JournalBackupSettings({
 
   const styles = createBackupStyles(colors);
 
-  const doneLabel =
-    languageCode === "pl"
-      ? "Gotowe"
-      : "Done";
+  const doneLabel = getTranslation(
+    "settings.backup.done",
+    languageCode
+  )
 
-  const understandLabel =
-    languageCode === "pl"
-      ? "Rozumiem"
-      : "Understood";
+  const understandLabel = getTranslation(
+    "settings.backup.understood",
+    languageCode
+  );
   const handleFeedbackConfirm = () => {
   const action = feedback?.onConfirm;
 

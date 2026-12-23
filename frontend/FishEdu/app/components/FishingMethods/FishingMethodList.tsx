@@ -1,28 +1,24 @@
-import { FlatList } from "react-native"
+import { FlatList } from "react-native";
 
-import FishingMethodListElement from "./FishingMethodListElement"
+import FishingMethodListElement from "./FishingMethodListElement";
 
 import type {
   FishingMethodId,
   FishingMethodsListResponse,
-} from "@/app/types/fishingMethods"
+} from "@/app/types/fishingMethods";
 
 type Props = {
-  data: FishingMethodsListResponse
-  onSelect: (id: FishingMethodId) => void
-}
+  data: FishingMethodsListResponse;
+  onSelect: (id: FishingMethodId) => void;
+};
 
 export default function FishingMethodList({
   data,
   onSelect,
 }: Props) {
-  const sortedMethods = [...data].sort(
-    (a, b) => a.sort_order - b.sort_order
-  )
-
   return (
     <FlatList
-      data={sortedMethods}
+      data={data}
       keyExtractor={(item) => item.id.toString()}
       renderItem={({ item }) => (
         <FishingMethodListElement
@@ -35,5 +31,5 @@ export default function FishingMethodList({
         paddingBottom: 24,
       }}
     />
-  )
+  );
 }

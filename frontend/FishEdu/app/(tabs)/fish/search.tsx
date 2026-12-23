@@ -61,6 +61,12 @@ export default function FishSearch() {
   return (
     <Container>
       <View style={styles.page}>
+
+        <View style={styles.resultsHeader}>
+          <Text style={styles.resultsTitle}>
+            {getTranslation("fishSearch.results", language)}
+          </Text>
+        </View>
         <FishSearchInput
           lastFishQuery={lastFishQuery}
           setLastFishQuery={setLastFishQuery}
@@ -84,11 +90,7 @@ export default function FishSearch() {
           fish.length > 0 && !loading ?
         (
           <>
-             <View style={styles.resultsHeader}>
-                <Text style={styles.resultsTitle}>
-                  {getTranslation("fishSearch.results", language)}
-                </Text>
-              </View>
+
               <FishList
                 fish={fish}
               />
@@ -103,7 +105,7 @@ const createStyles = (colors: AppColors) =>
   StyleSheet.create({
     page: {
       flex: 1,
-      gap: 14,
+      gap: 18,
       paddingBottom: 32,
     },
     filterList: {
@@ -147,10 +149,11 @@ const createStyles = (colors: AppColors) =>
     },
     resultsHeader: {
       marginTop: 2,
+      marginBottom: 2,
     },
     resultsTitle: {
       color: colors.text.main,
-      fontSize: 18,
+      fontSize: 28,
       fontWeight: "700",
     },
     loadingState: {

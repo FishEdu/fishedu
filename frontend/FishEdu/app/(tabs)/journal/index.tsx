@@ -1,3 +1,4 @@
+
 import {
   getLocalJournals,
   type FishingJournal,
@@ -21,6 +22,8 @@ import {
   Text,
   View,
 } from "react-native"
+import { FishGetResponse } from "@/app/api/fish"
+import { useFetchFish } from "@/app/hooks/useFetchFish/useFetchFish"
 
 export default function JournalIndex() {
   const { colors } = useTheme()
@@ -32,6 +35,11 @@ export default function JournalIndex() {
   const [journals, setJournals] = useState<FishingJournal[]>([])
   const [loading, setLoading] = useState(true)
 
+  const { data: fishData } = useFetchFish(undefined, undefined)
+
+  const fishes = Array.isArray(fishData)
+    ? fishData as FishGetResponse[]
+    : []
   const [currentMonth, setCurrentMonth] = useState(() => {
     const now = new Date()
     return new Date(now.getFullYear(), now.getMonth(), 1)
@@ -89,22 +97,34 @@ export default function JournalIndex() {
   )
 
   const mostCaughtFish = useMemo(() => {
-    const fishTotals = new Map<string, number>()
+    const fishTotals = new Map<number, number>()
 
     monthJournals.forEach(journal => {
       journal.catches.forEach(catchItem => {
-        fishTotals.set(
-          catchItem.fish_name,
-          (fishTotals.get(catchItem.fish_name) ?? 0) + catchItem.count
-        )
+        const fishId =
+          "fish_id" in catchItem &&
+          typeof catchItem.fish_id === "number"
+            ? catchItem.fish_id
+            : undefined
+
+        if (fishId !== undefined) {
+          fishTotals.set(
+            fishId,
+            (fishTotals.get(fishId) ?? 0) + catchItem.count
+          )
+        }
       })
     })
 
-    return (
-      Array.from(fishTotals.entries()).sort((a, b) => b[1] - a[1])[0]?.[0] ??
-      "—"
-    )
-  }, [monthJournals])
+    const mostCaughtFishId = Array.from(fishTotals.entries())
+      .sort((a, b) => b[1] - a[1])[0]?.[0]
+
+    if (mostCaughtFishId === undefined) {
+      return "—"
+    }
+
+      return fishes.find(fish => fish.id === mostCaughtFishId)?.name ?? "—"
+    }, [monthJournals, fishes])
 
   const daysWithJournals = useMemo(
     () => new Set(monthJournals.map(journal => journal.fished_on)),
@@ -133,10 +153,15 @@ export default function JournalIndex() {
   const monthLabel =
     monthLabelRaw.charAt(0).toUpperCase() + monthLabelRaw.slice(1)
 
-  const weekdays =
-    languageCode === "en"
-      ? ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
-      : ["Pn", "Wt", "Śr", "Cz", "Pt", "So", "Nd"]
+  const weekdays = [
+    getTranslation("journal.weekdayMon", languageCode),
+    getTranslation("journal.weekdayTue", languageCode),
+    getTranslation("journal.weekdayWed", languageCode),
+    getTranslation("journal.weekdayThu", languageCode),
+    getTranslation("journal.weekdayFri", languageCode),
+    getTranslation("journal.weekdaySat", languageCode),
+    getTranslation("journal.weekdaySun", languageCode),
+  ]
 
   const today = new Date()
 
@@ -163,32 +188,25 @@ export default function JournalIndex() {
       })
     : ""
 
-  const emptyTitle =
-    languageCode === "en" ? "No trips found" : "Nie znaleziono wypraw"
+  const emptyTitle = getTranslation(
+    "journal.noTripsFound",
+    languageCode
+  )
 
   const emptyMessage = selectedDate
-    ? languageCode === "en"
-      ? "There are no fishing trips on this day."
-      : "Nie masz wypraw zapisanych w tym dniu."
-    : languageCode === "en"
-      ? "There are no fishing trips in this month."
-      : "Nie masz jeszcze wypraw zapisanych w tym miesiącu."
+    ? getTranslation("journal.noTripsOnDay", languageCode)
+    : getTranslation("journal.noTripsInMonth", languageCode)
 
   return (
-      <Container>
-        <ScrollView
-          contentContainerStyle={{ paddingBottom: 96 }}
-        >
-         <View style={styles.page}>
+    <Container>
+      <ScrollView
+        contentContainerStyle={{ paddingBottom: 96 }}
+      >
+        <View style={styles.page}>
           <View style={styles.header}>
             <View>
               <Text style={styles.heading}>
                 {getTranslation("journal.title", languageCode)}
-              </Text>
-              <Text style={styles.subtitle}>
-                {monthJournals.length}{" "}
-                {languageCode === "en" ? "trips" : "wypraw"} · {totalCatches}{" "}
-                {languageCode === "en" ? "fish" : "ryb"}
               </Text>
             </View>
           </View>
@@ -203,9 +221,10 @@ export default function JournalIndex() {
           <View style={styles.monthNavigation}>
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={
-                languageCode === "en" ? "Previous month" : "Poprzedni miesiąc"
-              }
+              accessibilityLabel={getTranslation(
+                "journal.previousMonth",
+                languageCode
+              )}
               onPress={() => changeMonth(-1)}
               style={styles.monthArrow}
             >
@@ -220,9 +239,10 @@ export default function JournalIndex() {
 
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={
-                languageCode === "en" ? "Next month" : "Następny miesiąc"
-              }
+              accessibilityLabel={getTranslation(
+                "journal.nextMonth",
+                languageCode
+              )}
               onPress={() => changeMonth(1)}
               style={styles.monthArrow}
             >
@@ -235,9 +255,10 @@ export default function JournalIndex() {
 
             <Pressable
               accessibilityRole="button"
-              accessibilityLabel={
-                languageCode === "en" ? "Toggle calendar" : "Otwórz kalendarz"
-              }
+              accessibilityLabel={getTranslation(
+                "journal.toggleCalendar",
+                languageCode
+              )}
               onPress={() => setCalendarVisible(value => !value)}
               style={[
                 styles.calendarToggle,
@@ -256,19 +277,20 @@ export default function JournalIndex() {
             <View style={styles.statChip}>
               <Text style={styles.statText}>
                 {monthJournals.length}{" "}
-                {languageCode === "en" ? "trips" : "wypraw"}
+                {getTranslation("journal.trips", languageCode)}
               </Text>
             </View>
 
             <View style={styles.statChip}>
               <Text style={styles.statText}>
-                {totalCatches} {languageCode === "en" ? "fish" : "ryb"}
+                {totalCatches}{" "}
+                {getTranslation("journal.items", languageCode)}
               </Text>
             </View>
 
             <View style={styles.statChip}>
               <Text style={styles.statText}>
-                {languageCode === "en" ? "Most caught: " : "Najczęściej: "}
+                {getTranslation("journal.mostCaught", languageCode)}
                 {mostCaughtFish}
               </Text>
             </View>
@@ -338,21 +360,18 @@ export default function JournalIndex() {
               </View>
 
               <Text style={styles.calendarHint}>
-                {languageCode === "en"
-                  ? "Dots mark days with saved fishing trips. Tap a day to filter the list."
-                  : "Kropki oznaczają dni z zapisanymi połowami. Kliknij dzień, aby zobaczyć jego wpisy."}
+                {getTranslation("journal.calendarHint", languageCode)}
               </Text>
             </View>
           )}
 
           <Text style={styles.sectionTitle}>
             {selectedDate
-              ? languageCode === "en"
-                ? `Trips: ${selectedDateLabel}`
-                : `Wyprawy: ${selectedDateLabel}`
-              : languageCode === "en"
-                ? "Fishing trips"
-                : "Wyprawy"}
+              ? `${getTranslation(
+                  "journal.tripsForDate",
+                  languageCode
+                )}${selectedDateLabel}`
+              : getTranslation("journal.fishingTrips", languageCode)}
           </Text>
 
           {loading ? (
@@ -383,22 +402,22 @@ export default function JournalIndex() {
               <Text style={styles.emptyText}>{emptyMessage}</Text>
             </View>
           )}
-          </View>
-        </ScrollView>
-        
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={getTranslation("journal.add", languageCode)}
-          onPress={() =>
-            router.push(
-              "/(tabs)/journal/add" as Parameters<typeof router.push>[0]
-            )
-          }
-          style={styles.addButton}
-        >
-          <Ionicons name="add" size={29} color={colors.text.onPrimary} />
-        </Pressable>
-      </Container>
+        </View>
+      </ScrollView>
+
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={getTranslation("journal.add", languageCode)}
+        onPress={() =>
+          router.push(
+            "/(tabs)/journal/add" as Parameters<typeof router.push>[0]
+          )
+        }
+        style={styles.addButton}
+      >
+        <Ionicons name="add" size={29} color={colors.text.onPrimary} />
+      </Pressable>
+    </Container>
   )
 }
 
@@ -418,7 +437,7 @@ const createStyles = (colors: AppColors) =>
     },
     heading: {
       color: colors.text.main,
-      fontSize: 25,
+      fontSize: 28,
       fontWeight: "700",
     },
     subtitle: {

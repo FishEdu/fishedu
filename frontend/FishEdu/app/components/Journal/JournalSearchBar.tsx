@@ -1,24 +1,22 @@
 
-import type { JournalSearchMode } from "@/app/services/journal/localJournalService"
-import type { AppColors } from "@/app/constants/theme"
-import { useTheme } from "@/app/hooks/useTheme/useTheme"
-import { useLanguage } from "@/app/hooks/useLanguage/useLanguage"
-import { getTranslation } from "@/app/utils/translation/getTranslation"
-import Ionicons from "@expo/vector-icons/Ionicons"
-import {
-  Pressable,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from "react-native"
+import type { JournalSearchMode } from "@/app/services/journal/localJournalService";
+import type { AppColors } from "@/app/constants/theme";
+
+import { useTheme } from "@/app/hooks/useTheme/useTheme";
+import { useLanguage } from "@/app/hooks/useLanguage/useLanguage";
+import { getTranslation } from "@/app/utils/translation/getTranslation";
+
+import Ionicons from "@expo/vector-icons/Ionicons";
+import { Pressable, StyleSheet, Text, View } from "react-native";
+
+import SearchField from "@/app/components/ui/SearchField";
 
 type Props = {
-  query: string
-  mode: JournalSearchMode
-  onQueryChange: (query: string) => void
-  onModeChange: (mode: JournalSearchMode) => void
-}
+  query: string;
+  mode: JournalSearchMode;
+  onQueryChange: (query: string) => void;
+  onModeChange: (mode: JournalSearchMode) => void;
+};
 
 export default function JournalSearchBar({
   query,
@@ -26,17 +24,17 @@ export default function JournalSearchBar({
   onQueryChange,
   onModeChange,
 }: Props) {
-  const { colors } = useTheme()
-  const { languageCode } = useLanguage()
-  const styles = createStyles(colors)
+  const { colors } = useTheme();
+  const { languageCode } = useLanguage();
+  const styles = createStyles(colors);
 
   const modes: {
-    value: JournalSearchMode
+    value: JournalSearchMode;
     key:
       | "journal.filter.all"
       | "journal.filter.fish"
-      | "journal.filter.spot"
-    icon: "search" | "fish-outline" | "location-outline"
+      | "journal.filter.spot";
+    icon: "search" | "fish-outline" | "location-outline";
   }[] = [
     {
       value: "all",
@@ -53,49 +51,23 @@ export default function JournalSearchBar({
       key: "journal.filter.spot",
       icon: "location-outline",
     },
-  ]
+  ];
 
   return (
     <View style={styles.container}>
-      <View style={styles.inputRow}>
-        <Ionicons
-          name="search-outline"
-          size={19}
-          color={colors.text.muted}
-        />
-
-        <TextInput
-          value={query}
-          onChangeText={onQueryChange}
-          placeholder={getTranslation(
-            "journal.search",
-            languageCode
-          )}
-          placeholderTextColor={colors.text.muted}
-          selectionColor={colors.primary}
-          style={styles.input}
-        />
-
-        {query ? (
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={getTranslation(
-              "journal.clearSearch",
-              languageCode
-            )}
-            onPress={() => onQueryChange("")}
-          >
-            <Ionicons
-              name="close-circle"
-              size={18}
-              color={colors.text.muted}
-            />
-          </Pressable>
-        ) : null}
-      </View>
+      <SearchField
+        value={query}
+        onChangeText={onQueryChange}
+        placeholder={getTranslation("journal.search", languageCode)}
+        onClear={() => onQueryChange("")}
+        clearLabel={getTranslation(
+          "journal.clearSearch",
+          languageCode
+        )}
+      />
 
       <View style={styles.filters}>
-        {modes.map(item => (
+        {modes.map((item) => (
           <Pressable
             key={item.value}
             accessibilityRole="button"
@@ -131,7 +103,7 @@ export default function JournalSearchBar({
         ))}
       </View>
     </View>
-  )
+  );
 }
 
 const createStyles = (colors: AppColors) =>
@@ -139,23 +111,6 @@ const createStyles = (colors: AppColors) =>
     container: {
       gap: 10,
       marginBottom: 16,
-    },
-    inputRow: {
-      alignItems: "center",
-      backgroundColor: colors.background.card,
-      borderColor: colors.border.card,
-      borderRadius: 12,
-      borderWidth: 1,
-      flexDirection: "row",
-      gap: 9,
-      minHeight: 48,
-      paddingHorizontal: 12,
-    },
-    input: {
-      color: colors.text.main,
-      flex: 1,
-      fontSize: 15,
-      paddingVertical: 9,
     },
     filters: {
       flexDirection: "row",
@@ -184,4 +139,4 @@ const createStyles = (colors: AppColors) =>
     filterTextActive: {
       color: colors.primary,
     },
-  })
+  });

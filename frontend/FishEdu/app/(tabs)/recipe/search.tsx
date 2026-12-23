@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import { StyleSheet, View } from "react-native";
 import { router, useLocalSearchParams } from "expo-router";
@@ -11,10 +12,10 @@ import { useFetchRecipes } from "@/app/hooks/useFetchRecipes/useFetchRecipes";
 import { getTranslation } from "@/app/utils/translation/getTranslation";
 import { useLanguage } from "@/app/hooks/useLanguage/useLanguage";
 
-
 export default function RecipesSearch() {
   const recipes = useFetchRecipes();
   const { languageCode } = useLanguage();
+  const { from } = useLocalSearchParams<{ from?: string }>();
 
   const [filteredRecipes, setFilteredRecipes] =
     useState<RecipesGetResponse[]>([]);
@@ -22,8 +23,6 @@ export default function RecipesSearch() {
   useEffect(() => {
     setFilteredRecipes(recipes ?? []);
   }, [recipes]);
-
-  const { from } = useLocalSearchParams<{ from?: string }>();
 
   const handleBack = () => {
     if (from === "beginnerEssentials") {
@@ -39,8 +38,8 @@ export default function RecipesSearch() {
         <View style={styles.backButtonContainer}>
           <BackButton
             variant="text"
-            label={getTranslation("recipes.search.backButton", languageCode)}
-            onPress={() => router.replace("/")}
+            label={getTranslation("recipes.search.back", languageCode)}
+            onPress={handleBack}
           />
         </View>
 

@@ -36,6 +36,7 @@ export default function FishingMethodDetailsScreen() {
       ? parsedId
       : null;
 
+
   const { colors } = useTheme();
   const { languageCode } = useLanguage();
 

@@ -22,7 +22,6 @@ import { getTranslation } from "@/app/utils/translation/getTranslation";
 import { useLanguage } from "@/app/hooks/useLanguage/useLanguage";
 import type { LanguageCode } from "@/app/constants/language";
 
-// TYPY MATERIAŁÓW
 type MaterialKind =
   | "pdf"
   | "course"
@@ -33,7 +32,6 @@ type MaterialKind =
 
 
 
-// POBIERANIE ADRESU ZDJĘCIA
 function getImageUrl(item: object): string | undefined {
   const data = item as Record<string, unknown>;
 
@@ -47,10 +45,6 @@ function getImageUrl(item: object): string | undefined {
     : undefined;
 }
 
-// ROZPOZNAWANIE RODZAJU MATERIAŁU
-
-
- // ROZPOZNAWANIE RODZAJU MATERIAŁU
 function getMaterialKind(
   material: EducationMaterial
 ): MaterialKind {
@@ -83,7 +77,6 @@ function getMaterialKind(
   return "other";
 }
 
-// NAZWA MATERIAŁU
 function getMaterialTitle(
   material: EducationMaterial,
   languageCode: LanguageCode
@@ -97,8 +90,6 @@ function getMaterialTitle(
   );
 }
 
-
-// EKRAN ZAPISANE
 export default function FavoritesScreen() {
   const { colors } = useTheme();
   const { languageCode } = useLanguage();
@@ -143,12 +134,10 @@ export default function FavoritesScreen() {
     refresh,
   } = useFavorites();
 
-  // ZAPISANE RYBY
   const savedFish = favorites.fish.filter(
     fish => favorites.fish_ids.includes(fish.id)
   );
 
-  // ZAPISANE MATERIAŁY
   const savedMaterials = favorites.materials.filter(
     material =>
       favorites.material_ids.includes(material.id)
@@ -158,7 +147,6 @@ export default function FavoritesScreen() {
     favorites.fish_ids.length > 0 ||
     favorites.material_ids.length > 0;
 
-  // OTWIERANIE SZCZEGÓŁÓW RYBY
   const openFish = (fish: FishGetResponse) => {
     router.push({
       pathname: "/fish/[id]",
@@ -180,8 +168,6 @@ export default function FavoritesScreen() {
     });
     };
 
-
-  // POWRÓT DO STRONY GŁÓWNEJ
   const goHome = () => {
     router.replace("/(tabs)");
   };
@@ -196,8 +182,6 @@ export default function FavoritesScreen() {
         contentContainerStyle={styles.content}
         showsVerticalScrollIndicator={false}
       >
-
-        {/* COFNIJ */}
         <Pressable
           onPress={goHome}
           style={styles.backButton}
@@ -214,7 +198,6 @@ export default function FavoritesScreen() {
           </Text>
         </Pressable>
 
-        {/* TYTUŁ */}
         <View style={styles.titleRow}>
           <Text style={styles.mainTitle}>
             {getTranslation("favorites.title", languageCode)}
@@ -227,7 +210,6 @@ export default function FavoritesScreen() {
           />
         </View>
 
-        {/* ŁADOWANIE */}
         {loading && !hasFavorites && (
           <ActivityIndicator
             color={colors.primary}
@@ -236,7 +218,6 @@ export default function FavoritesScreen() {
           />
         )}
 
-        {/* BŁĄD SYNCHRONIZACJI */}
         {error && (
           <Pressable
             onPress={refresh}
@@ -256,7 +237,6 @@ export default function FavoritesScreen() {
           </Pressable>
         )}
 
-        {/* PUSTA LISTA */}
         {!loading && !hasFavorites && (
           <View style={styles.emptyBox}>
             <Ionicons
@@ -275,7 +255,6 @@ export default function FavoritesScreen() {
           </View>
         )}
 
-        {/* RYBY */}
         {savedFish.length > 0 && (
           <View style={styles.section}>
             <Text style={styles.sectionTitle}>
@@ -325,7 +304,6 @@ export default function FavoritesScreen() {
           </View>
         )}
 
-        {/* PDF, KURSY, QUIZY, PORADNIKI, FILMY */}
         {materialGroups.map(group => {
           const items = savedMaterials.filter(
             material =>
@@ -368,7 +346,6 @@ export default function FavoritesScreen() {
                         ]}
                       >
 
-                        {/* MINIATURKA MATERIAŁU */}
                         <View style={styles.materialThumbnail}>
                           {imageUrl ? (
                             <Image
@@ -409,7 +386,6 @@ export default function FavoritesScreen() {
                           )}
                         </View>
 
-                        {/* TYTUŁ MATERIAŁU */}
                         <Text
                           style={styles.materialTitle}
                           numberOfLines={3}
@@ -425,7 +401,6 @@ export default function FavoritesScreen() {
           );
         })}
 
-        {/* NIEPEŁNE DANE OFFLINE */}
         {hasFavorites &&
           (savedFish.length < favorites.fish_ids.length ||
             savedMaterials.length <
@@ -440,11 +415,9 @@ export default function FavoritesScreen() {
   );
 }
 
-// STYLE JASNY / CIEMNY MOTYW
 const createStyles = (colors: AppColors) =>
   StyleSheet.create({
 
-    // EKRAN
     screen: {
       flex: 1,
       backgroundColor: colors.background.app,
@@ -460,7 +433,6 @@ const createStyles = (colors: AppColors) =>
       paddingBottom: 36,
     },
 
-    // COFNIJ
     backButton: {
       alignSelf: "flex-start",
       flexDirection: "row",
@@ -477,7 +449,6 @@ const createStyles = (colors: AppColors) =>
       fontWeight: "600",
     },
 
-    // TYTUŁ
     titleRow: {
       flexDirection: "row",
       justifyContent: "center",
@@ -492,7 +463,6 @@ const createStyles = (colors: AppColors) =>
       color: colors.text.main,
     },
 
-    // SEKCJE
     section: {
       marginBottom: 24,
     },
@@ -505,7 +475,6 @@ const createStyles = (colors: AppColors) =>
       marginLeft: 3,
     },
 
-    // SIATKA - 3 ELEMENTY W RZĘDZIE
     grid: {
       flexDirection: "row",
       flexWrap: "wrap",
@@ -522,7 +491,6 @@ const createStyles = (colors: AppColors) =>
       opacity: 0.65,
     },
 
-    // RYBY - OKRĄGŁE ZDJĘCIA
     fishCircle: {
       width: 82,
       height: 82,
@@ -548,7 +516,6 @@ const createStyles = (colors: AppColors) =>
       textAlign: "center",
     },
 
-    // MATERIAŁY
     materialCard: {
       width: "100%",
       minHeight: 115,
@@ -597,12 +564,10 @@ const createStyles = (colors: AppColors) =>
       lineHeight: 13,
     },
 
-    // ŁADOWANIE
     loader: {
       marginTop: 40,
     },
 
-    // BRAK ULUBIONYCH
     emptyBox: {
       alignItems: "center",
       marginTop: 65,
@@ -623,7 +588,6 @@ const createStyles = (colors: AppColors) =>
       lineHeight: 20,
     },
 
-    // BŁĘDY
     errorBox: {
       flexDirection: "row",
       alignItems: "center",
@@ -640,7 +604,6 @@ const createStyles = (colors: AppColors) =>
       fontSize: 12,
     },
 
-    // INFORMACJE
     infoText: {
       color: colors.text.muted,
       fontSize: 12,

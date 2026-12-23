@@ -42,13 +42,7 @@ export type FishingMethodDetailsData =
     rigs: FishingRigApiResponse[];
   };
 
-export type FishingMethodSummary = {
-  id: FishingMethodId;
-  name: string;
-  description: string;
-  image_url: string | null;
-  sort_order: number;
-};
+export type FishingMethodSummary = FishingMethodApiResponse;
 
 export type FishingMethodsListResponse =
   FishingMethodSummary[];
@@ -59,41 +53,32 @@ export type FishingMethodsRequestParams = {
 };
 
 
-//
 export type FishingSubmethodId = number;
 export type FishingSetupId = number;
 
 export type FishingMethodDetails = FishingMethodSummary & {
   submethods: FishingSubmethod[];
-  setups: FishingSetup[];
+  setups: FishingSetupItem[];
 };
 
 export type FishingSubmethod = {
-  id: FishingSubmethodId;
-  method_id: FishingMethodId;
-  name: string;
-  description: string;
-  sort_order: number;
-  setups: FishingSetup[];
+  id: number;
+  title: string;
+  content: string;
+  language: string;
+  isPublished: boolean;
+  fishingMethodId: number;
 };
 
-export type FishingSetup = {
-  id: FishingSetupId;
-  method_id: FishingMethodId;
-  submethod_id: FishingSubmethodId | null;
-  name: string;
-  description: string | null;
-  sort_order: number;
-  items: FishingSetupItem[];
-};
 
 export type FishingSetupItem = {
   id: number;
-  setup_id: FishingSetupId;
-  name: string;
-  description: string | null;
-  quantity: string | null;
-  sort_order: number;
+  title: string;
+  content: string;
+  language: string;
+  isPublished: boolean;
+  fishingMethodIds: FishingMethodId[];
+  fishingTechniqueIds: FishingTechniqueId[];
 };
 
 export type FishingMethodDetailsResponse =

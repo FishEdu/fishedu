@@ -1,11 +1,12 @@
-
+import { FishGetResponse } from "@/app/api/fish"
 import type { FishingJournal } from "@/app/services/journal/localJournalService"
 import type { AppColors } from "@/app/constants/theme"
 
+import { useFetchFish } from "@/app/hooks/useFetchFish/useFetchFish"
 import { useTheme } from "@/app/hooks/useTheme/useTheme"
 import { useLanguage } from "@/app/hooks/useLanguage/useLanguage"
 
-import { resolveRecordPhotoUrl } from "@/app/utils/fetch/records/recordPhoto"
+import { resolveRecordPhotoUrl } from "@/app/utils/fetch/journal/journalPhoto"
 import { getTranslation } from "@/app/utils/translation/getTranslation"
 
 import Ionicons from "@expo/vector-icons/Ionicons"
@@ -34,6 +35,12 @@ export default function JournalDetails({
 
   const styles = createStyles(colors)
 
+  const { data: fishData } = useFetchFish(undefined, undefined)
+
+  const fishes = Array.isArray(fishData)
+    ? fishData as FishGetResponse[]
+    : []
+
   const date = new Date(
     `${journal.fished_on}T12:00:00`
   ).toLocaleDateString(
@@ -47,7 +54,6 @@ export default function JournalDetails({
 
   return (
     <View style={styles.content}>
-      {/* Zdjęcie wyprawy */}
       {journal.image_url ? (
         <Image
           source={{
@@ -65,7 +71,6 @@ export default function JournalDetails({
         </View>
       )}
 
-      {/* Nagłówek */}
       <View style={styles.headerRow}>
         <View style={styles.titleGroup}>
           <Text style={styles.date}>
@@ -94,7 +99,6 @@ export default function JournalDetails({
         </Pressable>
       </View>
 
-      {/* Informacje o wyprawie */}
       <View style={styles.infoGrid}>
         {journal.method ? (
           <View style={styles.infoItem}>
@@ -127,7 +131,6 @@ export default function JournalDetails({
         ) : null}
       </View>
 
-      {/* Notatka */}
       {journal.description ? (
         <View style={styles.note}>
           <Ionicons
@@ -142,7 +145,6 @@ export default function JournalDetails({
         </View>
       ) : null}
 
-      {/* Nagłówek listy złowionych ryb */}
       <View style={styles.sectionHeader}>
         <Text style={styles.sectionTitle}>
           {getTranslation("journal.catches", languageCode)}
@@ -154,53 +156,63 @@ export default function JournalDetails({
         </Text>
       </View>
 
-      {/* Lista złowionych ryb */}
       <View style={styles.catchList}>
-        {journal.catches.map((catchItem) => (
-          <View
-            key={catchItem.id}
-            style={styles.catchRow}
-          >
-            <View style={styles.fishIcon}>
-              <Ionicons
-                name="fish-outline"
-                size={21}
-                color={colors.primary}
-              />
-            </View>
+        {journal.catches.map(catchItem => {
+          const fishId =
+            "fish_id" in catchItem &&
+            typeof catchItem.fish_id === "number"
+              ? catchItem.fish_id
+              : undefined
 
-            <View style={styles.catchCopy}>
-              <Text style={styles.fishName}>
-                {catchItem.fish_name}
+          const translatedFishName = fishes.find(
+            fish => fish.id === fishId
+          )?.name
+
+          return (
+            <View
+              key={catchItem.id}
+              style={styles.catchRow}
+            >
+              <View style={styles.fishIcon}>
+                <Ionicons
+                  name="fish-outline"
+                  size={21}
+                  color={colors.primary}
+                />
+              </View>
+
+              <View style={styles.catchCopy}>
+                <Text style={styles.fishName}>
+                  {translatedFishName ?? catchItem.fish_name}
+                </Text>
+
+                <Text style={styles.catchMeta}>
+                  {[
+                    catchItem.total_length
+                      ? `${catchItem.total_length} cm`
+                      : null,
+                    catchItem.weight
+                      ? `${catchItem.weight} kg`
+                      : null,
+                  ]
+                    .filter(Boolean)
+                    .join(" · ") ||
+                    getTranslation(
+                      "journal.noMeasurements",
+                      languageCode
+                    )}
+                </Text>
+              </View>
+
+              <Text style={styles.catchCount}>
+                {catchItem.count}{" "}
+                {getTranslation("journal.pieces", languageCode)}
               </Text>
-
-              <Text style={styles.catchMeta}>
-                {[
-                  catchItem.total_length
-                    ? `${catchItem.total_length} cm`
-                    : null,
-                  catchItem.weight
-                    ? `${catchItem.weight} kg`
-                    : null,
-                ]
-                  .filter(Boolean)
-                  .join(" · ") ||
-                  getTranslation(
-                    "journal.noMeasurements",
-                    languageCode
-                  )}
-              </Text>
             </View>
-
-            <Text style={styles.catchCount}>
-              {catchItem.count}{" "}
-              {getTranslation("journal.pieces", languageCode)}
-            </Text>
-          </View>
-        ))}
+          )
+        })}
       </View>
 
-      {/* Usuwanie wpisu */}
       <Pressable
         accessibilityRole="button"
         onPress={onDelete}

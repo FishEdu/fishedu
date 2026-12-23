@@ -135,7 +135,6 @@ export const prepareRecordPhotoForApi = async <T extends PhotoAttachable>(
       try {
         await AsyncStorage.setItem(uploadCacheKey, result.image_url)
       } catch {
-        // The uploaded photo can still be attached without a cached URL.
       }
     }
     return { ...record, image_url: result.image_url }
