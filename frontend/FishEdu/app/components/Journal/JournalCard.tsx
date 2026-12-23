@@ -1,15 +1,22 @@
 
+import { FishGetResponse } from "@/app/api/fish"
 import type { FishingJournal } from "@/app/services/journal/localJournalService"
 import type { AppColors } from "@/app/constants/theme"
+
 import { useTheme } from "@/app/hooks/useTheme/useTheme"
 import { useLanguage } from "@/app/hooks/useLanguage/useLanguage"
+import { useFetchFish } from "@/app/hooks/useFetchFish/useFetchFish"
+
 import Ionicons from "@expo/vector-icons/Ionicons"
+
 import {
   Pressable,
   StyleSheet,
   Text,
   View,
 } from "react-native"
+
+import { getTranslation } from "@/app/utils/translation/getTranslation"
 
 type Props = {
   journal: FishingJournal
@@ -24,13 +31,34 @@ export default function JournalCard({
   const { languageCode } = useLanguage()
   const styles = createStyles(colors)
 
+  const { data: fishData } = useFetchFish(undefined, undefined)
+
+  const fishes = Array.isArray(fishData)
+    ? fishData as FishGetResponse[]
+    : []
+
   const date = new Date(`${journal.fished_on}T12:00:00`)
 
   const catchesPreview = journal.catches
     .slice(0, 3)
-    .map(
-      catchItem => `${catchItem.fish_name} ${catchItem.count} szt.`
-    )
+    .map(catchItem => {
+      const fishId =
+        "fish_id" in catchItem &&
+        typeof catchItem.fish_id === "number"
+          ? catchItem.fish_id
+          : undefined
+
+      const translatedFishName = fishes.find(
+        fish => fish.id === fishId
+      )?.name
+      const fishName =
+        translatedFishName ?? catchItem.fish_name
+
+      return `${fishName} ${catchItem.count} ${getTranslation(
+        "journal.pieces",
+        languageCode
+      )}`
+    })
     .join(" · ")
 
   const extraCatches = journal.catches.length - 3

@@ -1,7 +1,8 @@
-
+import { FishGetResponse } from "@/app/api/fish"
 import type { FishingJournal } from "@/app/services/journal/localJournalService"
 import type { AppColors } from "@/app/constants/theme"
 
+import { useFetchFish } from "@/app/hooks/useFetchFish/useFetchFish"
 import { useTheme } from "@/app/hooks/useTheme/useTheme"
 import { useLanguage } from "@/app/hooks/useLanguage/useLanguage"
 
@@ -33,6 +34,12 @@ export default function JournalDetails({
   const { languageCode } = useLanguage()
 
   const styles = createStyles(colors)
+
+  const { data: fishData } = useFetchFish(undefined, undefined)
+
+  const fishes = Array.isArray(fishData)
+    ? fishData as FishGetResponse[]
+    : []
 
   const date = new Date(
     `${journal.fished_on}T12:00:00`
@@ -150,48 +157,60 @@ export default function JournalDetails({
       </View>
 
       <View style={styles.catchList}>
-        {journal.catches.map((catchItem) => (
-          <View
-            key={catchItem.id}
-            style={styles.catchRow}
-          >
-            <View style={styles.fishIcon}>
-              <Ionicons
-                name="fish-outline"
-                size={21}
-                color={colors.primary}
-              />
-            </View>
+        {journal.catches.map(catchItem => {
+          const fishId =
+            "fish_id" in catchItem &&
+            typeof catchItem.fish_id === "number"
+              ? catchItem.fish_id
+              : undefined
 
-            <View style={styles.catchCopy}>
-              <Text style={styles.fishName}>
-                {catchItem.fish_name}
+          const translatedFishName = fishes.find(
+            fish => fish.id === fishId
+          )?.name
+
+          return (
+            <View
+              key={catchItem.id}
+              style={styles.catchRow}
+            >
+              <View style={styles.fishIcon}>
+                <Ionicons
+                  name="fish-outline"
+                  size={21}
+                  color={colors.primary}
+                />
+              </View>
+
+              <View style={styles.catchCopy}>
+                <Text style={styles.fishName}>
+                  {translatedFishName ?? catchItem.fish_name}
+                </Text>
+
+                <Text style={styles.catchMeta}>
+                  {[
+                    catchItem.total_length
+                      ? `${catchItem.total_length} cm`
+                      : null,
+                    catchItem.weight
+                      ? `${catchItem.weight} kg`
+                      : null,
+                  ]
+                    .filter(Boolean)
+                    .join(" · ") ||
+                    getTranslation(
+                      "journal.noMeasurements",
+                      languageCode
+                    )}
+                </Text>
+              </View>
+
+              <Text style={styles.catchCount}>
+                {catchItem.count}{" "}
+                {getTranslation("journal.pieces", languageCode)}
               </Text>
-
-              <Text style={styles.catchMeta}>
-                {[
-                  catchItem.total_length
-                    ? `${catchItem.total_length} cm`
-                    : null,
-                  catchItem.weight
-                    ? `${catchItem.weight} kg`
-                    : null,
-                ]
-                  .filter(Boolean)
-                  .join(" · ") ||
-                  getTranslation(
-                    "journal.noMeasurements",
-                    languageCode
-                  )}
-              </Text>
             </View>
-
-            <Text style={styles.catchCount}>
-              {catchItem.count}{" "}
-              {getTranslation("journal.pieces", languageCode)}
-            </Text>
-          </View>
-        ))}
+          )
+        })}
       </View>
 
       <Pressable

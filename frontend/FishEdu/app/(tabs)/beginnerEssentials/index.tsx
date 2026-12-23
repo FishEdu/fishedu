@@ -21,24 +21,19 @@ export default function BeginnerEssentialsHome() {
   const isEnglish = languageCode === "en";
 
   console.warn("BeginnerEssentialsHome rendered");
-
   const items = [
     {
       id: "ecoTips",
-      title: isEnglish
-        ? "Eco-friendly fishing tips"
-        : "Wędkarskie porady ekologiczne",
-      onPress: () => 
+      title: getTranslation("beginnerEssentials.ecoTips", languageCode),
+      onPress: () =>
         router.push({
           pathname: "/ecoTips",
           params: { from: "beginnerEssentials" },
-  })
+        }),
     },
     {
       id: "fishHandling",
-      title: isEnglish
-        ? "How to handle fish"
-        : "Jak obchodzić się z rybami",
+      title: getTranslation("beginnerEssentials.fishHandling", languageCode),
       onPress: () =>
         router.push({
           pathname: "/(tabs)/beginnerEssentials/[slug]",
@@ -47,9 +42,7 @@ export default function BeginnerEssentialsHome() {
     },
     {
       id: "glossary",
-      title: isEnglish
-        ? "Basic fishing glossary"
-        : "Podstawowy słownik wędkarski",
+      title: getTranslation("beginnerEssentials.glossary", languageCode),
       onPress: () =>
         router.push({
           pathname: "/(tabs)/beginnerEssentials/[slug]",
@@ -58,9 +51,7 @@ export default function BeginnerEssentialsHome() {
     },
     {
       id: "equipment",
-      title: isEnglish
-        ? "Essential fishing equipment"
-        : "Niezbędne wyposażenie",
+      title: getTranslation("beginnerEssentials.equipment", languageCode),
       onPress: () =>
         router.push({
           pathname: "/(tabs)/beginnerEssentials/[slug]",
@@ -69,23 +60,16 @@ export default function BeginnerEssentialsHome() {
     },
     {
       id: "recipes",
-      title: isEnglish
-        ? "Bait and groundbait recipes"
-        : "Przepisy na przynęty i zanęty",
-      onPress: () => 
+      title: getTranslation("beginnerEssentials.recipes", languageCode),
+      onPress: () =>
         router.push({
           pathname: "/recipe/search",
-          params: {
-            from: "beginnerEssentials",
-          },
-        })
+          params: { from: "beginnerEssentials" },
+        }),
     },
-
     {
       id: "protectedCatch",
-      title: isEnglish
-        ? "What to do if you catch a protected species"
-        : "Co zrobić, gdy złowisz gatunek chroniony",
+      title: getTranslation("beginnerEssentials.protectedCatch", languageCode),
       onPress: () =>
         router.push("/(tabs)/beginnerEssentials/protectedCatch"),
     },
@@ -99,6 +83,11 @@ export default function BeginnerEssentialsHome() {
         onPress={() => router.replace("/(tabs)")}
         variant="text"
       />
+
+      <Text style={[styles.pageTitle, { color: colors.text.main }]}>
+        {getTranslation("beginnerEssentials.title", languageCode)}
+      </Text>
+
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={styles.list}
@@ -143,6 +132,12 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     paddingBottom: 20,
     paddingTop: 20,
+  },
+  pageTitle: {
+    fontSize: 28,
+    fontWeight: "700",
+    marginTop: 12,
+    marginBottom: 8,
   },
   card: {
     minHeight: 64,

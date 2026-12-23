@@ -5,33 +5,21 @@ import { StyleSheet, Text, View } from "react-native";
 import Container from "@/app/components/ui/Container";
 import { useLanguage } from "@/app/hooks/useLanguage/useLanguage";
 import { useTheme } from "@/app/hooks/useTheme/useTheme";
-
-const pageTitles: Record<string, { pl: string; en: string }> = {
-  fishHandling: {
-    pl: "Jak obchodzić się z rybami",
-    en: "How to handle fish",
-  },
-  glossary: {
-    pl: "Podstawowy słownik wędkarski",
-    en: "Basic fishing glossary",
-  },
-  equipment: {
-    pl: "Niezbędne wyposażenie",
-    en: "Essential fishing equipment",
-  },
-};
+import { getTranslation } from "@/app/utils/translation/getTranslation";
 
 export default function BeginnerEssentialsDetail() {
   const { slug } = useLocalSearchParams<{ slug: string }>();
   const { language } = useLanguage();
   const { colors } = useTheme();
 
-  const page = pageTitles[slug];
-  const title = page
-    ? language === "en"
-      ? page.en
-      : page.pl
-    : "";
+  const title =
+    slug === "fishHandling"
+      ? getTranslation("beginnerEssentials.fishHandling", language)
+      : slug === "glossary"
+        ? getTranslation("beginnerEssentials.glossary", language)
+        : slug === "equipment"
+          ? getTranslation("beginnerEssentials.equipment", language)
+          : "";
 
   return (
     <Container>
