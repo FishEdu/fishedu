@@ -43,7 +43,6 @@ export default function Search<T>({
 
           if (query === lastQuery) return
 
-          // Wyszukiwanie serwerowe zostanie podłączone później.
           if (fetchFn === undefined) return
 
           fetchFn(query).then(({ result }) => {

@@ -69,7 +69,6 @@ export default function JournalForm({ journal }: Props) {
   const locale = languageCode === "en" ? "en-GB" : "pl-PL"
   const isEnglish = languageCode === "en"
 
-  // Dane formularza
   const [fishedOn, setFishedOn] = useState(
     journal?.fished_on ?? formatDateToIso(new Date())
   )
@@ -104,12 +103,10 @@ export default function JournalForm({ journal }: Props) {
       : [createCatchDraft()]
   )
 
-  // Stan formularza
   const [error, setError] = useState("")
   const [saving, setSaving] = useState(false)
   const [photoLoading, setPhotoLoading] = useState(false)
 
-  // Widoczność selektorów
   const [datePickerVisible, setDatePickerVisible] = useState(false)
   const [timePickerField, setTimePickerField] =
     useState<TimePickerField>(null)
@@ -125,7 +122,6 @@ export default function JournalForm({ journal }: Props) {
     )
   }
 
-  // Wybieranie zdjęcia
   const selectPhoto = async () => {
     if (saving || photoLoading) return
 
@@ -157,17 +153,14 @@ export default function JournalForm({ journal }: Props) {
     }
   }
 
-  // Otwieranie kalendarza
   const openDatePicker = () => {
     setDatePickerVisible(true)
   }
 
-  // Otwieranie selektora godzin
   const openTimePicker = (field: "start" | "end") => {
     setTimePickerField(field)
   }
 
-  // Zapis wybranej godziny
   const handleTimeConfirm = (value: string) => {
     if (timePickerField === "start") {
       setStartedAt(value)
@@ -178,7 +171,6 @@ export default function JournalForm({ journal }: Props) {
     setTimePickerField(null)
   }
 
-  // Zapisywanie formularza
   const handleSubmit = async () => {
     const completeCatches = catches.filter(
       catchItem => catchItem.fish_name.trim()
