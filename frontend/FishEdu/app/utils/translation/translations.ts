@@ -214,6 +214,9 @@ export const translations = {
     'fishingMethods.emptySetupComponents': 'Brak dostępnych elementów dla tego zestawu',
     'fishingMethods.loadDetailsError': 'Nie udało się pobrać szczegółów metody połowu',
     'fishingMethods.methodNotFound': 'Nie znaleziono wybranej metody połowu',
+    'fishingMethods.loadError': 'Nie udało się pobrać metod połowu.',
+    'fishingMethods.retry': 'Spróbuj ponownie',
+    'fishingMethods.empty': 'Brak dostępnych metod połowu.',
 
 
     'beginnerEssentials.protectedCatch.errorTitle': 'Nie udało się pobrać danych',
@@ -444,6 +447,10 @@ export const translations = {
     'fishingMethods.emptySetupComponents': 'No components available for this setup',
     'fishingMethods.loadDetailsError': 'Failed to load fishing method details',
     'fishingMethods.methodNotFound': 'Selected fishing method not found',
+    'fishingMethods.loadError': 'Failed to load fishing methods.',
+    'fishingMethods.retry': 'Try again',
+    'fishingMethods.empty': 'No fishing methods available.',
+
     'beginnerEssentials.protectedCatch.errorTitle': 'Failed to fetch data',
     'beginnerEssentials.protectedCatch.errorMessage': 'Failed to fetch protected fish data. Please check your internet connection and try again.',
     'beginnerEssentials.ecoTips': 'Eco-friendly fishing tips',
