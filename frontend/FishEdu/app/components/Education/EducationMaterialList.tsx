@@ -1,11 +1,11 @@
-import { AppColors } from "@/app/constants/theme";
-import { useTheme } from "@/app/hooks/useTheme/useTheme";
-import { useLanguage } from "@/app/hooks/useLanguage/useLanguage";
-import { getTranslation } from "@/app/utils/translation/getTranslation";
 import { EducationMaterial, EducationMaterialType } from "@/app/api/education";
-import EducationMaterialCard from "./EducationMaterialCard";
+import { AppColors } from "@/app/constants/theme";
+import { useLanguage } from "@/app/hooks/useLanguage/useLanguage";
+import { useTheme } from "@/app/hooks/useTheme/useTheme";
+import { getTranslation } from "@/app/utils/translation/getTranslation";
 import { router } from "expo-router";
 import { ActivityIndicator, FlatList, StyleSheet, Text } from "react-native";
+import EducationMaterialCard from "./EducationMaterialCard";
 
 const materialTypeTranslationKeys: Record<EducationMaterialType, Parameters<typeof getTranslation>[0]> = {
   video: "education.tab.video",

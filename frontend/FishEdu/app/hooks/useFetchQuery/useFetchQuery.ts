@@ -42,7 +42,6 @@ export function useFetchQuery<T>({
       let isActive = true;
 
       async function loadData() {
-
         setLoading(true);
         setError(null);
 
@@ -134,7 +133,6 @@ export function useFetchQuery<T>({
       localStorageId,
       language,
       isConnected,
-      requestVersion,
     ])
   );
 

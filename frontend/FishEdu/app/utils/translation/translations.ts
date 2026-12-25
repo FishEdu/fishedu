@@ -14,6 +14,7 @@ export const translations = {
     'tabs.fishSearch': 'Ryby',
     'tabs.records': 'Rekordy',
     'tabs.journal': 'Dziennik',
+    'tabs.articles': 'Artykuły',
     
     
     'home.welcome': 'Witaj, użytkowniku!',
@@ -248,6 +249,8 @@ export const translations = {
     'tabs.fishSearch': 'Search Fish',
     'tabs.records': 'Records',
     'tabs.journal': 'Journal',
+    'tabs.articles': 'Articles',
+
         
     'home.welcome': 'Welcome, user!',
     'home.button.begginerGuide': 'Beginner\'s Essentials',

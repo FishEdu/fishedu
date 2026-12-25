@@ -1,8 +1,8 @@
-import { AppColors } from "@/app/constants/theme";
 import EducationFeedback from "@/app/components/Education/EducationFeedback";
-import { useTheme } from "@/app/hooks/useTheme/useTheme";
-import { useLanguage } from "@/app/hooks/useLanguage/useLanguage";
+import { AppColors } from "@/app/constants/theme";
 import { useEducationPdf } from "@/app/hooks/useEducationPdf/useEducationPdf";
+import { useLanguage } from "@/app/hooks/useLanguage/useLanguage";
+import { useTheme } from "@/app/hooks/useTheme/useTheme";
 import { getTranslation } from "@/app/utils/translation/getTranslation";
 import { PdfView } from "@kishannareshpal/expo-pdf";
 import { StyleSheet, View } from "react-native";

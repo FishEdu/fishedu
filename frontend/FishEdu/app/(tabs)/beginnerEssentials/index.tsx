@@ -1,26 +1,23 @@
 
-import { router } from "expo-router";
+import BackButton from "@/app/components/ui/BackButton";
+import Container from "@/app/components/ui/Container";
+import { useLanguage } from "@/app/hooks/useLanguage/useLanguage";
+import { useTheme } from "@/app/hooks/useTheme/useTheme";
+import { getTranslation } from "@/app/utils/translation/getTranslation";
 import { Ionicons } from "@expo/vector-icons";
+import { router } from "expo-router";
 import {
   Pressable,
   ScrollView,
   StyleSheet,
   Text,
-  View,
 } from "react-native";
-import { useLanguage } from "@/app/hooks/useLanguage/useLanguage";
-import { getTranslation } from "@/app/utils/translation/getTranslation"
-import BackButton from "@/app/components/ui/BackButton"
-import Container from "@/app/components/ui/Container";
-import { useTheme } from "@/app/hooks/useTheme/useTheme";
 
 export default function BeginnerEssentialsHome() {
   const { languageCode } = useLanguage();
   const { colors } = useTheme();
   const { language } = useLanguage();
-  const isEnglish = languageCode === "en";
 
-  console.warn("BeginnerEssentialsHome rendered");
   const items = [
     {
       id: "ecoTips",
