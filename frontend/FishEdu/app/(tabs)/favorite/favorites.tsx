@@ -437,30 +437,31 @@ const createStyles = (colors: AppColors) =>
       alignSelf: "flex-start",
       flexDirection: "row",
       alignItems: "center",
-      gap: 5,
-      paddingVertical: 8,
-      paddingHorizontal: 4,
-      marginBottom: 18,
+      gap: 4,
+      paddingVertical: 4,
+      paddingHorizontal: 0,
+      marginBottom: 12,
     },
 
     backText: {
       color: colors.primary,
       fontSize: 16,
-      fontWeight: "600",
+      fontWeight: "500",
     },
 
     titleRow: {
       flexDirection: "row",
-      justifyContent: "center",
+      justifyContent: "flex-start",
       alignItems: "center",
-      gap: 4,
-      marginBottom: 18,
+      gap: 10,
+      marginBottom: 24,
     },
 
     mainTitle: {
       fontSize: 32,
       fontWeight: "700",
       color: colors.text.main,
+      textAlign: "left",
     },
 
     section: {

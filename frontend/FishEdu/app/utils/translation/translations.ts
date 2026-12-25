@@ -11,16 +11,16 @@ export const translations = {
     'tabs.home': 'Strona główna',
     'tabs.education': 'Edukacja',
     'tabs.settings': 'Ustawienia',
-    'tabs.fishSearch': 'Ryby',
+    'tabs.fishSearch': 'Atlas ryb',
     'tabs.records': 'Rekordy',
-    'tabs.journal': 'Dziennik',
+    'tabs.journal': 'Moje Wyprawy',
     
     
     'home.welcome': 'Witaj, użytkowniku!',
     'home.button.begginerGuide': 'Niezbędnik początkującego',
-    'home.button.ecoTips': 'Wędkarskie porady ekologiczne',
-    'home.button.fishingMethods': 'Metody połowu',
-    'home.button.recipes': 'Przepisy na zanęty i przynęty',
+    'home.button.ecoTips': 'Ekologicznie wędkowanie',
+    'home.button.fishingMethods': 'Techniki połowu',
+    'home.button.recipes': 'Kuchnia wędkarza',
     'home.button.fishProtection': 'Okresy i wymary ochronne',
     'home.button.saved': 'Zapisane',
     
@@ -28,7 +28,7 @@ export const translations = {
     'fishSearch.environment': 'środowisko',
     'fishSearch.searchFish': 'Wyszukaj rybę...',
     'fishSearch.fishNotFound': 'Nie znaleziono ryb',
-    'fishSearch.results': 'Gatunki ryb',
+    'fishSearch.results': 'Atlas ryb',
 
 
     'fishDetails.back': 'cofnij',
@@ -44,7 +44,7 @@ export const translations = {
     'fishDetails.protectionLength.none': 'brak',
     'fishDetails.protectionLength': 'Wymiar ochronny: ',
     
-    'ecoTips.heading': 'WĘDKARSKIE PORADY EKOLOGICZNE',
+    'ecoTips.heading': 'Ekologicznie wędkowanie',
     'recipes.search': 'Wyszukaj zanęty i przynęty...',
     'recipes.search.back': 'Cofnij',
     
@@ -90,7 +90,7 @@ export const translations = {
     'education.video.defaultTitle': 'Film',
     'education.video.notFound': 'Nie udało się znaleźć filmu.',
 
-    'journal.title': 'Dziennik połowów',
+    'journal.title': 'Moje wyprawy',
     'journal.trips': 'wypraw',
     'journal.items': 'ryb',
     'journal.add': 'Dodaj wyprawę',
@@ -175,9 +175,9 @@ export const translations = {
 
 
     'settings.backup.title': 'Dane i kopie zapasowe',
-    'settings.backup.export': 'Eksportuj Dziennik',
+    'settings.backup.export': 'Eksportuj Moje wyprawy',
     'settings.backup.exportDescription': 'Zapisz wyprawy i zdjęcia w pliku ZIP.',
-    'settings.backup.import': 'Importuj Dziennik',
+    'settings.backup.import': 'Importuj Moje Wyprawy',
     'settings.backup.importDescription': 'Przywróć wyprawy z wcześniej zapisanej kopii.',
     'settings.backup.done': 'Gotowe',
     'settings.backup.understood': 'Rozumiem',
@@ -187,7 +187,7 @@ export const translations = {
     'settings.backup.exportError': 'Błąd eksportu',
     'settings.backup.importError': 'Błąd importu',
     'settings.backup.importConfirmTitle': 'Przywracanie kopii zapasowej',
-    'settings.backup.importConfirmMessage': 'Import zastąpi obecne wpisy Dziennika danymi z wybranego pliku. Przed importem zostanie utworzona kopia obecnych danych. Czy chcesz kontynuować?',
+    'settings.backup.importConfirmMessage': 'Import zastąpi obecne wpisy w Moje wyprawy danymi z wybranego pliku. Przed importem zostanie utworzona kopia obecnych danych. Czy chcesz kontynuować?',
     'settings.backup.cancel': 'Anuluj',
     'settings.backup.confirmImport': 'Importuj',
     'settings.backup.savedToDevice': 'Kopia została zapisana w wybranym folderze.',
@@ -203,7 +203,7 @@ export const translations = {
     'settings.backup.importErrorFallback': 'Nie udało się przywrócić kopii zapasowej.',
 
     'fishingMethods.back': 'Cofnij',
-    'fishingMethods.title': 'Metody połowu',
+    'fishingMethods.title': 'Techniki połowu',
     'fishingMethods.viewMethod': 'Zobacz metodę',
     'fishingMethods.setups': 'Zestawy',
     'fishingMethods.setupComponents': 'Elementy zestawu',
@@ -245,15 +245,15 @@ export const translations = {
     'tabs.home': 'Home',
     'tabs.education': 'Education',
     'tabs.settings': 'Settings',
-    'tabs.fishSearch': 'Search Fish',
+    'tabs.fishSearch': 'Fish Guide',
     'tabs.records': 'Records',
-    'tabs.journal': 'Journal',
+    'tabs.journal': 'Fishing Trips',
         
     'home.welcome': 'Welcome, user!',
     'home.button.begginerGuide': 'Beginner\'s Essentials',
-    'home.button.ecoTips': 'Eco-friendly Fishing Tips',
-    'home.button.fishingMethods': 'Fishing Methods',
-    'home.button.recipes': 'Bait and Groundbait Recipes',
+    'home.button.ecoTips': 'Responsible Fishing',
+    'home.button.fishingMethods': 'Fishing Techniques',
+    'home.button.recipes': "Fishermans' Kitchen",
     'home.button.fishProtection': 'Protective Seasons and Size Limits',
     'home.button.saved': 'Saved',
 
@@ -262,7 +262,7 @@ export const translations = {
     'fishSearch.environment': 'environment',
     'fishSearch.searchFish': 'search fish...',
     'fishSearch.fishNotFound': 'No fish found',
-    'fishSearch.results': 'Fish species',
+    'fishSearch.results': 'Fish guide',
     'fishSearch.filter.all': 'All',
 
     'fishDetails.back': 'back',
@@ -278,7 +278,7 @@ export const translations = {
     'fishDetails.protectionLength.none': 'none',
     'fishDetails.protectionLength': 'Protection length: ',
     
-    'ecoTips.heading': 'FISHING ECO TIPS',
+    'ecoTips.heading': 'Responsible Fishing',
     
     'recipes.search': 'Search baits and groundbaits...',
     'recipes.search.back': 'Back',
@@ -325,7 +325,7 @@ export const translations = {
     'education.video.defaultTitle': 'Video',
     'education.video.notFound': 'Could not find the video.',
 
-    'journal.title': 'Fishing journal',
+    'journal.title': 'My Fishing Trips',
     'journal.trips': 'trips',
     'journal.items': 'fish',
     'journal.add': 'Add trip',
@@ -409,9 +409,9 @@ export const translations = {
     'settings.chooseLanguage': 'Choose language',
 
     'settings.backup.title': 'Data and backups',
-    'settings.backup.export': 'Export journal',
+    'settings.backup.export': 'Export My Fishing Trips',
     'settings.backup.exportDescription': 'Save trips and photos in a ZIP file.',
-    'settings.backup.import': 'Import journal',
+    'settings.backup.import': 'Import My Fishing Trips',
     'settings.backup.importDescription': 'Restore trips from a previously saved backup.',
     'settings.backup.done': 'Done',
     'settings.backup.understood': 'Understood',
@@ -421,7 +421,7 @@ export const translations = {
     'settings.backup.exportError': 'Export error',
     'settings.backup.importError': 'Import error',
     'settings.backup.importConfirmTitle': 'Restore backup',
-    'settings.backup.importConfirmMessage': 'Importing will replace the current journal entries with data from the selected file. A backup of your current data will be created first. Do you want to continue?',
+    'settings.backup.importConfirmMessage': 'Importing will replace the current My Fishing Trips entries with data from the selected file. A backup of your current data will be created first. Do you want to continue?',
     'settings.backup.cancel': 'Cancel',
     'settings.backup.confirmImport': 'Import',
     'settings.backup.savedToDevice': 'The backup was saved in the selected folder.',
@@ -436,6 +436,7 @@ export const translations = {
     'settings.backup.exportErrorFallback': 'Could not create the backup.',
     'settings.backup.importErrorFallback': 'Could not restore the backup.',
 
+    'fishingMethods.title': 'Fishing Techniques',
     'fishingMethods.back': 'Back',
     'fishingMethods.viewMethod': 'View method',
     'fishingMethods.setups': 'Setups',

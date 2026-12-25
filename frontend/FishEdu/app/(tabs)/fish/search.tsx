@@ -2,6 +2,7 @@ import { FishGetResponse } from "@/app/api/fish"
 import FishEmpty from "@/app/components/FishSearch/FishEmpty"
 import FishList from "@/app/components/FishSearch/FishList"
 import FishLoading from "@/app/components/FishSearch/FishLoading"
+import BackButton from "@/app/components/ui/BackButton"
 import Container from "@/app/components/ui/Container"
 import { AppColors } from "@/app/constants/theme"
 import { useLanguage } from "@/app/hooks/useLanguage/useLanguage"
@@ -10,7 +11,7 @@ import { getTranslation } from "@/app/utils/translation/getTranslation"
 import FishSearchInput from "@components/FishSearch/FishSearchInput"
 import { fetchFish } from "@utils/fetch/fish/fetchFish"
 import { useNetworkState } from "expo-network"
-import { useFocusEffect } from "expo-router"
+import { router, useFocusEffect } from "expo-router"
 import { useCallback, useRef, useState } from "react"
 import {
   StyleSheet,
@@ -58,8 +59,25 @@ export default function FishSearch() {
     }, [language, networkState.isConnected])
   )
 
+  function handleBack(): void {
+    if (router.canGoBack()) {
+      router.back()
+    } else {
+      router.replace("/(tabs)")
+    }
+  }
+
   return (
     <Container>
+      
+      <View style={styles.backButtonContainer}>
+          <BackButton
+            variant="text"
+            label={getTranslation("common.back", language)}
+            onPress={handleBack}
+          />
+      </View>
+
       <View style={styles.page}>
 
         <View style={styles.resultsHeader}>
@@ -173,5 +191,8 @@ const createStyles = (colors: AppColors) =>
       color: colors.text.muted,
       fontSize: 16,
       textAlign: "center",
+    },
+    backButtonContainer: {
+      marginBottom: 20,
     },
 });
