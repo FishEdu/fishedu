@@ -5,7 +5,7 @@ import { getTranslation } from "@/app/utils/translation/getTranslation";
 import { EducationMaterial, EducationMaterialType } from "@/app/api/education";
 import EducationMaterialCard from "./EducationMaterialCard";
 import { router } from "expo-router";
-import { ActivityIndicator, FlatList, StyleSheet, Text } from "react-native";
+import { ActivityIndicator, FlatList, StyleSheet, Text, View } from "react-native";
 
 const materialTypeTranslationKeys: Record<EducationMaterialType, Parameters<typeof getTranslation>[0]> = {
   video: "education.tab.video",
@@ -35,18 +35,20 @@ export default function EducationMaterialList({ data, loading, error, favoriteId
           contentContainerStyle={styles.materialList}
           ListEmptyComponent={<Text style={styles.feedback}>{getTranslation("education.materials.empty", language)}</Text>}
           renderItem={({ item }) => (
-            <EducationMaterialCard
-              material={item}
-              typeLabel={getTranslation(materialTypeTranslationKeys[item.type], language)}
-              isFavorite={favoriteIds.includes(item.id)}
-              onPress={() => {
-                const detailsHref = {
-                  pathname: "/material/[id]",
-                  params: { id: String(item.id) }
-                } as unknown as Parameters<typeof router.push>[0];
-                router.push(detailsHref);
-              }}
-            />
+            <View style={styles.cardWrapper}>
+              <EducationMaterialCard
+                material={item}
+                typeLabel={getTranslation(materialTypeTranslationKeys[item.type], language)}
+                isFavorite={favoriteIds.includes(item.id)}
+                onPress={() => {
+                  const detailsHref = {
+                    pathname: "/material/[id]",
+                    params: { id: String(item.id) }
+                  } as unknown as Parameters<typeof router.push>[0];
+                  router.push(detailsHref);
+                }}
+              />
+            </View>
           )}
         />
       ) : null}
@@ -56,8 +58,29 @@ export default function EducationMaterialList({ data, loading, error, favoriteId
 }
 
 const createStyles = (colors: AppColors) => StyleSheet.create({
-  materialListView: { flex: 1, zIndex: 0 },
-  materialList: { gap: 26, paddingBottom: 28 },
-  row: { gap: 26 },
-  feedback: { color: colors.text.muted, fontSize: 16, paddingTop: 20, textAlign: "center" }
+  materialListView: {
+    flex: 1,
+    zIndex: 0,
+  },
+
+  materialList: {
+    gap: 26,
+    paddingBottom: 28,
+  },
+
+  row: {
+    columnGap: 26,
+    justifyContent: "flex-start",
+  },
+
+  cardWrapper: {
+    width: "46%",
+  },
+
+  feedback: {
+    color: colors.text.muted,
+    fontSize: 16,
+    paddingTop: 20,
+    textAlign: "center",
+  },
 });

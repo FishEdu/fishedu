@@ -1,3 +1,4 @@
+
 import { AppColors } from "@/app/constants/theme";
 import { useTheme } from "@/app/hooks/useTheme/useTheme";
 import { useLanguage } from "@/app/hooks/useLanguage/useLanguage";
@@ -8,7 +9,9 @@ import EducationFeedback from "@/app/components/Education/EducationFeedback";
 import EducationMaterialImage from "@/app/components/Education/EducationMaterialImage";
 import EducationMaterialHeader from "@/app/components/Education/EducationMaterialHeader";
 import EducationMaterialActions from "@/app/components/Education/EducationMaterialActions";
+import EducationVideoView from "@/app/components/Education/EducationVideoView";
 import { useFetchEducationMaterial } from "@/app/hooks/useFetchEducationMaterial/useFetchEducationMaterial";
+import { useVideoURL } from "@/app/hooks/useVideoURL/useVideoURL";
 import { router, useLocalSearchParams } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
@@ -17,11 +20,31 @@ export default function EducationMaterialDetails() {
   const { colors } = useTheme();
   const { language } = useLanguage();
   const { id } = useLocalSearchParams<{ id: string }>();
+
   const { material, loading } = useFetchEducationMaterial(id, language);
+
+  const videoUrl = useVideoURL(
+    material?.type === "video" ? material.file_name : undefined
+  );
+
   const styles = createStyles(colors);
 
-  if (loading) return <EducationFeedback loading message={getTranslation("education.detail.loading", language)} />;
-  if (!material) return <EducationFeedback message={getTranslation("education.detail.unavailable", language)} />;
+  if (loading) {
+    return (
+      <EducationFeedback
+        loading
+        message={getTranslation("education.detail.loading", language)}
+      />
+    );
+  }
+
+  if (!material) {
+    return (
+      <EducationFeedback
+        message={getTranslation("education.detail.unavailable", language)}
+      />
+    );
+  }
 
   return (
     <SafeAreaView style={styles.screen} edges={["top"]}>
@@ -33,18 +56,20 @@ export default function EducationMaterialDetails() {
           <View style={styles.page}>
             <BackButton
               label={getTranslation("education.detail.back", language)}
-              onPress={() => router.replace("/(tabs)/education" as Parameters<typeof router.replace>[0])}
+              onPress={() =>
+                router.replace("/(tabs)/education" as Parameters<typeof router.replace>[0])
+              }
             />
 
-            <EducationMaterialImage uri={material.image_url} />
+            {material.type === "video" ? (
+              <EducationVideoView url={videoUrl} />
+            ) : (
+              <EducationMaterialImage uri={material.image_url} />
+            )}
 
             <EducationMaterialHeader material={material} />
 
-            {material.content ? (
-              <Text style={styles.contentText}>
-                {material.content}
-              </Text>
-            ) : null}
+
 
             <EducationMaterialActions material={material} />
           </View>
@@ -52,24 +77,25 @@ export default function EducationMaterialDetails() {
       </ScrollView>
     </SafeAreaView>
   );
-  }
+}
 
-const createStyles = (colors: AppColors) => StyleSheet.create({
-  screen: { 
-    backgroundColor: colors.background.app, 
-    flex: 1 
-  },
-  content: { 
-    flexGrow: 1 
-  },
-  page: { 
-    gap: 20, 
-    paddingBlock: 24, 
-    paddingBottom: 28,
-  },
-  contentText: { 
-    color: colors.text.main, 
-    fontSize: 16, 
-    lineHeight: 25 
-  },
-});
+const createStyles = (colors: AppColors) =>
+  StyleSheet.create({
+    screen: {
+      backgroundColor: colors.background.app,
+      flex: 1,
+    },
+    content: {
+      flexGrow: 1,
+    },
+    page: {
+      gap: 20,
+      paddingBlock: 24,
+      paddingBottom: 28,
+    },
+    contentText: {
+      color: colors.text.main,
+      fontSize: 16,
+      lineHeight: 25,
+    },
+  });

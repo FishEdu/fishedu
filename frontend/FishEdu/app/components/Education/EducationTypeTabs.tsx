@@ -4,15 +4,14 @@ import { useLanguage } from "@/app/hooks/useLanguage/useLanguage";
 import { getTranslation } from "@/app/utils/translation/getTranslation";
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 
-export type EducationTab = "all" | "video" | "pdf" | "course" | "quiz";
+export type EducationTab = "all" | "video" | "pdf" | "quiz";
 
-const tabs: EducationTab[] = ["all", "video", "pdf", "course", "quiz"];
+const tabs: EducationTab[] = ["all", "video", "pdf", "quiz"];
 
 const tabTranslationKeys = {
   all: "education.tab.all",
   video: "education.tab.video",
   pdf: "education.tab.pdf",
-  course: "education.tab.course",
   quiz: "education.tab.quiz",
 } as const;
 

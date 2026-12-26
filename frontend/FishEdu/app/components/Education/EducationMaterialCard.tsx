@@ -34,11 +34,15 @@ export default function EducationMaterialCard({
         onPress={onPress}
         style={({ pressed }) => [styles.cardContent, pressed && styles.cardPressed]}
       >
-        {material.image_url ? (
+        {material.type !== "video" && material.image_url ? (
           <Image source={{ uri: material.image_url }} style={styles.image} />
         ) : (
           <View style={styles.imageFallback}>
-            <Ionicons name={typeIcons[material.type]} size={34} color={colors.primary} />
+            <Ionicons
+              name={typeIcons[material.type]}
+              size={40}
+              color={colors.primary}
+            />
           </View>
         )}
         <View style={styles.copy}>

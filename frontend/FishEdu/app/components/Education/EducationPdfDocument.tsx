@@ -1,3 +1,4 @@
+
 import { AppColors } from "@/app/constants/theme";
 import EducationFeedback from "@/app/components/Education/EducationFeedback";
 import { useTheme } from "@/app/hooks/useTheme/useTheme";
@@ -11,7 +12,14 @@ export default function EducationPdfDocument({ url }: { url: string }) {
   const { colors } = useTheme();
   const { language } = useLanguage();
   const styles = createStyles(colors);
-  const { loading, localUri, hasError, onError } = useEducationPdf(url);
+
+  const {
+    loading,
+    localUri,
+    hasError,
+    onError,
+    viewerKey,
+  } = useEducationPdf(url);
 
   if (hasError) {
     return (
@@ -39,7 +47,12 @@ export default function EducationPdfDocument({ url }: { url: string }) {
 
   return (
     <View style={styles.viewport}>
-      <PdfView uri={localUri} style={styles.pdf} onError={onError} />
+      <PdfView
+        key={`${localUri}-${viewerKey}`}
+        uri={localUri}
+        style={styles.pdf}
+        onError={onError}
+      />
     </View>
   );
 }
@@ -48,15 +61,13 @@ const createStyles = (colors: AppColors) =>
   StyleSheet.create({
     viewport: {
       flex: 1,
+      width: "100%",
       overflow: "hidden",
     },
 
     pdf: {
+      flex: 1,
+      width: "100%",
       backgroundColor: colors.background.app,
-      bottom: -8,
-      left: 0,
-      position: "absolute",
-      right: 0,
-      top: -40,
     },
   });
